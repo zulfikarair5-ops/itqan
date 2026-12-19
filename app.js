@@ -125,6 +125,9 @@ let sel={mode:'rawak',juz:1,surah:1,from:1,to:20,skop:0,nj:0,ns:0};
 // Sumber: quran-meta (MIT) HizbQuarterList, disemak dengan tanda ۞ QCF4; 15:49 ikut Mushaf Madinah.
 const MAQRA=[0,32,50,66,81,98,112,130,148,164,183,195,209,225,239,249,259,269,278,289,307,325,344,367,385,405,425,445,463,478,493,504,516,528,550,566,580,592,606,627,640,655,669,680,695,709,719,735,750,765,777,801,824,847,862,883,899,915,929,939,954,984,1000,1018,1041,1070,1095,1109,1124,1142,1160,1181,1200,1220,1235,1253,1268,1280,1294,1309,1327,1345,1356,1374,1389,1416,1434,1453,1478,1496,1513,1533,1556,1580,1602,1625,1648,1672,1696,1711,1725,1741,1759,1777,1802,1850,1901,1930,1951,1975,1990,2011,2029,2051,2078,2098,2127,2156,2171,2190,2214,2238,2271,2308,2348,2402,2430,2458,2483,2511,2533,2565,2595,2613,2632,2654,2673,2708,2747,2791,2811,2825,2843,2855,2875,2907,2932,2983,3042,3112,3159,3185,3214,3240,3263,3280,3302,3327,3340,3365,3385,3409,3439,3462,3490,3513,3533,3550,3563,3583,3592,3615,3629,3651,3674,3700,3732,3764,3809,3870,3932,3990,4021,4065,4089,4110,4133,4153,4173,4198,4226,4242,4264,4284,4298,4322,4348,4381,4430,4484,4510,4530,4554,4577,4600,4612,4625,4656,4705,4758,4809,4854,4901,4979,5053,5090,5104,5117,5136,5156,5177,5191,5217,5229,5241,5271,5323,5393,5447,5494,5551,5609,5672,5758,5829,5884,5948,6023,6090,6154];
 let openNote=null,toastT=null,tab='semua';
+// dari: skrin asal bila catatan dibuka dari tempat lain {r:laluan, l:label butang kembali, f:buka semula}
+let dari=null;
+const balikDari=()=>{const x=dari;dari=null;go(x.r);setTimeout(()=>x.f&&x.f(),80)};
 // Ayat keputusan dipecah dua: ayat pertama jadi tajuk, selebihnya baris kedua.
 const vtx=x=>{const m=/^(.+?[.!])\s+(.+)$/.exec(x);return m?`<b>${esc(m[1])}</b><span class="vl">${esc(m[2])}</span>`:`<b>${esc(x)}</b>`};
 const star=(c,cls='')=>`<i class="star ${cls}">${c}</i>`;
@@ -544,7 +547,7 @@ R.jawapan=()=>{
 let form={surah:1,ayah:1,kat:KAT[0],lain:'',kata:''};
 R.nota=()=>{
   const n=Q.s[form.surah-1][2];if(form.ayah>n)form.ayah=n;
-  V.innerHTML=`<div class="top"><h1>${t('hNota')}</h1><button class="btn ghost small" data-go="library">${t('tabLib')}</button></div>
+  V.innerHTML=`<div class="top"><h1>${t('hNota')}</h1>${dari?`<button class="btn ghost small" id="nb-back">${esc(dari.l)}</button>`:`<button class="btn ghost small" data-go="library">${t('tabLib')}</button>`}</div>
   <p class="sub" style="margin-bottom:6px">${t('noteHint')}</p>${ORN}
   <form id="nf" autocomplete="off" class="panel">
   <div class="row"><div style="flex:1.6"><label class="f" for="fs">${t('surah')}</label><select id="fs">${Q.s.map((x,i)=>`<option value="${i+1}"${form.surah==i+1?' selected':''}>${i+1}. ${esc(sName(i+1))}</option>`).join('')}</select></div>
@@ -558,9 +561,10 @@ R.nota=()=>{
   g('fa').onchange=e=>{form.ayah=+e.target.value;R.nota()};
   g('fk').onchange=e=>{form.kat=e.target.value;R.nota()};
   g('fw').oninput=e=>{form.kata=e.target.value;grow(e.target)};grow(g('fw'));
+  g('nb-back')&&(g('nb-back').onclick=balikDari);
   g('nf').onsubmit=e=>{e.preventDefault();
     notes.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),surah:form.surah,ayah:form.ayah,kategori:form.kat,lain:'',perkataan:form.kata.trim(),ulangan:[0,0,0,0,0],selesai:false,dibuat:new Date().toISOString()});
-    save();toast(t('saved',`${sName(form.surah)} ${form.surah}:${form.ayah}`));form.kata='';tab='semua';go('library')}};
+    save();toast(t('saved',`${sName(form.surah)} ${form.surah}:${form.ayah}`));form.kata='';if(dari)return balikDari();tab='semua';go('library')}};
 
 function save(){store.set('notes',notes)}
 // Kotak catatan membesar ikut bilangan baris (Enter = baris baru).
@@ -575,7 +579,7 @@ R.notad=()=>{
   const gi=gIdx(n.surah,n.ayah),p=pageOf(Q.as[gi]),kat=n.kategori;
   if(!ndView)ndView=p;const v=ndView;
   const uc=n.ulangan.filter(Boolean).length,ks=KAT.includes(kat)?KAT:KAT.concat(kat);
-  V.innerHTML=`<button class="back" id="nd-back">‹ ${t('tabLib')}</button>
+  V.innerHTML=`<button class="back" id="nd-back">‹ ${dari?esc(dari.l):t('tabLib')}</button>
   <div class="dhead"><i class="star jz"><small>${t('juz')}</small>${juzOf(Q.as[gi])}</i><div class="dht"><h1>${esc(sName(n.surah))} : ${n.ayah}</h1><p class="sub" style="margin:0">${t('pageN',p)} · <span class="katx">${esc(katName(kat))}</span></p><p class="ndate">${esc(dline(n))}</p></div>${editing?'':`<button class="btn ghost small edb" id="nd-edit">${t('editNote')}</button>`}</div>
   ${editing?`<form id="ef" class="panel edf" autocomplete="off"><b class="edt">${t('editTitle')}</b>
    <label class="f" for="ek">${t('katLbl')}</label><select id="ek">${ks.map(k=>`<option value="${esc(k)}"${kat===k?' selected':''}>${esc(katName(k))}</option>`).join('')}</select>
@@ -590,7 +594,7 @@ R.notad=()=>{
   pager(g('pg'),v,gi,d=>{ndView=v+d;R.notad()});
   g('nd-pg')&&(g('nd-pg').onclick=()=>{ndView=p;R.notad()});
   showPage(g('pg'),v,gi);
-  g('nd-back').onclick=()=>{editing=false;tab=n.arkib?'arkib':'semua';go('library')};
+  g('nd-back').onclick=()=>{editing=false;if(dari)return balikDari();tab=n.arkib?'arkib':'semua';go('library')};
   g('nd-edit')&&(g('nd-edit').onclick=()=>{editing=true;R.notad();const w=g('ew');w&&w.focus()});
   g('ew')&&(grow(g('ew')),g('ew').oninput=e=>grow(e.target));
   if(editing){g('ec').onclick=()=>{editing=false;R.notad()};
@@ -680,15 +684,15 @@ function toast(m){let t=document.querySelector('.toast');if(!t){t=document.creat
 
 /* ---------- routing ---------- */
 function go(r){if(location.hash==='#'+r)render();else location.hash=r}
-function render(kekal){if(!Q)return;const r=(location.hash||'#home').slice(1),y=window.scrollY;(R[r]||R.home)();markTab(R[r]?r:'home');MJ.lencana();window.scrollTo(0,kekal===true?y:0)}
+function render(kekal){if(!Q)return;const r=(location.hash||'#home').slice(1),y=window.scrollY;if(r!=='nota'&&r!=='notad')dari=null;(R[r]||R.home)();markTab(R[r]?r:'home');MJ.lencana();window.scrollTo(0,kekal===true?y:0)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){e.preventDefault();go(b.dataset.go)}});
 document.querySelectorAll('[data-tab-go]').forEach(b=>b.onclick=()=>{const t=b.dataset.tabGo;go(t==='uji'?(S?'soalan':'mod'):t)});
 const TABOF={home:'home',ringkasan:'uji',mod:'uji',soalan:'uji',surah:'uji',teka:'uji',jawapan:'uji',ayatv:'uji',nota:'library',notad:'library',library:'library',pencapaian:'pencapaian'};
-function markTab(r){const t=TABOF[r]||'home';document.querySelectorAll('[data-tab-go]').forEach(b=>b.dataset.tabGo===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
+function markTab(r){const t=dari&&(r==='nota'||r==='notad')?dari.r:TABOF[r]||'home';document.querySelectorAll('[data-tab-go]').forEach(b=>b.dataset.tabGo===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
 // Ciri murajaah (jadual.js + murajaah.js) disambung di sini sahaja.
-const MJ=window.Murajaah({V,R,TX,TABOF,IC,t,go,toast,esc,store,ub,pageOf,juzOf,gIdx,sName,katName,live,bindOpen,render,eksport:()=>exportNotes(),Q:()=>Q,bukaNota:id=>{openNote=id;editing=false;ndView=0;go('notad')},
+const MJ=window.Murajaah({V,R,TX,TABOF,IC,t,go,toast,esc,store,ub,pageOf,juzOf,gIdx,sName,katName,live,bindOpen,render,eksport:()=>exportNotes(),Q:()=>Q,bukaNota:(id,b)=>{openNote=id;editing=false;ndView=0;dari=b||null;go('notad')},
   // Borang catatan baharu bermula pada ayat pertama muka surat p.
-  tambahNota:p=>{const gi=ub(Q.as,Q.ps[p-1])-1,su=ub(FA,gi);form.surah=su;form.ayah=gi-FA[su-1]+1;form.kata='';go('nota')}});
+  tambahNota:(p,b)=>{const gi=ub(Q.as,Q.ps[p-1])-1,su=ub(FA,gi);form.surah=su;form.ayah=gi-FA[su-1]+1;form.kata='';dari=b||null;go('nota')}});
 applyLang();
 document.getElementById('brand').onclick=()=>go('home');
 addEventListener('hashchange',render);

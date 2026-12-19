@@ -90,13 +90,15 @@ function helai(tajuk,isi){tutup();dlg=document.createElement('dialog');dlg.class
   dlg.innerHTML=`<div class="hl-in"><div class="hl-t"><h2>${esc(tajuk)}</h2><button class="hl-x" aria-label="${t('mjTutup')}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>${isi}</div>`;
   document.body.appendChild(dlg);const d=dlg;d.querySelector('.hl-x').onclick=tutup;d.onclick=e=>{if(e.target===d)tutup()};d.oncancel=e=>{e.preventDefault();tutup()};d.showModal();return d}
 function notaHTML(L){return L.length?`<div class="sect">${t('mjLemahN',L.length)}</div><div class="group">${L.slice(0,12).map(n=>`<button class="dn" data-nota="${esc(n.id)}"><span><b>${esc(c.sName(n.surah))} : ${n.ayah}</b><small class="dn-s" dir="auto">${esc(n.perkataan||c.katName(n.kategori))}</small></span><em class="chev" aria-hidden="true">›</em></button>`).join('')}</div>`:''}
-function ikatNota(d){d.querySelectorAll('[data-nota]').forEach(b=>b.onclick=()=>{const id=b.dataset.nota;tutup();c.bukaNota(id)})}
+// balik: fungsi untuk buka semula helai ini bila pengguna tekan kembali dari catatan.
+const kembali=f=>({r:'murajaah',l:t('tabMj'),f});
+function ikatNota(d,balik){d.querySelectorAll('[data-nota]').forEach(b=>b.onclick=()=>{const id=b.dataset.nota;tutup();c.bukaNota(id,balik&&kembali(balik))})}
 const lepas=(m)=>{simpan();tutup();toast(m||t('mjTersimpan'));c.render(true)};
 
 /* ---- pengukur muka surat: bar meninggi, slide hingga muka surat terakhir yang diulang ---- */
 // v = muka surat terakhir yang dipilih (dari-1 = belum pilih). ubah(v) dipanggil setiap kali berubah.
-function palang(el,juz,dari,ke,ubah){
-  const n=ke-dari+1,w=el.querySelector('.pb'),bar=w.querySelector('.pb-b');let v=dari-1;
+function palang(el,juz,dari,ke,ubah,v0){
+  const n=ke-dari+1,w=el.querySelector('.pb'),bar=w.querySelector('.pb-b');let v=v0>=dari&&v0<=ke?v0:dari-1;
   bar.innerHTML=Array.from({length:n},(_,i)=>'<i></i>').join('');
   w.querySelector('.pb-k').innerHTML=`<span>${dari}</span><span>${ke}</span>`;
   const lukis=()=>{bar.querySelectorAll('i').forEach((x,i)=>x.classList.toggle('on',dari+i<=v));
@@ -110,7 +112,7 @@ function palang(el,juz,dari,ke,ubah){
   lukis()}
 const palangHTML=(dari,ke)=>`<div class="pb" role="slider" tabindex="0" aria-label="${t('mjSlide')}" aria-valuemin="${dari-1}" aria-valuemax="${ke}"><div class="pb-b"></div><div class="pb-k"></div></div>`;
 // Rekod ulangan: x = tugas {k, juz, dari, ke}
-function hBaca(x){
+function hBaca(x,v0){
   const j=x.juz;let v=x.dari-1;
   const d=helai(`${t(x.k==='baki'?'mjBakiT':'mjUl')} · ${t('juzN',j)}`,`<p class="pb-t" aria-live="polite"><b></b><small></small></p>${palangHTML(x.dari,x.ke)}
     <button class="btn" id="hl-ok" disabled>${t('mjSimpan')}</button><button class="btn ghost" id="hl-c" style="margin-top:10px">${t('mjTambahC')}</button><div id="hl-n"></div>`);
@@ -118,9 +120,9 @@ function hBaca(x){
   palang(d,j,x.dari,x.ke,y=>{v=y;const ada=v>=x.dari;g('hl-ok').disabled=!ada;
     d.querySelector('.pb-t b').textContent=ada?t('ms',x.dari,v):t('ms',x.dari,x.ke);
     d.querySelector('.pb-t small').textContent=ada?`${t('mjBilMs',v-x.dari+1)} · ${mush(j,x.dari,v)} · ${surah(j,x.dari,v)}`:t('mjSlide');
-    g('hl-n').innerHTML=notaHTML(lemah(j,x.dari,ada?v:x.ke));ikatNota(d)});
+    g('hl-n').innerHTML=notaHTML(lemah(j,x.dari,ada?v:x.ke));ikatNota(d,()=>hBaca(x,v))},v0);
   g('hl-ok').onclick=()=>{if(J.rekodBaca(s,x.k,j,v,hi()))lepas()};
-  g('hl-c').onclick=()=>{tutup();c.tambahNota(p0(j)+Math.max(v,x.dari)-1)}}
+  g('hl-c').onclick=()=>{const v1=v;tutup();c.tambahNota(p0(j)+Math.max(v,x.dari)-1,kembali(()=>hBaca(x,v1)))}}
 function hLain(j0){
   let j=j0||s.gilir[0]||(s.plan?s.plan.juz:1),a=1,b=1;
   const d=helai(t('mjLain'),'<div id="lb"></div>');
@@ -194,7 +196,7 @@ function hJuz(j){
   const bt=(id,k,cl='ghost')=>`<button class="btn ${cl}" id="${id}">${t(k)}</button>`;
   const d=helai(t('juzN',j),`<p class="sub">${mush(j,1,n)} · ${esc(surah(j,1,n))}</p>${x==='hafal'?`<div class="jr"><b>${t('mjBaru')}</b><span>${t('mjProg',s.plan.siap,n)}</span><small>${J.anggarSiap(s.plan)?t('mjAnggar',tk(J.anggarSiap(s.plan))):t('mjSusunS')}</small></div>`:''}${baris}
   <div class="jb">${no?bt('ju','mjUlangS',''):''}${x==='hafal'?bt('jm','mjUbahJ'):''}${x==='belum'?bt('jm','mjMulaH',''):''}${x!=='dapat'?bt('jd','mjTandaD'):''}${x!=='belum'?`<button class="link del" id="jx">${t('mjBuang')}</button>`:''}</div>${notaHTML(lemah(j,1,n))}`);
-  const on=(i,f)=>{const b=d.querySelector('#'+i);b&&(b.onclick=f)};ikatNota(d);
+  const on=(i,f)=>{const b=d.querySelector('#'+i);b&&(b.onclick=f)};ikatNota(d,()=>hJuz(j));
   on('ju',()=>{const u=J.ulangan(s,hi()).find(y=>y.juz===j&&!y.siap);u?hBaca(u):hLain(j)});on('jm',()=>hSusun(j));on('jd',()=>{J.tandaDapat(s,j);lepas()});
   let yakin=false;on('jx',e=>{if(!yakin){yakin=true;e.currentTarget.textContent=t('mjBuangY');return}J.buang(s,j);lepas()})}
 
