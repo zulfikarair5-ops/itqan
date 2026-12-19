@@ -164,3 +164,16 @@ header{padding-top:calc(env(safe-area-inset-top,0px) + 20px);padding-bottom:14px
 :root[data-mode=dark] body::before{background:radial-gradient(60% 34% at 92% -8%,rgba(117,251,132,.13),transparent 72%),radial-gradient(60% 34% at 108% 40%,rgba(117,251,132,.07),transparent 72%),radial-gradient(70% 34% at 30% 106%,rgba(117,251,132,.09),transparent 72%)}
 html[data-mode=light] body::before{background:radial-gradient(60% 34% at 92% -8%,rgba(80,225,115,.22),transparent 72%),radial-gradient(60% 34% at 106% 40%,rgba(80,225,115,.16),transparent 72%),radial-gradient(70% 34% at 30% 104%,rgba(80,225,115,.2),transparent 72%)}
 .tg-b .tg-l{align-self:flex-start;margin-top:6px;padding:4px 0;font-size:13.5px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+/* Peta juzuk malap: petak setiap muka surat */
+.mp{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 10px}
+.mp-k{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:74px;padding:8px 2px 6px;border-radius:16px;border:1px solid var(--line);background:var(--soft)}
+.mp-k small{font-size:11.5px;font-weight:650;color:var(--muted);font-variant-numeric:tabular-nums}
+.mp-k b{font-family:Hafs,serif;font-weight:400;font-size:19px;line-height:1.5;color:var(--ink);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mp-k.ok{background:var(--btn);border-color:transparent}.mp-k.ok b,.mp-k.ok small{color:var(--onbtn)}
+.mp-k.kini{border:2px solid var(--gold);background:color-mix(in srgb,var(--gold) 12%,transparent)}
+.mp-w{position:absolute;top:7px;right:8px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.mp-k.ok .mp-w{background:var(--onbtn)}
+.mp-l{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin:0 2px 18px}
+.mp-l span{display:flex;align-items:center;gap:6px}.mp-l i{width:12px;height:12px;border-radius:4px;border:1px solid var(--line);background:var(--soft)}
+.mp-l i.ok{background:var(--btn);border-color:transparent}.mp-l i.kini{border:2px solid var(--gold)}
+.mp-k b.pj{font-size:13.5px;letter-spacing:-.02em}

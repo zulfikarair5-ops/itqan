@@ -5,7 +5,7 @@ ms:{tabMj:'Murajaah',mjHari:'Jadual',mjPeta:'Peta juzuk',mjKal:'Rekod',mjJHT:'Ja
  mjSetT:'Susun jadual anda',mjSetS:'Tandakan juzuk cerah (yang sudah dapat). Anda akan ulang sejuzuk sehari ikut turutan.',mjBelum:'belum',mjDapat:'cerah',
  mjSedang:'Juzuk yang sedang dihafal',mjTiada:'Tiada buat masa ini',mjTempoh:'Siapkan dalam',mjMinggu:n=>n+' minggu',mjHariN:n=>n+' hari',mjKurangH:'Kurang sehari',mjTambahH:'Tambah sehari',
  mjKadar:(a,b,r)=>`${a===b?a:a+'–'+b} muka surat sehari${r?`, ${r} hari tanpa hafalan baru`:''}`,mjKetat:'Ketat: kalau tertinggal sehari, tarikh siap akan terlajak.',mjSimpanT:'Simpan tempoh',mjTempohOK:'Tempoh ditukar',
- mjSlide:'Slide hingga muka surat terakhir yang kau ulang',mjBilMs:n=>`${n} muka surat`,mjTambahC:'Tambah catatan murajaah',mjBakiT:'Baki ulangan',mjLk:'Langkau hari ni',mjLkT:'Dilangkau',mjLkN:'Esok sambung juzuk ni, giliran undur sehari',mjLkB:'Batal langkau',mjStatT:'Statistik ulangan',mjStatMg:'Minggu ini',mjStatBl:'Bulan ini',mjStatPr:'Purata sehari',mjStatS:'Dalam muka surat. Purata dikira daripada 30 hari lepas.',mjBacaS:'Rekod bacaan',
+ mjSlide:'Slide hingga muka surat terakhir yang kau ulang',mjBilMs:n=>`${n} muka surat`,mjTambahC:'Tambah catatan murajaah',mjBakiT:'Baki ulangan',mjMalapT:j=>`Peta juzuk malap · Juzuk ${j}`,mjMalapS:(a,n)=>`${a} daripada ${n} muka surat sudah dihafal`,mjMalapK:['Dihafal','Hari ini','Belum'],mjLk:'Langkau hari ni',mjLkT:'Dilangkau',mjLkN:'Esok sambung juzuk ni, giliran undur sehari',mjLkB:'Batal langkau',mjStatT:'Statistik ulangan',mjStatMg:'Minggu ini',mjStatBl:'Bulan ini',mjStatPr:'Purata sehari',mjStatS:'Dalam muka surat. Purata dikira daripada 30 hari lepas.',mjBacaS:'Rekod bacaan',
  mjRentak:'Siapkan juzuk dalam',mjRentakN:n=>n===10?'2 minggu':'4 minggu',mjRentakS:n=>n===10?'10 ms seminggu':'5 ms seminggu',mjMgMula:'Mula pada',mjMgIni:d=>`Minggu ini · ${d}`,mjMgDepan:d=>`Minggu depan · ${d}`,mjDariMs:'Mula dari muka surat',
  mjSusun:'Susun jadual hafalan',mjSusunS:'Belum ada jadual mingguan untuk juzuk ini.',mjSusunB:'Susun',mjSimpanJ:'Simpan jadual',mjJadualOK:'Jadual disimpan',mjUbahJ:'Ubah jadual',mjMgT:'Hafalan minggu ini',mjMgDT:'Hafalan minggu depan',mjPratonton:'Jadual minggu pertama',
  mjJn:{baru:'Hari pertama untuk blok ni',ulang:k=>k>1?`Hari ${['','pertama','kedua','ketiga','keempat','kelima'][k]||'ke-'+k} untuk blok ni`:'Ulang blok ni',gabung:'Gabung muka surat minggu ni',satu:'Muka surat baru hari ni',hujung:'Ulang hujung minggu',ubah:'Diubah sendiri'},
@@ -33,7 +33,7 @@ en:{tabMj:'Revision',mjHari:'Schedule',mjPeta:'Juz map',mjKal:'Records',mjJHT:'T
  mjSetT:'Set up your schedule',mjSetS:'Mark your clear juz (already memorised). You will revise one juz a day, in order.',mjBelum:'not yet',mjDapat:'clear',
  mjSedang:'Juz being memorised',mjTiada:'None for now',mjTempoh:'Finish within',mjMinggu:n=>n+(n===1?' week':' weeks'),mjHariN:n=>n+(n===1?' day':' days'),mjKurangH:'One day less',mjTambahH:'One day more',
  mjKadar:(a,b,r)=>`${a===b?a:a+'–'+b} page${b>1?'s':''} a day${r?`, ${r} day${r>1?'s':''} with nothing new`:''}`,mjKetat:'Tight: miss one day and the finish date will slip.',mjSimpanT:'Save duration',mjTempohOK:'Duration changed',
- mjSlide:'Slide to the last page you revised',mjBilMs:n=>`${n} page${n>1?'s':''}`,mjTambahC:'Add revision note',mjBakiT:'Carried over',mjLk:'Skip today',mjLkT:'Skipped',mjLkN:'Continues tomorrow, rotation moves back a day',mjLkB:'Undo skip',mjStatT:'Revision stats',mjStatMg:'This week',mjStatBl:'This month',mjStatPr:'Daily average',mjStatS:'In pages. The average covers the last 30 days.',mjBacaS:'Record reading',
+ mjSlide:'Slide to the last page you revised',mjBilMs:n=>`${n} page${n>1?'s':''}`,mjTambahC:'Add revision note',mjBakiT:'Carried over',mjMalapT:j=>`Juz in progress · Juz ${j}`,mjMalapS:(a,n)=>`${a} of ${n} pages memorised`,mjMalapK:['Memorised','Today','Not yet'],mjLk:'Skip today',mjLkT:'Skipped',mjLkN:'Continues tomorrow, rotation moves back a day',mjLkB:'Undo skip',mjStatT:'Revision stats',mjStatMg:'This week',mjStatBl:'This month',mjStatPr:'Daily average',mjStatS:'In pages. The average covers the last 30 days.',mjBacaS:'Record reading',
  mjRentak:'Finish the juz in',mjRentakN:n=>n===10?'2 weeks':'4 weeks',mjRentakS:n=>n===10?'10 pp. a week':'5 pp. a week',mjMgMula:'Start',mjMgIni:d=>`This week · ${d}`,mjMgDepan:d=>`Next week · ${d}`,mjDariMs:'Start from page',
  mjSusun:'Set up memorisation plan',mjSusunS:'This juz has no weekly plan yet.',mjSusunB:'Set up',mjSimpanJ:'Save plan',mjJadualOK:'Plan saved',mjUbahJ:'Edit plan',mjMgT:'This week',mjMgDT:'Next week',mjPratonton:'First week',
  mjJn:{baru:'First day for this block',ulang:k=>k>1?`Day ${k} for this block`:'Repeat this block',gabung:'Combine this week\'s pages',satu:'New page today',hujung:'Weekend review',ubah:'Changed by you'},
@@ -224,10 +224,20 @@ function vHari(){
   <button class="addq" data-mj="lain"><i aria-hidden="true">${c.IC.pen}</i><span><b>${t('mjLain')}</b><small>${t('mjLainS')}</small></span><em aria-hidden="true">+</em></button>
   ${H.selesai.length?`<div class="sect">${t('mjSudah')}${akhir&&akhir.d===h&&akhir.lama?`<button class="link" data-mj="batal">${t('mjBatal')}</button>`:''}</div><div class="group">${H.selesai.slice().reverse().map(l=>logTxt(l)+'</div>').join('')}</div>`:''}
   ${mingguHTML()}`}
+// Peta juzuk malap: satu petak untuk setiap muka surat, dengan perkataan pertama muka surat itu.
+const katAwal=p=>{const q=Q(),i=q.ps[p-1];let w=(q.w[i]||'').replace(/[\u06DE\u06E9]/g,'').trim();if(!w)w=q.w[i+1]||'';return w};
+function malapHTML(){
+  const p=s.plan;if(!p)return '';const j=p.juz,n=nMs(j),a=p0(j),H=J.hariIni(s,hi()),b=H.baru&&!H.baru.siap?H.baru:null;
+  const kotak=Array.from({length:n},(_,i)=>{const m=i+1,k=m<=p.siap?'ok':b&&m>=b.dari&&m<=b.ke?'kini':'',lm=lemah(j,m,m).length;
+    return `<div class="mp-k ${k}" role="listitem" aria-label="${t('ms',m,m)}, ${t('mjMalapK')[k==='ok'?0:k?1:2]}"><small>${m}</small>${(w=>`<b dir="rtl" lang="ar"${w.length>11?' class="pj"':''}>${esc(w)}</b>`)(katAwal(a+i))}${lm?'<i class="mp-w" aria-hidden="true"></i>':''}</div>`}).join('');
+  return `<div class="sect">${t('mjMalapT',j)}</div><p class="sub">${t('mjMalapS',Math.min(p.siap,n),n)}</p>
+  <div class="mp" role="list">${kotak}</div>
+  <div class="mp-l"><span><i class="ok"></i>${t('mjMalapK')[0]}</span><span><i class="kini"></i>${t('mjMalapK')[1]}</span><span><i></i>${t('mjMalapK')[2]}</span></div>`}
 function vPeta(){
   return `<p class="sub">${t('mjPetaS')}</p><div class="pt">${Array.from({length:30},(_,i)=>i+1).map(j=>{const x=J.status(s,j),e=s.akhir[j],lalu=e?t('mjLalu',J.beza(e.d,hi())):'–';
     const ket=x==='hafal'?t('mjProg',s.plan.siap,s.plan.n):x==='dapat'?lalu:'–';
     return `<button class="${x}" data-juz="${j}" aria-label="${t('juzN',j)}, ${x==='belum'?t('mjBelum'):x==='hafal'?t('mjSedang')+', '+ket:t('mjDapat')+', '+(e?t('mjAkhir',lalu):t('mjBelumU'))}"><b>${j}</b><small>${ket}</small></button>`}).join('')}</div>
+  ${malapHTML()}
   <button class="addq" data-mj="sandar"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M5 21h14"/></svg></i><span><b>${t('mjSandar')}</b><small>${t('mjSandarS')}</small></span></button>`}
 // Papan rekod: juzuk cerah yang habis diulang, dan hafalan baru juzuk malap, minggu ini dan bulan ini.
 function papanHTML(){const h=hi(),mg=J.isnin(h),bl=h.slice(0,8)+'01';
