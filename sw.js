@@ -1,5 +1,5 @@
 // Itqan service worker: keeps the app and the mushaf data available offline.
-const VERSION = 'itqan-v1';
+const VERSION = 'itqan-v2';
 const SHELL = ['./', 'index.html', 'styles.css', 'tema.css', 'jadual.js', 'murajaah.js', 'app.js', 'manifest.webmanifest',
   'data/quran.json', 'data/mushaf.json', 'data/hafs.ttf', 'icons/icon.svg', 'icons/apple-touch-icon.png',
   'icons/icon-192.png', 'icons/icon-512.png'];
@@ -22,12 +22,20 @@ self.addEventListener('fetch', e => {
   if (url.origin !== location.origin && !isFont) return;
   // App files: network first so updates arrive, cache as fallback for offline.
   // Big data and fonts: cache first.
+  if (req.mode === 'navigate') e.waitUntil(pulih());
   const cacheFirst = isFont || url.pathname.includes('/data/');
   e.respondWith(cacheFirst
     ? caches.match(req).then(hit => hit || fetch(req).then(res => store(req, res)))
     : fetch(req).then(res => store(req, res)).catch(() =>
         caches.match(req, { ignoreSearch: true }).then(hit => hit || caches.match('index.html'))));
 });
+
+// Shafawi di alamat github.io yang sama memadam semua cache lain bila ia dikemas kini.
+// Setiap kali app dibuka, isi semula fail asas yang hilang.
+async function pulih() {
+  const c = await caches.open(VERSION);
+  await Promise.all(SHELL.map(async f => { if (!await c.match(f)) await c.add(f).catch(() => {}); }));
+}
 
 function store(req, res) {
   if (res && (res.ok || res.type === 'opaque')) {
