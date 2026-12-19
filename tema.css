@@ -122,7 +122,12 @@ html[data-mode=light] .hl{background:rgba(246,251,247,.94)}html[data-mode=light]
 /* Pemilih tempoh hafalan */
 .tp button{min-width:0;padding:0 2px;white-space:nowrap}.tpo .tp button{height:44px}.stp.kecil{gap:14px;margin:2px 0 8px}.stp.kecil output{font-size:24px;min-width:104px;letter-spacing:-.02em}.stp.kecil button{width:44px;height:44px;font-size:22px}
 .panel .stp.kecil button{background:var(--accs);color:var(--ink)}.tpo .sub{text-align:center;margin:0 0 10px}.tpo .fine{text-align:center;margin:0 0 12px;padding:0}.tpo .fine:empty{display:none}
-/* Suis "Sabtu & Ahad hari ulang" dalam pemilih tempoh. input.tg berkongsi nama kelas dengan kad tugas .tg, jadi gaya kad dibuang. */
-.sw2.hu{margin:14px 0 2px;text-align:left;align-items:flex-start;font-size:15px}
-.sw2.hu span{flex:1}.sw2.hu small{display:block;text-align:left;font-weight:500;margin-top:2px}
-input.tg{padding:0;border:0;box-shadow:none;display:inline-block;gap:0}
+/* Jadual hafalan mingguan */
+button.lg.hd{width:100%;background:none;border:0;border-top:1px solid var(--line);text-align:left;color:inherit;font:inherit;cursor:pointer;flex-wrap:nowrap;min-height:44px}
+.group>button.lg.hd:first-child{border-top:0}
+.lg.hd.kini{background:var(--accs)}.lg.hd.kini b{color:var(--acc)}.lg.hd.lalu span{opacity:.6}
+.lg.hd .tg-ok{flex:none}.lg.hd .chev{font-style:normal;color:var(--muted);font-size:20px}
+.sect .link{font-size:13px;letter-spacing:0;text-transform:none}
+.sj .row{margin-top:4px}.sj .sect{margin-top:18px}.sjp .lt{font-size:12.5px;text-align:right}
+.sj .tp button{height:auto;min-height:52px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}.sj .tp small{font-size:12px;font-weight:500;color:var(--muted)}
+.sj .row{flex-direction:column;gap:0}
