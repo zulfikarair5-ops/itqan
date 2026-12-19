@@ -20,7 +20,7 @@ const TX={
   credit:'Teks dan susun atur Mushaf Madinah: KFGQPC, melalui dataset quran-text (CC BY 4.0).',
   modes:{rawak:['30 juzuk','Mana-mana ayat dalam Quran'],juz:['Juzuk','Pilih satu juzuk'],surah:['Surah','Pilih satu surah'],julat:['Julat muka surat','Dari muka surat X hingga Y'],maqra:["Awal maqra'","Ayat pertama setiap maqra' (rubu' hizb)"],awalsurah:['Awal surah','Ayat pertama setiap surah'],nota:['Dari nota','Ayat sebelum setiap ayat lemah']},
   surah:'Surah',fromPage:'Dari muka surat',to:'Hingga',scope:'Skop',all30:'Semua 30 juzuk',inSel:n=>`${n} ayat dalam pilihan ini`,
-  notaMode:(n,w)=>`${n} nota aktif${w?' dalam '+w:''}. App akan tanya ayat sebelum setiap ayat lemah.`,noInScope:'Tiada nota aktif dalam pilihan ini.',noActive:'Tiada nota aktif lagi. Catat ayat lemah dahulu.',
+  notaMode:(n,w)=>`${n} nota aktif${w?' dalam '+w:''}`,noInScope:'Tiada nota aktif dalam pilihan ini.',noActive:'Tiada nota aktif lagi. Catat ayat lemah dahulu.',
   modTitle:'Tebuk Hafazan',back:'‹ Kembali',pickMode:'Pilih mod hafazan',start:'Mula',
   lblSurah:n=>'Surah '+n,lblPages:(a,b)=>`Muka surat ${a}–${b}`,noAyat:'Tiada ayat dalam pilihan ini',
   nextAyah:'Ayat seterusnya',qSave:'Tak lancar? Simpan ke Catatan',qSaved:'Sudah dalam Catatan',qSavedT:'Ayat disimpan ke Catatan',qNote:'Disimpan semasa Tebuk Ayat',prevAyah:'Ayat sebelumnya',hint:'Petunjuk',hintAsk:'Kurang pasti? Lihat petunjuk',hintMore:'Petunjuk',qN:n=>'Soalan '+n,contAyah:'Sambung ayat ini',idBoth:'Kenal Pasti Surah &amp; Kedudukan Ayat',endSess:'Tamat sesi',
@@ -35,7 +35,7 @@ const TX={
   libSub:'Ayat lemah, ikut turutan mushaf',addNoteAria:'Tambah nota',addNote:'＋ Nota',filterAria:'Tapis nota',fAktif:'Aktif',fSelesai:'Selesai',fSemua:'Semua',
   emptyList:'Tiada nota dalam senarai ini.',noNotes:'Belum ada nota',noNotesSub:'Catat ayat yang selalu tersangkut, kemudian tanda setiap kali anda ulang.',firstNote:'Catat nota pertama',demo:'Isi 3 nota contoh untuk cuba',
   markDone:'Pindah ke Arkib',unArk:'Kembalikan ke Semua',revOf5:n=>`${n} daripada 5 ulangan`,dataBackup:'Data &amp; sandaran',exp:'Eksport sandaran',expSub:'Nota, jadual murajaah dan skor',imp:'Import sandaran',impSub:'Pulihkan daripada fail sandaran',
-  off:'Mushaf luar talian',offSub:'Simpan semua muka surat (kira-kira 36 MB)',fine:'Semua rekod disimpan dalam telefon ini sahaja. Eksport sekali-sekala supaya tidak hilang bila tukar telefon. Fail eksport daripada Shafawi juga boleh diimport.',
+  off:'Mushaf luar talian',offSub:'Simpan semua muka surat (kira-kira 36 MB)',fine:'Rekod disimpan dalam telefon ini sahaja. Eksport sekali-sekala.',
   savingN:(n,t)=>`Menyimpan… ${n}/${t}`,failN:n=>`${n} fail gagal. Tekan untuk cuba lagi`,allSaved:'Semua muka surat disimpan ✓',
   score:'Skor',progSub:'Rekod setiap sesi uji anda',noHist:'Belum ada sesi',noHistSub:'Tamatkan satu sesi Tebuk Ayat dan skornya akan direkod di sini.',quote:'Murajaah itu amanah, masyi itu satu anugerah.',ptsM:n=>`+${n} markah`,ruleTxt:'Setiap soalan 2 markah: surah betul 1 markah, kedudukan betul 1 markah.',ptsN:n=>`+${n}`,
   sumTitle:'Sesi tamat',sumPts:(a,b,n)=>`${a}/${b} markah · ${n} soalan`,sumSurah:'Surah',sumPos:'Kedudukan',
@@ -47,7 +47,7 @@ const TX={
   editNote:'Edit',editTitle:'Edit nota',saveEdit:'Simpan',cancel:'Batal',edited:'Nota dikemas kini',
   dCat:d=>'Dicatat '+d,dEdit:d=>'dikemas kini '+d,dArk:d=>'Diarkibkan '+d,noDate:'Tiada tarikh',
   archive:'Arkibkan nota',archived:'Nota dipindah ke Arkib',inArkib:'Nota ini dalam Arkib. Pulihkan untuk ulang kaji semula.',arkib:'Arkib',arkibN:n=>`Arkib · ${n} nota`,arkibSub:'Nota yang diarkibkan. Buka untuk pulihkan.',
-  restore:'Pulihkan ke Catatan',restored:'Nota dipulihkan',delForever:'Padam kekal',tapDelForever:'Tekan lagi untuk padam kekal',deleted2:'Nota dipadam kekal',emptyArkib:'Tiada nota dalam Arkib. Tekan bulatan pada kad nota untuk pindahkan ke sini.',emptyAll:'Semua nota sudah diarkibkan.',
+  restore:'Pulihkan ke Catatan',restored:'Nota dipulihkan',delForever:'Padam kekal',tapDelForever:'Tekan lagi untuk padam kekal',deleted2:'Nota dipadam kekal',emptyArkib:'Tiada nota dalam Arkib.',emptyAll:'Semua nota sudah diarkibkan.',
   filter:'Tapis',fJuz:'Juzuk',fSurah:'Surah',fDate:'Tarikh dicatat',fAll:'Semua',dToday:'Hari ini',d7:'7 hari lepas',d30:'30 hari lepas',dPick:'Pilih tarikh…',clearF:'Kosongkan tapisan',noMatch:'Tiada nota sepadan dengan tapisan.',imported:n=>`${n} nota diimport`,badFile:'Fail ini bukan sandaran Itqan atau Shafawi',hMon:['Muharam','Safar','Rabiulawal','Rabiulakhir','Jamadilawal','Jamadilakhir','Rejab','Syaaban','Ramadan','Syawal','Zulkaedah','Zulhijah']},
  en:{
   langAria:'Language',brandAria:'Itqan, go to Home',themeDark:'Switch to dark mode',themeLight:'Switch to light mode',
@@ -60,7 +60,7 @@ const TX={
   credit:'Mushaf Madinah text and layout: KFGQPC, via the quran-text dataset (CC BY 4.0).',
   modes:{rawak:['All 30 juz','Any ayah in the Quran'],juz:['Juz','Pick one juz'],surah:['Surah','Pick one surah'],julat:['Page range','From page X to Y'],maqra:["Start of maqra'","First ayah of each maqra' (rub' al-hizb)"],awalsurah:['Start of surah','First ayah of each surah'],nota:['From notes','The ayah before each weak ayah']},
   surah:'Surah',fromPage:'From page',to:'To',scope:'Scope',all30:'All 30 juz',inSel:n=>`${n} ayahs in this selection`,
-  notaMode:(n,w)=>`${n} active note${n===1?'':'s'}${w?' in '+w:''}. The app will ask the ayah before each weak ayah.`,noInScope:'No active notes in this selection.',noActive:'No active notes yet. Note down your weak ayahs first.',
+  notaMode:(n,w)=>`${n} active note${n===1?'':'s'}${w?' in '+w:''}`,noInScope:'No active notes in this selection.',noActive:'No active notes yet. Note down your weak ayahs first.',
   modTitle:'Memorization Test',back:'‹ Back',pickMode:'Choose a test mode',start:'Start',
   lblSurah:n=>'Surah '+n,lblPages:(a,b)=>`Pages ${a}–${b}`,noAyat:'No ayahs in this selection',
   nextAyah:'Next ayah',qSave:'Not fluent? Save to Notes',qSaved:'Already in Notes',qSavedT:'Ayah saved to Notes',qNote:'Saved during Test',prevAyah:'Previous ayah',hint:'Hint',hintAsk:'Not sure? Show a hint',hintMore:'Hint',qN:n=>'Question '+n,contAyah:'Continue this ayah',idBoth:'Identify Surah &amp; Ayah Position',endSess:'End session',
@@ -75,7 +75,7 @@ const TX={
   libSub:'Weak ayahs, in mushaf order',addNoteAria:'Add note',addNote:'＋ Note',filterAria:'Filter notes',fAktif:'Active',fSelesai:'Done',fSemua:'All',
   emptyList:'No notes in this list.',noNotes:'No notes yet',noNotesSub:'Note down ayahs you often get stuck on, then tick them each time you revise.',firstNote:'Write your first note',demo:'Add 3 sample notes to try',
   markDone:'Move to Archive',unArk:'Move back to All',revOf5:n=>`${n} of 5 revisions`,dataBackup:'Data &amp; backup',exp:'Export backup',expSub:'Notes, revision schedule and scores',imp:'Import backup',impSub:'Restore from a backup file',
-  off:'Offline mushaf',offSub:'Save all pages (about 36 MB)',fine:'All records are stored on this phone only. Export now and then so they are not lost when you change phones. Export files from Shafawi can be imported too.',
+  off:'Offline mushaf',offSub:'Save all pages (about 36 MB)',fine:'Records are stored on this phone only. Export now and then.',
   savingN:(n,t)=>`Saving… ${n}/${t}`,failN:n=>`${n} files failed. Tap to try again`,allSaved:'All pages saved ✓',
   score:'Score',progSub:'A record of every test session',noHist:'No sessions yet',noHistSub:'Finish an Ayah Test session and its score will be recorded here.',quote:'Muraja\'ah is a trust; fluent recitation is a gift.',ptsM:n=>`+${n} pt`,ruleTxt:'Each question is worth 2 points: 1 for the correct surah, 1 for the correct position.',ptsN:n=>`+${n}`,
   sumTitle:'Session complete',sumPts:(a,b,n)=>`${a}/${b} points · ${n} questions`,sumSurah:'Surah',sumPos:'Position',
@@ -87,7 +87,7 @@ const TX={
   editNote:'Edit',editTitle:'Edit note',saveEdit:'Save',cancel:'Cancel',edited:'Note updated',
   dCat:d=>'Noted '+d,dEdit:d=>'edited '+d,dArk:d=>'Archived '+d,noDate:'No date',
   archive:'Archive note',archived:'Note moved to Archive',inArkib:'This note is in the Archive. Restore it to revise it again.',arkib:'Archive',arkibN:n=>`Archive · ${n} notes`,arkibSub:'Archived notes. Open one to restore it.',
-  restore:'Restore to Notes',restored:'Note restored',delForever:'Delete forever',tapDelForever:'Tap again to delete forever',deleted2:'Note deleted forever',emptyArkib:'No notes in the Archive. Tap the circle on a note card to move it here.',emptyAll:'All notes are archived.',
+  restore:'Restore to Notes',restored:'Note restored',delForever:'Delete forever',tapDelForever:'Tap again to delete forever',deleted2:'Note deleted forever',emptyArkib:'No notes in the Archive.',emptyAll:'All notes are archived.',
   filter:'Filter',fJuz:'Juz',fSurah:'Surah',fDate:'Date noted',fAll:'All',dToday:'Today',d7:'Last 7 days',d30:'Last 30 days',dPick:'Pick a date…',clearF:'Clear filters',noMatch:'No notes match these filters.',imported:n=>`${n} notes imported`,badFile:'This file is not an Itqan or Shafawi backup',}};
 let LANG=store.get('lang','ms');if(!TX[LANG])LANG='ms';
 const t=(k,...a)=>{const v=TX[LANG][k]??TX.ms[k];return typeof v==='function'?v(...a):v};
@@ -317,11 +317,11 @@ R.home=()=>{
   // Utama (20 Dis 2026, permintaan pengguna): tiga bahagian sahaja, iaitu jadual murajaah hari ini, Tebuk hafazan dan Tambah catatan.
   const L=hist.length?hist[hist.length-1]:null,td=new Date();
   // Tebuk hafazan (20 Dis 2026, permintaan pengguna): sentiasa terus ke pilihan mod, bukan ulang sesi lepas; sesi terakhir hanya dipapar sebagai info.
-  const sesi=`<button class="addq" data-go="mod"><i aria-hidden="true">${IC.book}</i><span><b>${t('startT')}</b><small>${L?`${t('lastSess')} ${fdate(L.t)} · ${pct(L)}%`:t('hTebukSub')}</small></span><em class="chev" aria-hidden="true">›</em></button>`;
+  const sesi=`<button class="addq" data-go="mod"><i aria-hidden="true">${IC.book}</i><span><b>${t('startT')}</b>${L?`<small>${t('lastSess')} ${fdate(L.t)} · ${pct(L)}%</small>`:''}</span><em class="chev" aria-hidden="true">›</em></button>`;
   V.innerHTML=`<div class="hm-head"><p class="hm-day">${t('days')[td.getDay()]}, ${td.getDate()} ${t('mon')[td.getMonth()]}</p><h1 class="duo">${t('hm1')}<br><span>${t('hm2')}</span></h1></div>
   <section class="hm-s"><h2 class="sect">${t('hmJ')}</h2>${MJ.kadUtama()}</section>
   <section class="hm-s"><h2 class="sect">${t('hmT')}</h2>${sesi}</section>
-  <section class="hm-s"><h2 class="sect">${t('hmC')}</h2><button class="addq" data-go="nota"><i aria-hidden="true">${IC.pen}</i><span><b>${t('addT')}</b><small>${t('addS')}</small></span><em aria-hidden="true">+</em></button></section>`;
+  <section class="hm-s"><h2 class="sect">${t('hmC')}</h2><button class="addq" data-go="nota"><i aria-hidden="true">${IC.pen}</i><span><b>${t('addT')}</b></span><em aria-hidden="true">+</em></button></section>`;
   bindOpen()};
 
 /* ---------- skor & sejarah sesi ---------- */
@@ -336,7 +336,7 @@ function fdate(iso){const d=new Date(iso),td=new Date();const y=new Date(td);y.s
   return dkey(d)===dkey(td)?t('today'):`${t('days')[d.getDay()]} ${d.getDate()} ${t('mon')[d.getMonth()]}`}
 const ftime=iso=>{const d=new Date(iso);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
 function histHTML(){
-  if(!hist.length)return `<div class="empty">${star(IC.book,'gold')}<b>${t('noHist')}</b>${t('noHistSub')}<div style="margin-top:14px"><button class="btn" data-go="mod">${t('hTebuk')}</button></div></div>`;
+  if(!hist.length)return `<div class="empty">${star(IC.book,'gold')}<b>${t('noHist')}</b><div style="margin-top:14px"><button class="btn" data-go="mod">${t('hTebuk')}</button></div></div>`;
   const td=new Date(),days=[];
   for(let i=6;i>=0;i--){const d=new Date(td);d.setDate(td.getDate()-i);const k=dkey(d),L=hist.filter(h=>dkey(new Date(h.t))===k);
     const P=L.reduce((a,h)=>a+h.pts,0),X=L.reduce((a,h)=>a+h.max,0);days.push({d,v:X?Math.round(P*100/X):null,k:L.length,today:i===0})}
@@ -347,7 +347,7 @@ function histHTML(){
   return `<div class="sect">${t('progT')}${vs.length?`<span>${t('avgN',avg)}</span>`:''}</div>
   <div class="group pad chart" role="img" aria-label="${t('chartAria')}"><div class="bars">${bars}</div></div>
   <div class="sect">${t('histT')}</div><div class="group">${rows}</div>`}
-R.pencapaian=()=>{V.innerHTML=`<h1>${t('tabProg')}</h1><p class="sub" style="margin-bottom:0">${t('progSub')}</p>${histHTML()}<p class="credit">${t('credit')}</p>`};
+R.pencapaian=()=>{V.innerHTML=`<h1>${t('tabProg')}</h1>${histHTML()}<p class="credit">${t('credit')}</p>`};
 function scoreHTML(){const c=S.sc;if(!c.n)return '';return `<div class="scorep" role="status" aria-label="${t('score')} ${c.pts}/${c.n*2}"><small>${t('score')}</small><b>${c.pts}<span>/${c.n*2}</span></b></div>`}
 function finish(){
   const c=S.sc,cfg=S.cfg;
@@ -370,7 +370,7 @@ R.ringkasan=()=>{
   <p class="rule">${t('ruleTxt')}</p>
   <figure class="quote">${ORN}<blockquote>${t('quote')}</blockquote></figure>
   ${L.wrong.length?`<div class="sect">${t('wrongT')}<span>${L.wrong.length}</span></div>
-  <div class="group">${L.wrong.map((w,i)=>`<button class="grow wr" data-wi="${i}"><span><b>${esc(ref(w.gi))}</b><span class="aw" lang="ar">${ayHead(w.gi)}</span></span><span class="wt">${!w.s?`<em class="mk no">${t('wrongS')}</em>`:''}${!w.p?`<em class="mk no">${t('wrongP')}</em>`:''}</span><em class="chev" aria-hidden="true">›</em></button>`).join('')}</div><p class="tapwr">${t('tapWr')}</p>
+  <div class="group">${L.wrong.map((w,i)=>`<button class="grow wr" data-wi="${i}"><span><b>${esc(ref(w.gi))}</b><span class="aw" lang="ar">${ayHead(w.gi)}</span></span><span class="wt">${!w.s?`<em class="mk no">${t('wrongS')}</em>`:''}${!w.p?`<em class="mk no">${t('wrongP')}</em>`:''}</span><em class="chev" aria-hidden="true">›</em></button>`).join('')}</div>
   <button class="btn" id="svw" style="margin-top:14px"${W.length?'':' disabled'}>${W.length?t('saveWrong',W.length):t('allSavedW')}</button>`:''}
   <div style="display:grid;gap:4px;margin-top:10px"><button class="btn ${L.wrong.length?'ghost':''}" data-go="mod">${t('newSess')}</button><button class="link" data-go="home" style="justify-self:center">${t('toHome')}</button></div>`;
   V.querySelectorAll('[data-wi]').forEach(b=>b.onclick=()=>{sumY=scrollY;wrView={gi:L.wrong[+b.dataset.wi].gi,v:0};go('ayatv')});
@@ -415,10 +415,10 @@ R.mod=()=>{
    <div style="flex:1.4"><label class="f" for="ns">${t('fSurah')}</label><select id="ns"><option value="0">${t('fAll')}</option>${surs.map(x=>`<option value="${x}"${sel.ns===x?' selected':''}>${x}. ${esc(sName(x))}</option>`).join('')}</select></div></div>
    <p class="sub" style="margin:10px 2px 0">${nAct?t('notaMode',nAct,notaWhere()):t('noInScope')}</p>`:`<p class="sub" style="margin:12px 0 0">${t('noActive')}</p>`}
   V.innerHTML=`<div class="top"><h1>${t('modTitle')}</h1><button class="link" data-go="home">${t('back')}</button></div>
-  <p class="sub" style="margin-bottom:6px">${t('pickMode')}</p>${ORN}
+  ${ORN}
   <div class="modes">${MODES.map((m,i)=>`<button class="mode" data-mode="${m}" aria-pressed="${sel.mode===m}">${star(i+1)}<div><b>${t('modes')[m][0]}</b><span>${t('modes')[m][1]}</span></div><i class="tick"></i></button>`).join('')}</div>
   <div class="opts">${o}</div>
-  <p class="rule">${t('ruleTxt')}</p><div style="margin-top:14px"><button class="btn" id="mula"${(sel.mode==='nota'&&!nAct)||((sel.mode==='maqra'||sel.mode==='awalsurah')&&!pool().length)?' disabled':''}>${t('start')}</button></div>`;
+  <div style="margin-top:14px"><button class="btn" id="mula"${(sel.mode==='nota'&&!nAct)||((sel.mode==='maqra'||sel.mode==='awalsurah')&&!pool().length)?' disabled':''}>${t('start')}</button></div>`;
   V.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{sel.mode=b.dataset.mode;R.mod()});
   const g=id=>document.getElementById(id);
   g('juz')&&(g('juz').onchange=e=>sel.juz=+e.target.value);
@@ -548,7 +548,7 @@ let form={surah:1,ayah:1,kat:KAT[0],lain:'',kata:''};
 R.nota=()=>{
   const n=Q.s[form.surah-1][2];if(form.ayah>n)form.ayah=n;
   V.innerHTML=`<div class="top"><h1>${t('hNota')}</h1>${dari?`<button class="btn ghost small" id="nb-back">${esc(dari.l)}</button>`:`<button class="btn ghost small" data-go="library">${t('tabLib')}</button>`}</div>
-  <p class="sub" style="margin-bottom:6px">${t('noteHint')}</p>${ORN}
+  ${ORN}
   <form id="nf" autocomplete="off" class="panel">
   <div class="row"><div style="flex:1.6"><label class="f" for="fs">${t('surah')}</label><select id="fs">${Q.s.map((x,i)=>`<option value="${i+1}"${form.surah==i+1?' selected':''}>${i+1}. ${esc(sName(i+1))}</option>`).join('')}</select></div>
   <div><label class="f" for="fa">${t('ayah')}</label><select id="fa">${Array.from({length:n},(_,i)=>`<option${form.ayah==i+1?' selected':''}>${i+1}</option>`).join('')}</select></div></div>
@@ -631,10 +631,10 @@ R.library=()=>{
    <label class="f" for="fd">${t('fDate')}</label><select id="fd">${[['',t('fAll')],['today',t('dToday')],['7',t('d7')],['30',t('d30')],['pick',t('dPick')]].map(o=>`<option value="${o[0]}"${F.d===o[0]?' selected':''}>${o[1]}</option>`).join('')}</select>
    ${F.d==='pick'?`<input type="date" id="fday" value="${F.day}" max="${ymd(new Date().toISOString())}">`:''}
    ${fc||F.d?`<button class="link" id="fclr">${t('clearF')}</button>`:''}</div>`;
-  V.innerHTML=`<div class="top"><div><h1>${t('tabLib')}</h1><p class="sub" style="margin:0">${t('libSub')}</p></div><button class="btn small addn" data-go="nota" aria-label="${t('addNoteAria')}">${t('addNote')}</button></div>
+  V.innerHTML=`<div class="top"><div><h1>${t('tabLib')}</h1></div><button class="btn small addn" data-go="nota" aria-label="${t('addNoteAria')}">${t('addNote')}</button></div>
   ${LV.length?`<div class="segrow"><div class="seg" role="group" aria-label="${t('filterAria')}">${[['semua',t('fSemua'),nAll],['arkib',t('arkib'),nArk]].map(t=>`<button data-tab="${t[0]}" aria-pressed="${tab===t[0]}">${t[1]} ${t[2]}</button>`).join('')}</div>
   <button class="fbtn" id="fbtn" aria-expanded="${fopen}" aria-label="${t('filter')}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>${fc?`<b>${fc}</b>`:''}</button></div>${fopen?fp:''}`:''}
-  <div class="list">${L.length?L.map(n=>noteCard(n,ndate(n.dibuat)||t('noDate'))).join(''):LV.length?`<div class="empty">${fc?`${t('noMatch')}${fopen?'':`<div><button class="link" id="fclr2">${t('clearF')}</button></div>`}`:tab==='arkib'?t('emptyArkib'):t('emptyAll')}</div>`:`<div class="empty">${star(IC.pen,'gold')}<b>${t('noNotes')}</b>${t('noNotesSub')}<div style="margin-top:14px;display:grid;gap:6px"><button class="btn" data-go="nota">${t('firstNote')}</button>${notes.length?'':`<button class="link" id="demo">${t('demo')}</button>`}</div></div>`}</div>
+  <div class="list">${L.length?L.map(n=>noteCard(n,ndate(n.dibuat)||t('noDate'))).join(''):LV.length?`<div class="empty">${fc?`${t('noMatch')}${fopen?'':`<div><button class="link" id="fclr2">${t('clearF')}</button></div>`}`:tab==='arkib'?t('emptyArkib'):t('emptyAll')}</div>`:`<div class="empty">${star(IC.pen,'gold')}<b>${t('noNotes')}</b><div style="margin-top:14px;display:grid;gap:6px"><button class="btn" data-go="nota">${t('firstNote')}</button>${notes.length?'':`<button class="link" id="demo">${t('demo')}</button>`}</div></div>`}</div>
   <details class="datab"><summary class="sect">${t('dataBackup')}</summary>
   <div class="group">
     <button class="grow" id="ex"><i><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M5 21h14"/></svg></i><span><b>${t('exp')}</b><small>${t('expSub')}</small></span><em>›</em></button>
