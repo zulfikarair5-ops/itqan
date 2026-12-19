@@ -35,9 +35,9 @@ test('Juzuk 5, 10 muka surat seminggu: sama dengan jadual pengguna',()=>{
   A.deepEqual(Array.from({length:14},(_,i)=>julatH(s,i)),['1-5','1-5','6-10','6-10','1-10','1-10','1-10','11-15','11-15','16-20','16-20','11-20','1-10','11-20']);
   A.deepEqual([0,1,2,3,4,5].map(i=>{const h=J.hafal(s,E(i));return [h.jenis,h.k]}),[['baru',1],['ulang',2],['baru',1],['ulang',2],['gabung',0],['hujung',0]]);
   A.equal(J.anggarSiap(s.plan),E(11));A.equal(J.hafal(s,E(14)).rehat,true)});
-test('4 minggu (5 ms seminggu): satu muka surat sehari, hujung minggu ulang kumpulan 10 semasa',()=>{
+test('4 minggu (5 ms seminggu): satu muka surat sehari, hujung minggu ulang semua yang sudah dihafal',()=>{
   const a=J.rancang(S(),5,20,IS,1,5),W=k=>Array.from({length:7},(_,i)=>julatH(a,i+7*k));
-  A.deepEqual([W(0),W(1),W(2),W(3)],[['1-1','2-2','3-3','4-4','5-5','1-5','1-5'],['6-6','7-7','8-8','9-9','10-10','1-10','1-10'],['11-11','12-12','13-13','14-14','15-15','11-15','11-15'],['16-16','17-17','18-18','19-19','20-20','11-20','11-20']]);
+  A.deepEqual([W(0),W(1),W(2),W(3)],[['1-1','2-2','3-3','4-4','5-5','1-5','1-5'],['6-6','7-7','8-8','9-9','10-10','1-10','1-10'],['11-11','12-12','13-13','14-14','15-15','1-15','1-15'],['16-16','17-17','18-18','19-19','20-20','1-20','1-20']]);
   A.equal(J.hafal(a,IS).jenis,'satu');A.equal(J.anggarSiap(a.plan),E(25));A.equal(J.hafal(a,E(28)).rehat,true)});
 test('juzuk 21 muka surat: minggu akhir satu muka surat sahaja',()=>{
   const s=J.rancang(S(),5,21,IS,1,10);A.deepEqual(Array.from({length:7},(_,i)=>julatH(s,i+14)),['21-21','21-21','21-21','21-21','21-21','1-10','11-21'])});
@@ -58,7 +58,7 @@ test('ubah hari: tukar muka surat, tiada hafalan, kembali ikut templat',()=>{
 test('susun semula minggu depan: 5 muka surat dari ms 11, minggu lama kekal',()=>{
   const s=J.rancang(S(),5,20,IS,1,10);J.ubahHari(s,E(9),[1,2]);J.susun(s,E(8),11,5);
   A.deepEqual(Array.from({length:7},(_,i)=>julatH(s,i)),['1-5','1-5','6-10','6-10','1-10','1-10','1-10']);
-  A.deepEqual(Array.from({length:7},(_,i)=>julatH(s,i+7)),['11-11','12-12','13-13','14-14','15-15','11-15','11-15']);
+  A.deepEqual(Array.from({length:7},(_,i)=>julatH(s,i+7)),['11-11','12-12','13-13','14-14','15-15','1-15','1-15']);
   A.equal(s.plan.siap,10);A.deepEqual(s.gilir,[1,2,3,4,5])});
 test('mula di tengah juzuk: muka surat sebelumnya dianggap sudah dihafal',()=>{
   const s=J.rancang(S(),5,20,IS,11,10);A.equal(s.plan.siap,10);A.deepEqual(s.gilir,[1,2,3,4,5]);A.equal(julatH(s,0),'11-15');A.equal(julatH(s,5),'1-10')});

@@ -42,7 +42,7 @@ function seterusnya(s,hi,n){
    m = Isnin minggu itu, a = muka surat baru pertama minggu itu, p = 5 / 10 / 20 muka surat baru seminggu.
    Minggu selepas entri terakhir menyambung dengan p yang sama. ubah = tugas hari yang ditukar sendiri ([0,0] = tiada hafalan).
    Corak 10: Isn-Sel blok 1, Rab-Kha blok 2, Jum gabung, Sab/Ahd ulang semua yang sudah dihafal.
-   Corak 5: satu muka surat baru sehari Isn-Jum; Sab dan Ahd ulang kumpulan 10 muka surat semasa (1-5, 1-10, 11-15, 11-20). */
+   Corak 5: satu muka surat baru sehari Isn-Jum; Sab dan Ahd ulang semua yang sudah dihafal (1-5, 1-10, 1-15, 1-20). */
 function minggu(p,d){
   const m=isnin(d),L=(p.minggu||[]).filter(x=>x.m<=m);if(!L.length)return null;
   const e=L[L.length-1],k=Math.round(beza(e.m,m)/7);return {m,a:e.a+k*e.p,p:e.p}}
@@ -50,7 +50,7 @@ function minggu(p,d){
 // k = hari ke berapa untuk blok yang sama (1 = blok baru).
 function templat(a,p,n,h){
   if(a>n)return null;const e=Math.min(n,a+p-1),B=[];
-  if(p===5){if(h>4){const g=Math.floor((a-1)/10)*10+1;return {dari:g,ke:e,jenis:'hujung',k:0}}
+  if(p===5){if(h>4)return {dari:1,ke:e,jenis:'hujung',k:0};
     const x=a+h;return x<=e?{dari:x,ke:x,jenis:'satu',k:0}:{dari:a,ke:e,jenis:'ulang',k:0}}for(let x=a;x<=e;x+=5)B.push([x,Math.min(e,x+4)]);
   if(h>4){if(e<=10)return {dari:1,ke:e,jenis:'hujung',k:0};const t=Math.round(e/10)*5;return h===5?{dari:1,ke:t,jenis:'hujung',k:0}:{dari:t+1,ke:e,jenis:'hujung',k:0}}
   if(h===4)return B.length>1?{dari:a,ke:e,jenis:'gabung',k:0}:{dari:B[0][0],ke:B[0][1],jenis:'ulang',k:p===5?5:0};

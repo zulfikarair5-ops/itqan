@@ -21,7 +21,7 @@ App murajaah peribadi, disalin daripada [Shafawi](https://github.com/zulfikarair
 - Juzuk yang sedang dihafal masuk giliran sebagai separuh pertama sebaik separuh itu siap.
 - Hafalan baru ikut templat mingguan (minggu bermula Isnin), dua pilihan:
   - **2 minggu (10 ms seminggu):** Isn–Sel ms 1–5, Rab–Kha ms 6–10, Jum ms 1–10, Sab & Ahd ulang. Minggu kedua: 11–15, 16–20, Jum 11–20, Sab 1–10, Ahd 11–20.
-  - **4 minggu (5 ms seminggu):** satu muka surat baru sehari Isn–Jum; Sab & Ahd ulang kumpulan 10 semasa (1–5, 1–10, 11–15, 11–20).
+  - **4 minggu (5 ms seminggu):** satu muka surat baru sehari Isn–Jum; Sab & Ahd ulang semua yang sudah dihafal (1–5, 1–10, 1–15, 1–20).
 - Setiap hari boleh diubah sendiri (muka surat lain atau tiada hafalan). Jadual boleh disusun semula mulai minggu ini atau minggu depan; muka surat sebelum titik mula dianggap sudah dihafal.
 - Tekan Siap: muka surat yang belum pernah dihafal direkod sebagai hafalan baru, selainnya sebagai ulangan juzuk semasa.
 
