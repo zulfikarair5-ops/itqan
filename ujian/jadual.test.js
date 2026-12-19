@@ -79,3 +79,29 @@ test('import jadual mingguan: data rosak dibuang',()=>{
   const o=JSON.parse(JSON.stringify(s));o.plan.minggu.push({m:E(2),a:1,p:10},{m:E(7),a:1,p:20});o.plan.ubah[E(3)]=[9,2];o.plan.ubah['x']=[1,2];
   A.deepEqual(J.bersih(o).plan,s.plan)});
 test('isnin dan hari dalam minggu',()=>{A.equal(J.isnin('2026-12-27'),IS);A.equal(J.isnin(IS),IS);A.equal(J.hk('2026-12-26'),5);A.equal(J.hujung('2026-12-27'),true)});
+
+test('langkau: juzuk sama disambung esok, tidak jadi baki, giliran undur sehari', () => {
+  J.setN(() => 20);
+  const s = J.mula(J.kosong(), [1, 2, 3]);
+  const d = '2026-12-21';
+  J.gulung(s, d); A.equal(s.ul.juz, 1);
+  J.rekodBaca(s, 'hari', 1, 6, d);
+  A.ok(J.langkau(s, d, true));
+  A.equal(J.hariIni(s, d).tinggal, 0);
+  A.deepEqual(J.ulangPada(s, d, J.tambah(d, 1)), [1]);
+  A.deepEqual(J.ulangPada(s, d, J.tambah(d, 2)), [2]);
+  const e = J.tambah(d, 1); J.gulung(s, e);
+  A.equal(s.tunggak.length, 0);
+  A.deepEqual([s.ul.juz, s.ul.dari, s.ul.ke], [1, 7, 20]);
+  J.gulung(s, J.tambah(d, 2)); A.equal(s.ul.juz, 2);
+  A.deepEqual(s.tunggak.map(x => [x.juz, x.dari]), [[1, 7]]);
+});
+
+test('batal langkau: kembali jadi baki seperti biasa', () => {
+  J.setN(() => 20);
+  const s = J.mula(J.kosong(), [1, 2]);
+  const d = '2026-12-21';
+  J.gulung(s, d); J.langkau(s, d, true); J.langkau(s, d, false);
+  J.gulung(s, J.tambah(d, 1));
+  A.equal(s.ul.juz, 2); A.deepEqual(s.tunggak.map(x => x.juz), [1]);
+});
