@@ -21,6 +21,7 @@ App murajaah peribadi, disalin daripada [Shafawi](https://github.com/zulfikarair
 - Juzuk yang sedang dihafal masuk giliran sebagai separuh pertama sebaik separuh itu siap.
 - Hafalan baru dihadkan 3 muka surat sehari. Tempoh 7 hingga 60 hari: butang 1–4 minggu, dilaras dengan − / +.
 - Muka surat diagih sekata sepanjang tempoh. Bila tempoh melebihi bilangan muka surat, ada hari tanpa hafalan baru (ulang yang baru dapat sahaja).
+- Sabtu & Ahad hari ulang (suis dalam pemilih tempoh, asal hidup; jadual lama tanpa medan `hu` dianggap hidup): tiada hafalan baru pada hujung minggu, dan tugas "Hari ulang" meliputi semua muka surat juzuk semasa yang sudah dihafal. Kadar dan tarikh siap dikira ikut hari Isnin–Jumaat sahaja. Giliran ulangan juzuk lama berjalan seperti biasa.
 
 ## Jalankan
 

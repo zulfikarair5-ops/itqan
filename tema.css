@@ -122,3 +122,7 @@ html[data-mode=light] .hl{background:rgba(246,251,247,.94)}html[data-mode=light]
 /* Pemilih tempoh hafalan */
 .tp button{min-width:0;padding:0 2px;white-space:nowrap}.tpo .tp button{height:44px}.stp.kecil{gap:14px;margin:2px 0 8px}.stp.kecil output{font-size:24px;min-width:104px;letter-spacing:-.02em}.stp.kecil button{width:44px;height:44px;font-size:22px}
 .panel .stp.kecil button{background:var(--accs);color:var(--ink)}.tpo .sub{text-align:center;margin:0 0 10px}.tpo .fine{text-align:center;margin:0 0 12px;padding:0}.tpo .fine:empty{display:none}
+/* Suis "Sabtu & Ahad hari ulang" dalam pemilih tempoh. input.tg berkongsi nama kelas dengan kad tugas .tg, jadi gaya kad dibuang. */
+.sw2.hu{margin:14px 0 2px;text-align:left;align-items:flex-start;font-size:15px}
+.sw2.hu span{flex:1}.sw2.hu small{display:block;text-align:left;font-weight:500;margin-top:2px}
+input.tg{padding:0;border:0;box-shadow:none;display:inline-block;gap:0}
