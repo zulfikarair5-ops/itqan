@@ -1,7 +1,7 @@
 // Tab Murajaah: skrin sahaja. Logik jadual dalam jadual.js; dipanggil oleh app.js melalui window.Murajaah(ctx).
 (function(){
 const TX={
-ms:{tabMj:'Murajaah',mjHari:'Hari ini',mjPeta:'Peta juzuk',mjKal:'Kalendar',mjPapar:'Paparan murajaah',
+ms:{tabMj:'Murajaah',mjHari:'Jadual',mjPeta:'Peta juzuk',mjKal:'Rekod',mjJHT:'Jadual hari ini',mjJMT:'Jadual minggu ini',mjJDT:'Jadual minggu depan',mjHafalL:'Hafalan',mjUlangL:'Ulangan',mjTiadaJ:'Tiada jadual',mjRkUl:'Ulangan juzuk cerah',mjRkUlS:'Juzuk cerah yang habis diulang',mjRkBaru:'Hafalan juzuk malap',mjRkBaruS:'Muka surat baru yang dihafal',mjKali:n=>`${n} kali`,mjMsN:n=>`${n} ms`,mjHarianT:'Rekod harian',mjRekodJ:'Rekod',mjUbahL:'Ubah',mjPapar:'Paparan murajaah',
  mjSetT:'Susun jadual anda',mjSetS:'Tandakan juzuk cerah (yang sudah dapat). Anda akan ulang sejuzuk sehari ikut turutan.',mjBelum:'belum',mjDapat:'cerah',
  mjSedang:'Juzuk yang sedang dihafal',mjTiada:'Tiada buat masa ini',mjTempoh:'Siapkan dalam',mjMinggu:n=>n+' minggu',mjHariN:n=>n+' hari',mjKurangH:'Kurang sehari',mjTambahH:'Tambah sehari',
  mjKadar:(a,b,r)=>`${a===b?a:a+'–'+b} muka surat sehari${r?`, ${r} hari tanpa hafalan baru`:''}`,mjKetat:'Ketat: kalau tertinggal sehari, tarikh siap akan terlajak.',mjSimpanT:'Simpan tempoh',mjTempohOK:'Tempoh ditukar',
@@ -29,7 +29,7 @@ ms:{tabMj:'Murajaah',mjHari:'Hari ini',mjPeta:'Peta juzuk',mjKal:'Kalendar',mjPa
  mjPetaS:'Bila kali terakhir setiap juzuk dibaca.',mjKalS:(a,b)=>`${a} daripada ${b} hari ada murajaah`,mjLepas:'Bulan sebelum',mjDepan:'Bulan selepas',mjTiadaR:'Tiada rekod pada hari ini.',mjBebas:'Bacaan lain',
  mjSandar:'Simpan sandaran',mjSandarS:'Catatan, jadual dan skor dalam satu fail',mjHomeS:'Tanda juzuk yang sudah dapat, app susun sejuzuk sehari.',mjBuka:'Buka senarai',mjAda:'ada murajaah',mjEsok:'esok',
  mjGantiImp:'Fail ini mengandungi jadual murajaah. Gantikan jadual dalam telefon ini?'},
-en:{tabMj:'Revision',mjHari:'Today',mjPeta:'Juz map',mjKal:'Calendar',mjPapar:'Revision views',
+en:{tabMj:'Revision',mjHari:'Schedule',mjPeta:'Juz map',mjKal:'Records',mjJHT:'Today',mjJMT:'This week',mjJDT:'Next week',mjHafalL:'Memorise',mjUlangL:'Revise',mjTiadaJ:'Nothing scheduled',mjRkUl:'Clear juz revised',mjRkUlS:'Clear juz revised to the end',mjRkBaru:'Faint juz memorised',mjRkBaruS:'New pages memorised',mjKali:n=>`${n} time${n===1?'':'s'}`,mjMsN:n=>`${n} pp.`,mjHarianT:'Daily records',mjRekodJ:'Record',mjUbahL:'Edit',mjPapar:'Revision views',
  mjSetT:'Set up your schedule',mjSetS:'Mark your clear juz (already memorised). You will revise one juz a day, in order.',mjBelum:'not yet',mjDapat:'clear',
  mjSedang:'Juz being memorised',mjTiada:'None for now',mjTempoh:'Finish within',mjMinggu:n=>n+(n===1?' week':' weeks'),mjHariN:n=>n+(n===1?' day':' days'),mjKurangH:'One day less',mjTambahH:'One day more',
  mjKadar:(a,b,r)=>`${a===b?a:a+'–'+b} page${b>1?'s':''} a day${r?`, ${r} day${r>1?'s':''} with nothing new`:''}`,mjKetat:'Tight: miss one day and the finish date will slip.',mjSimpanT:'Save duration',mjTempohOK:'Duration changed',
@@ -97,7 +97,7 @@ const lepas=(m)=>{simpan();tutup();toast(m||t('mjTersimpan'));c.render(true)};
 // v = muka surat terakhir yang dipilih (dari-1 = belum pilih). ubah(v) dipanggil setiap kali berubah.
 function palang(el,juz,dari,ke,ubah){
   const n=ke-dari+1,w=el.querySelector('.pb'),bar=w.querySelector('.pb-b');let v=dari-1;
-  bar.innerHTML=Array.from({length:n},(_,i)=>`<i style="height:${Math.round(22+78*(i+1)/n)}%"></i>`).join('');
+  bar.innerHTML=Array.from({length:n},(_,i)=>'<i></i>').join('');
   w.querySelector('.pb-k').innerHTML=`<span>${dari}</span><span>${ke}</span>`;
   const lukis=()=>{bar.querySelectorAll('i').forEach((x,i)=>x.classList.toggle('on',dari+i<=v));
     w.setAttribute('aria-valuenow',Math.max(v,dari-1));w.setAttribute('aria-valuetext',v<dari?t('mjSlide'):t('ms',dari,v));ubah(v)};
@@ -172,11 +172,21 @@ function hHari(dt){
     const g=i=>d.querySelector('#'+i);g('ha').onchange=e=>{a=+e.target.value;lukis()};g('hb').onchange=e=>{b=+e.target.value;lukis()};
     g('hl-ok').onclick=()=>{J.ubahHari(s,dt,[a,b]);lepas(t('mjHariOK'))};g('h0').onclick=()=>{J.ubahHari(s,dt,[0,0]);lepas(t('mjHariOK'))};g('hx')&&(g('hx').onclick=()=>{J.ubahHari(s,dt,null);lepas(t('mjHariOK'))})};
   lukis()}
+// Jadual minggu ini dalam bentuk kalendar: tekan tarikh untuk lihat jadual hari itu.
+let pilihM=null;
 function mingguHTML(){
-  const p=s.plan;if(!p||!p.minggu.length)return '';const h=hi(),depan=!J.minggu(p,h)&&p.minggu[0].m>h,m=depan?p.minggu[0].m:h;
-  return `<div class="sect">${t(depan?'mjMgDT':'mjMgT')}<button class="link" data-mj="susun">${t('mjUbahJ')}</button></div><div class="group">${J.mingguIni(s,m).map(x=>{
-    const isi=x.rehat?t('mjTiadaH'):[t('ms',x.dari,x.ke),jnTxt(x)].filter(Boolean).join(' · '),lalu=x.d<h,sudah=!x.rehat&&x.siap;
-    return `<button class="lg hd${x.d===h?' kini':''}${lalu?' lalu':''}" data-hd="${x.d}" aria-label="${tkPenuh(x.d)}, ${isi}${sudah?', '+t('mjSiap'):''}"><span><b>${tkPenuh(x.d)}</b><small>${isi}</small></span>${sudah?`<i class="tg-ok" aria-hidden="true">${CK}</i>`:'<em class="chev" aria-hidden="true">›</em>'}</button>`}).join('')}</div>`}
+  const p=s.plan,h=hi(),depan=p&&p.minggu.length&&!J.minggu(p,h)&&p.minggu[0].m>h,m=depan?p.minggu[0].m:J.isnin(h);
+  if(!pilihM||J.isnin(pilihM)!==m)pilihM=depan?m:h;
+  const H=J.mingguIni(s,m),x=H.find(y=>y.d===pilihM)||H[0],U=J.ulangPada(s,h,x.d);
+  const hari=H.map(y=>{const [,mm,dd]=y.d.split('-').map(Number),ada=p&&!y.rehat&&!y.perlu,ul=J.ulangPada(s,h,y.d).length,sudah=y.d<=h&&J.logHari(s,y.d).length;
+    return `<button class="wk-d${y.d===h?' kini':''}" data-wd="${y.d}" aria-pressed="${y.d===pilihM}" aria-label="${tkPenuh(y.d)}"><small>${t('dayS')[(J.hk(y.d)+1)%7]}</small><b>${dd}</b><span class="wk-t">${ada?'<i class="t-h"></i>':''}${ul?'<i class="t-u"></i>':''}${sudah?`<i class="t-ok">${CK}</i>`:''}</span></button>`}).join('');
+  const rows=[];
+  if(p){const isi=x.rehat||x.perlu?t(x.perlu?'mjSusunS':'mjTiadaH'):[`${t('juzN',p.juz)} · ${t('ms',x.dari,x.ke)}`,jnTxt(x)].filter(Boolean).join(' · ');
+    rows.push(`<button class="lg hd" data-hd="${x.d}"><span><small>${t('mjHafalL')}</small><b>${isi}</b></span>${!x.rehat&&x.siap?`<i class="tg-ok" aria-hidden="true">${CK}</i>`:`<em class="lt">${t('mjUbahL')}</em>`}</button>`)}
+  U.forEach(j=>{const L=s.log.filter(l=>l.d===x.d&&l.jenis==='ulang'&&l.juz===j),isi=L.length?L.map(l=>t('ms',l.dari,l.ke)).join(', '):t('ms',1,J.status(s,j)==='hafal'?Math.floor(nMs(j)/2):nMs(j));
+    rows.push(`<div class="lg"><span><small>${t('mjUlangL')}</small><b>${t('juzN',j)} · ${isi}</b></span>${L.some(l=>l.habis)?`<i class="tg-ok" aria-hidden="true">${CK}</i>`:''}</div>`)});
+  return `<div class="sect">${t(depan?'mjJDT':'mjJMT')}${p&&p.minggu.length?`<button class="link" data-mj="susun">${t('mjUbahJ')}</button>`:''}</div>
+  <div class="wk group"><div class="wk-r">${hari}</div><div class="wk-x"><p class="wk-h">${tkPenuh(x.d)}</p>${rows.join('')||`<p class="kos">${t('mjTiadaJ')}</p>`}</div></div>`}
 function hPilih(){const d=helai(t('mjPilih'),`<div class="pt">${Array.from({length:30},(_,i)=>i+1).map(j=>`<button data-pj="${j}"${J.status(s,j)!=='belum'?' disabled':''}><b>${j}</b></button>`).join('')}</div>`);d.querySelectorAll('[data-pj]').forEach(b=>b.onclick=()=>hSusun(+b.dataset.pj))}
 function hJuz(j){
   const x=J.status(s,j),n=nMs(j),e=s.akhir[j],no=s.gilir.indexOf(j)+1;
@@ -204,33 +214,31 @@ const akan=()=>J.seterusnya(s,hi(),5).map(x=>({j:x.juz,d:x.d}));
 const lamaTak=()=>{const L=s.log[s.log.length-1];return L?J.beza(L.d,hi()):0};
 
 function vHari(){
-  const h=hi(),H=J.hariIni(s,h),L=tugas(H),A=akan(),akhir=s.log[s.log.length-1],g=lamaTak();
-  const habis=!H.tinggal;
-  return `${g>1?`<p class="ingat" role="status">${t('mjLama',g)}</p>`:''}
-  ${habis?`<div class="habis"><i>${CK}</i><div><b>${t(H.selesai.length?'mjHabis':'mjTiadaT')}</b>${A.length?`<span>${t('mjNext',A[0].j,tk(A[0].d))}</span>`:''}</div></div>`:''}
+  const h=hi(),H=J.hariIni(s,h),L=tugas(H),akhir=s.log[s.log.length-1],g=lamaTak();
+  return `<div class="sect">${t('mjJHT')}</div>${g>1?`<p class="ingat" role="status">${t('mjLama',g)}</p>`:''}
+  ${!H.tinggal?`<div class="habis"><i>${CK}</i><div><b>${t(H.selesai.length?'mjHabis':'mjTiadaT')}</b></div></div>`:''}
   ${L.length?`<div class="tgs">${L.map(kad).join('')}</div>`:''}
-  ${mingguHTML()}
   ${s.plan?'':`<button class="addq" data-mj="pilih"><i aria-hidden="true">${c.IC.book}</i><span><b>${t('mjPilih')}</b><small>${t('mjPilihS')}</small></span><em aria-hidden="true">+</em></button>`}
   <button class="addq" data-mj="lain"><i aria-hidden="true">${c.IC.pen}</i><span><b>${t('mjLain')}</b><small>${t('mjLainS')}</small></span><em aria-hidden="true">+</em></button>
   ${H.selesai.length?`<div class="sect">${t('mjSudah')}${akhir&&akhir.d===h&&akhir.lama?`<button class="link" data-mj="batal">${t('mjBatal')}</button>`:''}</div><div class="group">${H.selesai.slice().reverse().map(l=>logTxt(l)+'</div>').join('')}</div>`:''}
-  ${A.length?`<div class="sect">${t('mjDatangT')}</div><div class="group">${A.slice(0,5).map(x=>`<div class="lg"><span><b>${t('juzN',x.j)}</b></span><em class="lt">${tk(x.d)}</em></div>`).join('')}</div>`:''}`}
+  ${mingguHTML()}`}
 function vPeta(){
   return `<p class="sub">${t('mjPetaS')}</p><div class="pt">${Array.from({length:30},(_,i)=>i+1).map(j=>{const x=J.status(s,j),e=s.akhir[j],lalu=e?t('mjLalu',J.beza(e.d,hi())):'–';
     const ket=x==='hafal'?t('mjProg',s.plan.siap,s.plan.n):x==='dapat'?lalu:'–';
     return `<button class="${x}" data-juz="${j}" aria-label="${t('juzN',j)}, ${x==='belum'?t('mjBelum'):x==='hafal'?t('mjSedang')+', '+ket:t('mjDapat')+', '+(e?t('mjAkhir',lalu):t('mjBelumU'))}"><b>${j}</b><small>${ket}</small></button>`}).join('')}</div>
   <button class="addq" data-mj="sandar"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M5 21h14"/></svg></i><span><b>${t('mjSandar')}</b><small>${t('mjSandarS')}</small></span></button>`}
-// Statistik ulangan: muka surat diulang (rekod ulangan dan bacaan lain).
-function statHTML(){const h=hi(),bl=h.slice(0,8)+'01',jm=J.jumlahMs(s,J.tambah(h,-29),h);
+// Papan rekod: juzuk cerah yang habis diulang, dan hafalan baru juzuk malap, minggu ini dan bulan ini.
+function papanHTML(){const h=hi(),mg=J.isnin(h),bl=h.slice(0,8)+'01';
   const kotak=(n,k)=>`<div class="st"><b>${n}</b><small>${t(k)}</small></div>`;
-  return `<div class="sect">${t('mjStatT')}</div><div class="stg">${kotak(J.jumlahMs(s,J.isnin(h),h),'mjStatMg')}${kotak(J.jumlahMs(s,bl,h),'mjStatBl')}${kotak(Math.round(jm/30*10)/10,'mjStatPr')}</div><p class="fine">${t('mjStatS')}</p>`}
+  const blok=(tj,sub,a,b)=>`<div class="rk group pad"><b class="rk-t">${t(tj)}</b><small class="rk-s">${t(sub)}</small><div class="stg">${kotak(a,'mjStatMg')}${kotak(b,'mjStatBl')}</div></div>`;
+  return blok('mjRkUl','mjRkUlS',t('mjKali',J.kiraUlang(s,mg,h)),t('mjKali',J.kiraUlang(s,bl,h)))+blok('mjRkBaru','mjRkBaruS',t('mjMsN',J.jumlahBaru(s,mg,h)),t('mjMsN',J.jumlahBaru(s,bl,h)))}
 function vKal(){
   const h=hi();if(!kal)kal=h.slice(0,7);if(!pilih||pilih.slice(0,7)!==kal)pilih=kal===h.slice(0,7)?h:null;
   const [y,m]=kal.split('-').map(Number),n=new Date(y,m,0).getDate(),w=new Date(y,m-1,1).getDay(),ada={};s.log.forEach(l=>{ada[l.d]=(ada[l.d]||0)+1});
   const ds=Array.from({length:n},(_,i)=>`${kal}-${String(i+1).padStart(2,'0')}`),lalu=ds.filter(d=>d<=h),b=lalu.filter(d=>ada[d]).length;
-  return `<div class="kt"><button class="iconbtn" data-kal="-1" aria-label="${t('mjLepas')}">‹</button><b>${t('mon')[m-1]} ${y}</b><button class="iconbtn" data-kal="1" aria-label="${t('mjDepan')}"${kal>=h.slice(0,7)?' disabled':''}>›</button></div>
+  return `${papanHTML()}<div class="sect">${t('mjHarianT')}</div><div class="kt"><button class="iconbtn" data-kal="-1" aria-label="${t('mjLepas')}">‹</button><b>${t('mon')[m-1]} ${y}</b><button class="iconbtn" data-kal="1" aria-label="${t('mjDepan')}"${kal>=h.slice(0,7)?' disabled':''}>›</button></div>
   <div class="kg group">${t('dayS').map(x=>`<span class="kh">${x}</span>`).join('')}${'<span></span>'.repeat(w)}${ds.map((d,i)=>`<button data-d="${d}" class="${ada[d]?'ada':''}${d===h?' kini':''}" aria-pressed="${d===pilih}"${d>h?' disabled':''} aria-label="${i+1} ${t('mon')[m-1]}${ada[d]?', '+t('mjAda'):''}">${i+1}</button>`).join('')}</div>
   <p class="kalS">${t('mjKalS',b,lalu.length)}</p>
-  ${statHTML()}
   ${pilih?`<div class="sect">${tk(pilih)}</div><div class="group">${s.log.filter(l=>l.d===pilih).map(l=>logTxt(l)+'</div>').join('')||`<p class="kos">${t('mjTiadaR')}</p>`}</div>`:''}`}
 
 function vSedia(){
@@ -258,13 +266,14 @@ R.murajaah=()=>{
   semua('[data-mj]',b=>({lain:()=>hLain(),pilih:hPilih,susun(){hSusun(s.plan.juz)},sandar:c.eksport,batal(){J.batal(s);simpan();toast(t('mjBatalT'));c.render(true)}})[b.dataset.mj]());
   semua('[data-juz]',b=>hJuz(+b.dataset.juz));
   semua('[data-kal]',b=>{const [y,m]=kal.split('-').map(Number),d=new Date(y,m-1+ +b.dataset.kal,1);kal=J.hari(d).slice(0,7);c.render(true)});
-  semua('[data-d]',b=>{pilih=b.dataset.d;c.render(true)})};
+  semua('[data-d]',b=>{pilih=b.dataset.d;c.render(true)});
+  semua('[data-wd]',b=>{pilihM=b.dataset.wd;c.render(true);const x=V.querySelector(`[data-wd="${pilihM}"]`);x&&x.focus({preventScroll:true})})};
 
 // Kad di skrin Utama.
 function kadUtama(){
   if(!s.sedia)return `<section class="focus"><div class="fc-top"><span class="pill">${t('tabMj')}</span></div><b class="fc-t">${t('mjSetT')}</b><p>${t('mjHomeS')}</p><div class="fc-act"><button class="btn" data-go="murajaah">${t('mjMula')}</button></div></section>`;
-  const H=J.hariIni(s,hi()),L=tugas(H).filter(x=>!x.rehat),A=akan(),g=lamaTak();
-  return `<section class="focus"><div class="fc-top"><span class="pill">${t('mjHari')}</span><span class="fc-when">${H.tinggal?t('mjTinggal',H.tinggal):''}</span></div>
+  const H=J.hariIni(s,hi()),L=tugas(H).filter(x=>!x.rehat),A=[],g=lamaTak();
+  return `<section class="focus"><div class="fc-top"><span class="pill">${tkPenuh(hi())}</span><span class="fc-when">${H.tinggal?t('mjTinggal',H.tinggal):''}</span></div>
   ${g>1?`<p class="fc-g">${t('mjLama',g)}</p>`:''}
   ${L.length?`<ul class="fl">${L.map(x=>`<li${x.siap?' class="ok"':''}><i aria-hidden="true">${x.siap?CK:''}</i><span><b>${x.tj}</b><small>${x.tag}${x.siap?' · '+t('mjSiap').toLowerCase():''}</small></span></li>`).join('')}</ul>`:`<b class="fc-t">${t(H.selesai.length?'mjHabis':'mjTiadaT')}</b>${A.length?`<p>${t('mjNext',A[0].j,tk(A[0].d))}</p>`:''}`}
   <div class="fc-act"><button class="btn" data-go="murajaah">${t('mjBuka')}</button></div></section>`}

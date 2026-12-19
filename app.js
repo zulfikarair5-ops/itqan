@@ -16,7 +16,7 @@ const TX={
   juz:'Juzuk',juzN:n=>'Juzuk '+n,pageRight:'Muka kanan',pageLeft:'Muka kiri',rehalAria:'Mushaf terbuka di atas rehal kayu',
   hTebuk:'Tebuk Ayat',hTebukSub:'Sambung ayat dan kenal pasti kedudukannya',hNota:"Catatan Muraja'ah",hNotaSub:'Rekod ayat yang selalu tersangkut',
   ringAria:(r,t)=>`${r} daripada ${t} ulangan`,activeNotes:'nota',done:'arkib',
-  hm1:'Murajaah',hm2:'hari ini.',lastSess:'Sesi terakhir',marks:(a,b)=>`${a}/${b} markah`,retest:'Uji semula',otherMode:'Mod lain',firstT:'Uji hafazan pertama anda',firstSub:'Sambung ayat, kemudian kenal pasti surah dan kedudukannya.',startT:'Mula Tebuk Ayat',kToday:'sesi hari ini',kAvg:'purata 7 hari',kNotes:'nota aktif',addT:'Tambah catatan',addS:'Tandakan ayat yang lemah',dueT:'Perlu diulang',
+  hm1:'Murajaah',hm2:'hari ini.',hmJ:'Jadual murajaah',hmT:'Tebuk hafazan',hmC:'Catatan',lastSess:'Sesi terakhir',marks:(a,b)=>`${a}/${b} markah`,retest:'Uji semula',otherMode:'Mod lain',firstT:'Uji hafazan pertama anda',firstSub:'Sambung ayat, kemudian kenal pasti surah dan kedudukannya.',startT:'Mula Tebuk Ayat',kToday:'sesi hari ini',kAvg:'purata 7 hari',kNotes:'nota aktif',addT:'Tambah catatan',addS:'Tandakan ayat yang lemah',dueT:'Perlu diulang',
   credit:'Teks dan susun atur Mushaf Madinah: KFGQPC, melalui dataset quran-text (CC BY 4.0).',
   modes:{rawak:['30 juzuk','Mana-mana ayat dalam Quran'],juz:['Juzuk','Pilih satu juzuk'],surah:['Surah','Pilih satu surah'],julat:['Julat muka surat','Dari muka surat X hingga Y'],maqra:["Awal maqra'","Ayat pertama setiap maqra' (rubu' hizb)"],awalsurah:['Awal surah','Ayat pertama setiap surah'],nota:['Dari nota','Ayat sebelum setiap ayat lemah']},
   surah:'Surah',fromPage:'Dari muka surat',to:'Hingga',scope:'Skop',all30:'Semua 30 juzuk',inSel:n=>`${n} ayat dalam pilihan ini`,
@@ -56,7 +56,7 @@ const TX={
   juz:'Juz',juzN:n=>'Juz '+n,pageRight:'Right page',pageLeft:'Left page',rehalAria:'Open mushaf on a wooden rehal',
   hTebuk:'Ayah Test',hTebukSub:'Continue the ayah and identify its position',hNota:"Muraja'ah Notes",hNotaSub:'Keep track of ayahs you often get stuck on',
   ringAria:(r,t)=>`${r} of ${t} revisions`,activeNotes:'notes',done:'archived',
-  hm1:'Murajaah',hm2:'for today.',lastSess:'Last session',marks:(a,b)=>`${a}/${b} points`,retest:'Test again',otherMode:'Other mode',firstT:'Take your first test',firstSub:'Continue the ayah, then identify its surah and position.',startT:'Start Ayah Test',kToday:'sessions today',kAvg:'7-day average',kNotes:'active notes',addT:'Add note',addS:'Mark an ayah you find hard',dueT:'Due for review',
+  hm1:'Murajaah',hm2:'for today.',hmJ:'Revision schedule',hmT:'Memorisation test',hmC:'Notes',lastSess:'Last session',marks:(a,b)=>`${a}/${b} points`,retest:'Test again',otherMode:'Other mode',firstT:'Take your first test',firstSub:'Continue the ayah, then identify its surah and position.',startT:'Start Ayah Test',kToday:'sessions today',kAvg:'7-day average',kNotes:'active notes',addT:'Add note',addS:'Mark an ayah you find hard',dueT:'Due for review',
   credit:'Mushaf Madinah text and layout: KFGQPC, via the quran-text dataset (CC BY 4.0).',
   modes:{rawak:['All 30 juz','Any ayah in the Quran'],juz:['Juz','Pick one juz'],surah:['Surah','Pick one surah'],julat:['Page range','From page X to Y'],maqra:["Start of maqra'","First ayah of each maqra' (rub' al-hizb)"],awalsurah:['Start of surah','First ayah of each surah'],nota:['From notes','The ayah before each weak ayah']},
   surah:'Surah',fromPage:'From page',to:'To',scope:'Scope',all30:'All 30 juz',inSel:n=>`${n} ayahs in this selection`,
@@ -311,21 +311,13 @@ function fitPage(root){
 /* ---------- screens ---------- */
 const R={};
 R.home=()=>{
-  // Utama (16 Dis 2026): kad sesi terakhir, ringkasan, tambah catatan, nota perlu diulang. Tiada streak / graf 7 hari.
-  const L=hist.length?hist[hist.length-1]:null,td=new Date(),k=dkey(td);
-  const today=hist.filter(h=>dkey(new Date(h.t))===k).length;
-  const wk=hist.filter(h=>td-new Date(h.t)<7*864e5),avg=wk.length?Math.round(wk.reduce((a,h)=>a+pct(h),0)/wk.length):null;
-  const LV=live(),nUl=n=>n.ulangan.filter(Boolean).length,due=LV.slice().sort((a,b)=>nUl(a)-nUl(b)||gIdx(a.surah,a.ayah)-gIdx(b.surah,b.ayah)).slice(0,2);
-  // Sesi Tebuk terakhir dalam satu baris; tempat utama untuk tugas murajaah hari ini.
+  // Utama (20 Dis 2026, permintaan pengguna): tiga bahagian sahaja, iaitu jadual murajaah hari ini, Tebuk hafazan dan Tambah catatan.
+  const L=hist.length?hist[hist.length-1]:null,td=new Date();
   const sesi=L?`<button class="addq" id="again"><i aria-hidden="true">${IC.book}</i><span><b>${t('retest')}: ${esc(label(L.cfg))}</b><small>${t('lastSess')} ${fdate(L.t)} · ${pct(L)}%</small></span><em class="chev" aria-hidden="true">›</em></button>`:`<button class="addq" data-go="mod"><i aria-hidden="true">${IC.book}</i><span><b>${t('startT')}</b><small>${t('hTebukSub')}</small></span><em class="chev" aria-hidden="true">›</em></button>`;
-  const nrow=n=>`<button class="dn" data-open="${n.id}"><i class="jz"><small>${t('juz')}</small>${nJuz(n)}</i><span><b>${esc(sName(n.surah))} : ${n.ayah}</b><span class="ub">${n.ulangan.map(x=>`<i${x?' class="on"':''}></i>`).join('')}<em>${nUl(n)}/5</em></span></span><em class="chev" aria-hidden="true">›</em></button>`;
   V.innerHTML=`<div class="hm-head"><p class="hm-day">${t('days')[td.getDay()]}, ${td.getDate()} ${t('mon')[td.getMonth()]}</p><h1 class="duo">${t('hm1')}<br><span>${t('hm2')}</span></h1></div>
-  ${MJ.kadUtama()}
-  ${sesi}
-  <div class="kpi"><div><b>${today}</b><span>${t('kToday')}</span></div><div><b>${avg==null?'–':avg+'<small>%</small>'}</b><span>${t('kAvg')}</span></div><div><b>${LV.length}</b><span>${t('kNotes')}</span></div></div>
-  <button class="addq" data-go="nota"><i aria-hidden="true">${IC.pen}</i><span><b>${t('addT')}</b><small>${t('addS')}</small></span><em aria-hidden="true">+</em></button>
-  ${due.length?`<div class="sect">${t('dueT')}<button class="link" data-go="library">${t('fAll')}</button></div><div class="group">${due.map(nrow).join('')}</div>`:''}
-  <p class="credit">${t('credit')}</p>`;
+  <section class="hm-s"><h2 class="sect">${t('hmJ')}</h2>${MJ.kadUtama()}</section>
+  <section class="hm-s"><h2 class="sect">${t('hmT')}</h2>${sesi}</section>
+  <section class="hm-s"><h2 class="sect">${t('hmC')}</h2><button class="addq" data-go="nota"><i aria-hidden="true">${IC.pen}</i><span><b>${t('addT')}</b><small>${t('addS')}</small></span><em aria-hidden="true">+</em></button></section>`;
   const a=document.getElementById('again');a&&(a.onclick=()=>{Object.assign(sel,L.cfg);start()});
   bindOpen()};
 
@@ -352,7 +344,7 @@ function histHTML(){
   return `<div class="sect">${t('progT')}${vs.length?`<span>${t('avgN',avg)}</span>`:''}</div>
   <div class="group pad chart" role="img" aria-label="${t('chartAria')}"><div class="bars">${bars}</div></div>
   <div class="sect">${t('histT')}</div><div class="group">${rows}</div>`}
-R.pencapaian=()=>{V.innerHTML=`<h1>${t('tabProg')}</h1><p class="sub" style="margin-bottom:0">${t('progSub')}</p>${histHTML()}`};
+R.pencapaian=()=>{V.innerHTML=`<h1>${t('tabProg')}</h1><p class="sub" style="margin-bottom:0">${t('progSub')}</p>${histHTML()}<p class="credit">${t('credit')}</p>`};
 function scoreHTML(){const c=S.sc;if(!c.n)return '';return `<div class="scorep" role="status" aria-label="${t('score')} ${c.pts}/${c.n*2}"><small>${t('score')}</small><b>${c.pts}<span>/${c.n*2}</span></b></div>`}
 function finish(){
   const c=S.sc,cfg=S.cfg;

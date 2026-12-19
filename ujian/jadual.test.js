@@ -19,6 +19,10 @@ test('hari app tidak dibuka tidak dikira',()=>{const s=S();U(s,0);A.equal(T(s,10
 test('30 juzuk = satu pusingan 30 hari',()=>{const s=S(Array.from({length:30},(_,i)=>i+1)),L=[];for(let i=0;i<60;i++)L.push(U(s,i));A.deepEqual(L.slice(0,30),L.slice(30));A.equal(new Set(L.slice(0,30)).size,30)});
 test('senarai seterusnya',()=>{const s=S();A.deepEqual(J.seterusnya(s,H,5).map(x=>[x.juz,x.d]),[[2,D(1)],[3,D(2)],[4,D(3)],[1,D(4)]])});
 test('statistik: jumlah muka surat diulang',()=>{const s=S();U(s,0,12);J.rekodBaca(s,'baki',1,20,D(1));U(s,1);J.rekodBebas(s,9,1,3,D(1));A.equal(J.jumlahMs(s,H,H),12);A.equal(J.jumlahMs(s,H,D(1)),43);A.equal(s.akhir[1].d,D(1));A.equal(s.akhir[9],undefined)});
+test('rekod: juzuk cerah habis diulang dan hafalan baru dikira',()=>{const s=S();U(s,0,12);J.rekodBaca(s,'baki',1,20,D(1));U(s,1);U(s,2,3);
+  A.deepEqual([J.kiraUlang(s,H,H),J.kiraUlang(s,H,D(2))],[0,2]);A.equal(J.bersih(JSON.parse(JSON.stringify(s))).log.filter(l=>l.habis).length,2);
+  const t=J.rancang(S(),5,20,IS,1,10);J.rekodHafal(t,IS);J.rekodHafal(t,E(1));J.rekodHafal(t,E(2));A.equal(J.jumlahBaru(t,IS,E(6)),10)});
+test('ramalan juzuk ulangan minggu ini',()=>{const s=S();U(s,0,5);A.deepEqual([J.ulangPada(s,H,H),J.ulangPada(s,H,D(1)),J.ulangPada(s,H,D(4)),J.ulangPada(s,D(1),H)],[[1],[2],[1],[1]])});
 test('juzuk yang sedang dihafal: separuh pertama sahaja dalam ulangan',()=>{const s=J.mula(J.kosong(),[]);J.rancang(s,5,20,IS,11,10);A.deepEqual(s.gilir,[5]);A.deepEqual([T(s,1).juz,T(s,1).ke],[5,10])});
 test('batal memulihkan keadaan asal',()=>{const s=RC(S(),5,21,H,20);J.ulangan(s,H);const a=JSON.stringify(s);
   J.rekodBaca(s,'hari',1,7,H);J.rekodBaru(s,20,H);J.rekodBebas(s,9,1,2,H);J.batal(s);J.batal(s);J.batal(s);A.equal(JSON.stringify(s),a);A.equal(J.batal(s),null)});

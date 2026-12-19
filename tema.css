@@ -141,3 +141,25 @@ button.lg.hd{width:100%;background:none;border:0;border-top:1px solid var(--line
 .pb-k{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-top:6px;font-variant-numeric:tabular-nums}
 .stg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.st{padding:12px;border-radius:16px;background:var(--g-bg);border:1px solid var(--g-bd)}
 .st b{display:block;font-size:24px;font-weight:750;letter-spacing:-.02em}.st small{font-size:12.5px;color:var(--muted)}
+/* Bar pengukur rata */
+.pb-b{height:72px;align-items:stretch}.pb-b i{border-radius:6px}
+/* Jadual minggu ini: kalendar 7 hari */
+.wk{padding:10px}.wk-r{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.wk-d{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 6px;border-radius:14px;border:1px solid transparent;background:none;color:var(--ink);cursor:pointer;min-height:68px;font:inherit}
+.wk-d small{font-size:11.5px;color:var(--muted);font-weight:600}.wk-d b{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.wk-d.kini b{color:var(--acc)}.wk-d[aria-pressed=true]{background:var(--accs);border-color:var(--g-bd)}
+.wk-t{display:flex;gap:3px;height:12px;align-items:center}.wk-t i{width:6px;height:6px;border-radius:50%;display:block}
+.wk-t .t-h{background:var(--acc)}.wk-t .t-u{background:var(--gold)}.wk-t .t-ok{width:12px;height:12px;color:var(--acc);display:flex}.wk-t .t-ok svg{width:12px;height:12px}
+.wk-x{margin-top:8px;border-top:1px solid var(--line)}.wk-h{margin:10px 6px 2px;font-size:13px;font-weight:700;color:var(--muted)}
+.wk-x .lg{padding:10px 6px}.wk-x .lg small{display:block;font-size:12px;color:var(--muted);font-weight:600}.wk-x .lg b{font-size:15.5px}
+.wk-x .lg:first-of-type{border-top:0}.wk-x .kos{margin:8px 6px 6px;color:var(--muted);font-size:14px}
+/* Papan rekod */
+.rk{margin-bottom:12px}.rk-t{display:block;font-size:16px;font-weight:700}.rk-s{display:block;font-size:13px;color:var(--muted);margin:2px 0 10px}
+.rk .stg{grid-template-columns:repeat(2,1fr)}.rk .st{background:var(--soft);border:0}
+/* Utama: tiga bahagian */
+.hm-s{margin-bottom:6px}.hm-s>h2.sect{margin:22px 4px 10px}.hm-s:first-of-type>h2.sect{margin-top:4px}
+.hm-s .addq{margin:0}
+/* Bahagian atas: cahaya tidak lagi tepat di belakang logo */
+header{padding-top:calc(env(safe-area-inset-top,0px) + 20px);padding-bottom:14px}
+:root[data-mode=dark] body::before{background:radial-gradient(60% 34% at 92% -8%,rgba(117,251,132,.13),transparent 72%),radial-gradient(60% 34% at 108% 40%,rgba(117,251,132,.07),transparent 72%),radial-gradient(70% 34% at 30% 106%,rgba(117,251,132,.09),transparent 72%)}
+html[data-mode=light] body::before{background:radial-gradient(60% 34% at 92% -8%,rgba(80,225,115,.22),transparent 72%),radial-gradient(60% 34% at 106% 40%,rgba(80,225,115,.16),transparent 72%),radial-gradient(70% 34% at 30% 104%,rgba(80,225,115,.2),transparent 72%)}
