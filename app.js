@@ -316,12 +316,12 @@ const R={};
 R.home=()=>{
   // Utama (20 Dis 2026, permintaan pengguna): tiga bahagian sahaja, iaitu jadual murajaah hari ini, Tebuk hafazan dan Tambah catatan.
   const L=hist.length?hist[hist.length-1]:null,td=new Date();
-  const sesi=L?`<button class="addq" id="again"><i aria-hidden="true">${IC.book}</i><span><b>${t('retest')}: ${esc(label(L.cfg))}</b><small>${t('lastSess')} ${fdate(L.t)} · ${pct(L)}%</small></span><em class="chev" aria-hidden="true">›</em></button>`:`<button class="addq" data-go="mod"><i aria-hidden="true">${IC.book}</i><span><b>${t('startT')}</b><small>${t('hTebukSub')}</small></span><em class="chev" aria-hidden="true">›</em></button>`;
+  // Tebuk hafazan (20 Dis 2026, permintaan pengguna): sentiasa terus ke pilihan mod, bukan ulang sesi lepas; sesi terakhir hanya dipapar sebagai info.
+  const sesi=`<button class="addq" data-go="mod"><i aria-hidden="true">${IC.book}</i><span><b>${t('startT')}</b><small>${L?`${t('lastSess')} ${fdate(L.t)} · ${pct(L)}%`:t('hTebukSub')}</small></span><em class="chev" aria-hidden="true">›</em></button>`;
   V.innerHTML=`<div class="hm-head"><p class="hm-day">${t('days')[td.getDay()]}, ${td.getDate()} ${t('mon')[td.getMonth()]}</p><h1 class="duo">${t('hm1')}<br><span>${t('hm2')}</span></h1></div>
   <section class="hm-s"><h2 class="sect">${t('hmJ')}</h2>${MJ.kadUtama()}</section>
   <section class="hm-s"><h2 class="sect">${t('hmT')}</h2>${sesi}</section>
   <section class="hm-s"><h2 class="sect">${t('hmC')}</h2><button class="addq" data-go="nota"><i aria-hidden="true">${IC.pen}</i><span><b>${t('addT')}</b><small>${t('addS')}</small></span><em aria-hidden="true">+</em></button></section>`;
-  const a=document.getElementById('again');a&&(a.onclick=()=>{Object.assign(sel,L.cfg);start()});
   bindOpen()};
 
 /* ---------- skor & sejarah sesi ---------- */
