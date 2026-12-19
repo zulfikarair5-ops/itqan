@@ -119,3 +119,6 @@ footer::before{background:linear-gradient(transparent,color-mix(in srgb,var(--bg
 html{background:var(--bg1)}html body,html[data-mode=light] body,:root[data-mode=dark] body{background:transparent}
 html[data-mode=light] .hl{background:rgba(246,251,247,.94)}html[data-mode=light] .hl::backdrop{background:rgba(3,12,7,.42)}
 @media(prefers-reduced-transparency:reduce){html[data-mode=light]{--g-bg:#fff}:root[data-mode=dark]{--g-bg:#131b17}html[data-mode=light] .hl,:root[data-mode=dark] .hl,.tabs,:root[data-mode=dark] .tabs{background:var(--bg1);backdrop-filter:none;-webkit-backdrop-filter:none}}
+/* Pemilih tempoh hafalan */
+.tp button{min-width:0;padding:0 2px;white-space:nowrap}.tpo .tp button{height:44px}.stp.kecil{gap:14px;margin:2px 0 8px}.stp.kecil output{font-size:24px;min-width:104px;letter-spacing:-.02em}.stp.kecil button{width:44px;height:44px;font-size:22px}
+.panel .stp.kecil button{background:var(--accs);color:var(--ink)}.tpo .sub{text-align:center;margin:0 0 10px}.tpo .fine{text-align:center;margin:0 0 12px;padding:0}.tpo .fine:empty{display:none}

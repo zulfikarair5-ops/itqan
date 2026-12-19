@@ -33,13 +33,25 @@ function seterusnya(s,hi,n){
   const u=ulangan(s,hi),L=u&&!u.siap?s.gilir.slice(1):s.gilir.slice();
   return L.slice(0,n).map((j,i)=>({juz:j,sep:perlu(s,j),d:tambah(hi,i+1)}))}
 
+// Garis rentak: jumlah muka surat yang patut siap pada hujung hari ke-i (bermula 0), diagih sekata sepanjang T hari.
+// Bila tempoh lebih panjang daripada muka surat, ada hari tanpa hafalan baru.
+const garis=(n,T,i)=>Math.min(n,Math.ceil(n*(Math.max(0,i)+1)/T));
+// Ringkasan rentak untuk dipaparkan: kadar terendah dan tertinggi sehari, dan bilangan hari tanpa hafalan baru.
+function kadar(n,T){const L=Array.from({length:T},(_,i)=>garis(n,T,i)-(i?garis(n,T,i-1):0)),K=L.filter(x=>x);
+  return {min:Math.min(...K),max:Math.max(...K),rehat:T-K.length,ketat:(T-1)*MAKS_BARU<n,lebih:n>T*MAKS_BARU,hari:Math.ceil(n/MAKS_BARU)}}
+// Tukar tempoh tanpa hilang kemajuan: garis rentak bermula semula hari ini daripada kedudukan awal hari.
+function ubahTempoh(s,tempoh,hi){const p=s.plan;if(!p)return;const x={mula:hi,tamat:tambah(hi,tempoh-1),asal:baru(s,hi).awal};
+  Object.assign(p,x);s.log.forEach(l=>{if(l.lama&&l.lama.plan&&l.lama.plan.juz===p.juz)Object.assign(l.lama.plan,x)})}
 // Hafalan baru: sasaran dikira dari kedudukan pada awal hari, supaya tidak berubah selepas direkod.
+// Jika tertinggal, baki dibahagi semula dengan baki hari.
 function baru(s,hi){
   const p=s.plan;if(!p)return null;
   const buat=logHari(s,hi).filter(l=>l.jenis==='baru'&&l.juz===p.juz).reduce((a,l)=>a+l.ke-l.dari+1,0);
   const awal=p.siap-buat,baki=p.n-awal,hb=Math.max(1,beza(hi,p.tamat)+1),kena=Math.ceil(baki/hb);
-  const sasar=Math.min(kena,MAKS_BARU,baki);
-  return {juz:p.juz,sasar,buat,siap:buat>=sasar,lewat:kena>MAKS_BARU,anggar:tambah(hi,Math.ceil(baki/MAKS_BARU)-1),awal}}
+  const asal=p.asal||0,T=Math.max(1,beza(p.mula,p.tamat)+1),sasarPada=d=>Math.max(0,asal+garis(p.n-asal,T,beza(p.mula,d))-awal);
+  const sasar=Math.min(sasarPada(hi),kena,MAKS_BARU,baki),rehat=!sasar;
+  let sambung=null;if(rehat){sambung=tambah(hi,1);while(sambung<p.tamat&&!sasarPada(sambung))sambung=tambah(sambung,1)}
+  return {juz:p.juz,sasar,rehat,sambung,buat,siap:buat>=sasar,lewat:kena>MAKS_BARU,anggar:tambah(hi,Math.ceil(baki/MAKS_BARU)-1),awal}}
 // Baru dapat: muka surat dalam separuh semasa yang dihafal sebelum hari ini.
 function dapat(s,hi){
   const b=baru(s,hi);if(!b||!b.awal)return null;const p=s.plan,m=Math.floor(p.n/2),dari=b.awal>=m?m+1:1;
@@ -87,7 +99,7 @@ function bersih(o){
   const sep=x=>Array.isArray(x)?['a','b'].filter(h=>x.includes(h)):[];
   const s=kosong();s.sedia=!!o.sedia;
   s.gilir=[...new Set(Array.isArray(o.gilir)?o.gilir:[])].filter(j=>N(j,1,30));
-  const p=o.plan;if(p&&N(p.juz,1,30)&&T(p.mula)&&T(p.tamat)&&N(p.n,18,24)&&N(p.siap,0,p.n-1))s.plan={juz:p.juz,mula:p.mula,tamat:p.tamat,siap:p.siap,n:p.n};
+  const p=o.plan;if(p&&N(p.juz,1,30)&&T(p.mula)&&T(p.tamat)&&N(p.n,18,24)&&N(p.siap,0,p.n-1))s.plan={juz:p.juz,mula:p.mula,tamat:p.tamat,siap:p.siap,n:p.n,...(N(p.asal,1,p.siap)?{asal:p.asal}:{})};
   s.gilir.forEach(j=>{const b=sep((o.baki||{})[j]).filter(h=>porsi(s,j).includes(h)),e=(o.akhir||{})[j],u=T((o.semula||{})[j]);
     if(b.length)s.baki[j]=b;if(u)s.semula[j]=u;if(e&&T(e.d)&&N(e.r,0,1))s.akhir[j]={d:e.d,r:e.r}});
   (Array.isArray(o.log)?o.log:[]).forEach((l,i)=>{if(!l||!['baru','dapat','ulang','bebas'].includes(l.jenis)||!N(l.juz,1,30)||!N(l.dari,1,24)||!N(l.ke,l.dari,24)||!T(l.d))return;
@@ -96,6 +108,6 @@ function bersih(o){
     s.log.push(e)});
   return s}
 
-const J={kosong,hari,beza,tambah,julat,status,porsi,perlu,mula,rancang,ulangan,seterusnya,baru,dapat,hariIni,logHari,rekodBaru,rekodDapat,rekodUlang,rekodBebas,batal,tandaDapat,buang,bersih};
+const J={kosong,hari,beza,tambah,julat,status,porsi,perlu,mula,rancang,ubahTempoh,kadar,ulangan,seterusnya,baru,dapat,hariIni,logHari,rekodBaru,rekodDapat,rekodUlang,rekodBebas,batal,tandaDapat,buang,bersih};
 if(typeof module!=='undefined'&&module.exports)module.exports=J;else root.Jadual=J;
 })(this);
