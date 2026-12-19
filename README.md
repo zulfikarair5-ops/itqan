@@ -15,9 +15,10 @@ App murajaah peribadi, disalin daripada [Shafawi](https://github.com/zulfikarair
 
 ## Peraturan jadual
 
-- Giliran biasa: juzuk yang sudah dapat dibaca ikut turutan, sejuzuk sehari. Tertinggal sehari, giliran tunggu.
-- Lancar: juzuk pergi ke hujung giliran. Belum lancar: ulang sekali lagi esok, kemudian giliran bersambung.
-- Boleh baca separuh juzuk; separuh lagi disambung esok atau kemudian pada hari sama.
+- Juzuk cerah (sudah dapat) diulang ikut turutan, sejuzuk sehari. Juzuk hari ini ditetapkan bila app dibuka pada hari itu; hari app tidak dibuka tidak dikira.
+- Ulangan direkod ikut muka surat dengan pengukur bar (slide hingga muka surat terakhir). Tiada penilaian lancar / belum lancar.
+- Muka surat yang belum diulang pada hari itu menjadi tunggakan esok, di samping juzuk seterusnya. Tunggakan juzuk yang sama digabung.
+- Statistik (tab Kalendar): jumlah muka surat diulang minggu ini, bulan ini, dan purata sehari 30 hari lepas.
 - Juzuk yang sedang dihafal masuk giliran sebagai separuh pertama sebaik separuh itu siap.
 - Hafalan baru ikut templat mingguan (minggu bermula Isnin), dua pilihan:
   - **2 minggu (10 ms seminggu):** Isn–Sel ms 1–5, Rab–Kha ms 6–10, Jum ms 1–10, Sab & Ahd ulang. Minggu kedua: 11–15, 16–20, Jum 11–20, Sab 1–10, Ahd 11–20.

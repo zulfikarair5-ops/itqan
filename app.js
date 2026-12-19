@@ -694,7 +694,9 @@ document.querySelectorAll('[data-tab-go]').forEach(b=>b.onclick=()=>{const t=b.d
 const TABOF={home:'home',ringkasan:'uji',mod:'uji',soalan:'uji',surah:'uji',teka:'uji',jawapan:'uji',ayatv:'uji',nota:'library',notad:'library',library:'library',pencapaian:'pencapaian'};
 function markTab(r){const t=TABOF[r]||'home';document.querySelectorAll('[data-tab-go]').forEach(b=>b.dataset.tabGo===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
 // Ciri murajaah (jadual.js + murajaah.js) disambung di sini sahaja.
-const MJ=window.Murajaah({V,R,TX,TABOF,IC,t,go,toast,esc,store,ub,pageOf,juzOf,gIdx,sName,katName,live,bindOpen,render,eksport:()=>exportNotes(),Q:()=>Q,bukaNota:id=>{openNote=id;editing=false;ndView=0;go('notad')}});
+const MJ=window.Murajaah({V,R,TX,TABOF,IC,t,go,toast,esc,store,ub,pageOf,juzOf,gIdx,sName,katName,live,bindOpen,render,eksport:()=>exportNotes(),Q:()=>Q,bukaNota:id=>{openNote=id;editing=false;ndView=0;go('notad')},
+  // Borang catatan baharu bermula pada ayat pertama muka surat p.
+  tambahNota:p=>{const gi=ub(Q.as,Q.ps[p-1])-1,su=ub(FA,gi);form.surah=su;form.ayah=gi-FA[su-1]+1;form.kata='';go('nota')}});
 applyLang();
 document.getElementById('brand').onclick=()=>go('home');
 addEventListener('hashchange',render);
