@@ -6,7 +6,7 @@ ms:{tabMj:'Murajaah',mjHari:'Hari ini',mjPeta:'Peta juzuk',mjKal:'Kalendar',mjPa
  mjSedang:'Juzuk yang sedang dihafal',mjTiada:'Tiada buat masa ini',mjTempoh:'Siapkan dalam',mjMinggu:n=>n+' minggu',mjHariN:n=>n+' hari',mjKurangH:'Kurang sehari',mjTambahH:'Tambah sehari',
  mjKadar:(a,b,r)=>`${a===b?a:a+'–'+b} muka surat sehari${r?`, ${r} hari tanpa hafalan baru`:''}`,mjKetat:'Ketat: kalau tertinggal sehari, tarikh siap akan terlajak.',mjSimpanT:'Simpan tempoh',mjTempohOK:'Tempoh ditukar',
  mjRentak:'Siapkan juzuk dalam',mjRentakN:n=>n===10?'2 minggu':'4 minggu',mjRentakS:n=>n===10?'10 ms seminggu':'5 ms seminggu',mjMgMula:'Mula pada',mjMgIni:d=>`Minggu ini · ${d}`,mjMgDepan:d=>`Minggu depan · ${d}`,mjDariMs:'Mula dari muka surat',
- mjSusun:'Susun jadual hafalan',mjSusunS:'Belum ada jadual mingguan untuk juzuk ini.',mjSusunB:'Susun',mjSimpanJ:'Simpan jadual',mjJadualOK:'Jadual disimpan',mjUbahJ:'Ubah jadual',mjMgT:'Hafalan minggu ini',mjPratonton:'Jadual minggu pertama',
+ mjSusun:'Susun jadual hafalan',mjSusunS:'Belum ada jadual mingguan untuk juzuk ini.',mjSusunB:'Susun',mjSimpanJ:'Simpan jadual',mjJadualOK:'Jadual disimpan',mjUbahJ:'Ubah jadual',mjMgT:'Hafalan minggu ini',mjMgDT:'Hafalan minggu depan',mjPratonton:'Jadual minggu pertama',
  mjJn:{baru:'Hari pertama untuk blok ni',ulang:k=>k>1?`Hari ${['','pertama','kedua','ketiga','keempat','kelima'][k]||'ke-'+k} untuk blok ni`:'Ulang blok ni',gabung:'Gabung muka surat minggu ni',satu:'Muka surat baru hari ni',hujung:'Ulang hujung minggu',ubah:'Diubah sendiri'},
  mjTiadaH:'Tiada hafalan',mjTiadaHari:'Tiada hafalan hari ni',mjIkutAsal:'Ikut jadual asal',mjAnggar:d=>`Anggaran siap ${d}`,mjHariSiap:'Siap',mjUbahHari:'Ubah hari ni',mjHariOK:'Hari ditukar',mjSimpanH:'Simpan',
  mjHU:'Sabtu & Ahad hari ulang',mjHUS:'Tiada hafalan baru pada hujung minggu. Ulang semua muka surat juzuk ini yang dah dihafal.',mjHUT:'hari ulang',mjHURehat:d=>`Tiada hafalan baru. Hafalan baru bersambung ${d}.`,mjBdH:'Hari ulang',
@@ -33,7 +33,7 @@ en:{tabMj:'Revision',mjHari:'Today',mjPeta:'Juz map',mjKal:'Calendar',mjPapar:'R
  mjSedang:'Juz being memorised',mjTiada:'None for now',mjTempoh:'Finish within',mjMinggu:n=>n+(n===1?' week':' weeks'),mjHariN:n=>n+(n===1?' day':' days'),mjKurangH:'One day less',mjTambahH:'One day more',
  mjKadar:(a,b,r)=>`${a===b?a:a+'–'+b} page${b>1?'s':''} a day${r?`, ${r} day${r>1?'s':''} with nothing new`:''}`,mjKetat:'Tight: miss one day and the finish date will slip.',mjSimpanT:'Save duration',mjTempohOK:'Duration changed',
  mjRentak:'Finish the juz in',mjRentakN:n=>n===10?'2 weeks':'4 weeks',mjRentakS:n=>n===10?'10 pp. a week':'5 pp. a week',mjMgMula:'Start',mjMgIni:d=>`This week · ${d}`,mjMgDepan:d=>`Next week · ${d}`,mjDariMs:'Start from page',
- mjSusun:'Set up memorisation plan',mjSusunS:'This juz has no weekly plan yet.',mjSusunB:'Set up',mjSimpanJ:'Save plan',mjJadualOK:'Plan saved',mjUbahJ:'Edit plan',mjMgT:'This week',mjPratonton:'First week',
+ mjSusun:'Set up memorisation plan',mjSusunS:'This juz has no weekly plan yet.',mjSusunB:'Set up',mjSimpanJ:'Save plan',mjJadualOK:'Plan saved',mjUbahJ:'Edit plan',mjMgT:'This week',mjMgDT:'Next week',mjPratonton:'First week',
  mjJn:{baru:'First day for this block',ulang:k=>k>1?`Day ${k} for this block`:'Repeat this block',gabung:'Combine this week\'s pages',satu:'New page today',hujung:'Weekend review',ubah:'Changed by you'},
  mjTiadaH:'Nothing new',mjTiadaHari:'No memorisation today',mjIkutAsal:'Follow the plan',mjAnggar:d=>`Expected finish ${d}`,mjHariSiap:'Done',mjUbahHari:'Edit this day',mjHariOK:'Day changed',mjSimpanH:'Save',
  mjHU:'Saturday & Sunday for review',mjHUS:'No new pages at the weekend. Review every page of this juz you have memorised.',mjHUT:'review day',mjHURehat:d=>`Nothing new today. New pages continue ${d}.`,mjBdH:'Review day',
@@ -117,21 +117,29 @@ function hLain(){
     ikatNilai(d,r=>{const e=J.rekodUlang(s,j,hs,r,n,hi());e.dari=a;e.ke=b;lepas()});g('hl-ok')&&(g('hl-ok').onclick=()=>{J.rekodBebas(s,j,a,b,hi());lepas()})};
   lukis()}
 /* ---- jadual hafalan mingguan ---- */
-const jnTxt=h=>h.jenis==='ulang'?t('mjJn').ulang(h.k):t('mjJn')[h.jenis];
+// Label hanya untuk hari gabung, hujung minggu dan hari yang diubah; hari blok biasa tiada label.
+const jnTxt=h=>['gabung','hujung','ubah'].includes(h.jenis)?t('mjJn')[h.jenis]:'';
 const tkPenuh=d=>{const [,m,x]=d.split('-').map(Number),w=new Date(d+'T12:00:00').getDay();return `${t('days')[w]} ${x} ${t('mon')[m-1]}`};
 const pilihan=(x,y,v)=>Array.from({length:y-x+1},(_,i)=>`<option value="${x+i}"${v===x+i?' selected':''}>${x+i}</option>`).join('');
 // Borang susun: rentak 5/10/20, minggu mula, muka surat mula, dan pratonton minggu pertama. o = {j, n, m, a, p}
 const susunHTML=()=>`<div class="sj"><p class="nl-q">${t('mjRentak')}</p><div class="seg tp" role="group" aria-label="${t('mjRentak')}">${J.RENTAK.map(p=>`<button type="button" data-rt="${p}">${t('mjRentakN',p)}<small>${t('mjRentakS',p)}</small></button>`).join('')}</div>
   <div class="row"><div><label class="f" for="sjm">${t('mjMgMula')}</label><select id="sjm"></select></div><div><label class="f" for="sja">${t('mjDariMs')}</label><select id="sja"></select></div></div>
   <p class="sect">${t('mjPratonton')}</p><div class="group sjp"></div></div>`;
+// o.hj = muka surat Sabtu (5) / Ahad (6) yang ditetapkan sendiri untuk minggu pertama; kosong = ikut templat.
 function ikatSusun(el,o,ubah){
-  const e=el.querySelector('.sj'),h=hi(),m0=J.isnin(h),m1=J.tambah(m0,7),mm=e.querySelector('#sjm'),aa=e.querySelector('#sja');
+  const e=el.querySelector('.sj'),h=hi(),m0=J.isnin(h),m1=J.tambah(m0,7),mm=e.querySelector('#sjm'),aa=e.querySelector('#sja');o.hj=o.hj||{};
   mm.innerHTML=[[m0,'mjMgIni'],[m1,'mjMgDepan']].map(([m,k])=>`<option value="${m}"${o.m===m?' selected':''}>${t(k,tk(m,1))}</option>`).join('');
   const lukis=()=>{e.querySelectorAll('[data-rt]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.rt===o.p));aa.innerHTML=pilihan(1,o.n,o.a);
-    e.querySelector('.sjp').innerHTML=Array.from({length:7},(_,i)=>{const x=J.templat(o.a,o.p,o.n,i),d=J.tambah(o.m,i);
-      return `<div class="lg"><span><b>${tkPenuh(d)}</b><small>${x?t('juzN',o.j)+' · '+t('ms',x.dari,x.ke):t('mjTiadaH')}</small></span>${x?`<em class="lt">${jnTxt(x)}</em>`:''}</div>`}).join('');ubah(o)};
-  e.querySelectorAll('[data-rt]').forEach(b=>b.onclick=()=>{o.p=+b.dataset.rt;lukis()});
-  mm.onchange=()=>{o.m=mm.value;lukis()};aa.onchange=()=>{o.a=+aa.value;lukis()};lukis()}
+    e.querySelector('.sjp').innerHTML=Array.from({length:7},(_,i)=>{const x=J.templat(o.a,o.p,o.n,i),d=J.tambah(o.m,i),j=o.hj[i];
+      if(i>4&&x){const [a,b]=j||[x.dari,x.ke];return `<div class="lg sjh"><span><b>${tkPenuh(d)}</b><small>${t('mjJn').hujung}${j?' · '+t('mjJn').ubah.toLowerCase():''}</small></span>
+        <div class="row"><div><label class="f" for="h${i}a">${t('mjDari')}</label><select id="h${i}a" data-hj="${i}" data-x="0">${pilihan(1,o.n,a)}</select></div><div><label class="f" for="h${i}b">${t('mjKe')}</label><select id="h${i}b" data-hj="${i}" data-x="1">${pilihan(a,o.n,Math.max(a,b))}</select></div></div></div>`}
+      const lbl=x?jnTxt(x):'';return `<div class="lg"><span><b>${tkPenuh(d)}</b><small>${x?t('juzN',o.j)+' · '+t('ms',x.dari,x.ke):t('mjTiadaH')}</small></span>${lbl?`<em class="lt">${lbl}</em>`:''}</div>`}).join('');
+    e.querySelectorAll('[data-hj]').forEach(sl=>sl.onchange=()=>{const i=+sl.dataset.hj,x=J.templat(o.a,o.p,o.n,i),v=(o.hj[i]||[x.dari,x.ke]).slice();v[+sl.dataset.x]=+sl.value;v[1]=Math.max(v[0],v[1]);
+      o.hj[i]=v[0]===x.dari&&v[1]===x.ke?undefined:v;if(!o.hj[i])delete o.hj[i];lukis();e.querySelector('#'+sl.id).focus()});ubah(o)};
+  e.querySelectorAll('[data-rt]').forEach(b=>b.onclick=()=>{o.p=+b.dataset.rt;o.hj={};lukis()});
+  mm.onchange=()=>{o.m=mm.value;lukis()};aa.onchange=()=>{o.a=+aa.value;o.hj={};lukis()};lukis()}
+// Simpan muka surat hujung minggu yang ditetapkan sendiri sebagai hari yang diubah.
+const simpanHujung=o=>Object.entries(o.hj||{}).forEach(([i,v])=>J.ubahHari(s,J.tambah(o.m,+i),v));
 // Minggu mula asal: minggu ini pada Isnin-Khamis, minggu depan pada Jumaat-Ahad.
 const mingguAsal=()=>{const h=hi();return J.tambah(J.isnin(h),J.hk(h)>=4?7:0)};
 function hSusun(j){
@@ -139,7 +147,7 @@ function hSusun(j){
   const o={j,n,m,p:w?w.p:(sama&&p.minggu.length?p.minggu[p.minggu.length-1].p:10),a:w?Math.min(n,w.a):sama?Math.min(n,p.siap+1):1};
   const d=helai(`${t('juzN',j)} · ${t(sama?'mjUbahJ':'mjMulaH')}`,`${p&&!sama&&p.siap?`<p class="fine warn">${t('mjGanti',p.juz)}</p>`:''}${susunHTML()}<button class="btn" id="hl-ok">${t(sama?'mjSimpanJ':'mjMulaH')}</button>`);
   ikatSusun(d,o,()=>{});
-  d.querySelector('#hl-ok').onclick=()=>{if(sama)J.susun(s,o.m,o.a,o.p);else J.rancang(s,j,n,o.m,o.a,o.p);pap='hari';lepas(t('mjJadualOK'))}}
+  d.querySelector('#hl-ok').onclick=()=>{if(sama)J.susun(s,o.m,o.a,o.p);else J.rancang(s,j,n,o.m,o.a,o.p);simpanHujung(o);pap='hari';lepas(t('mjJadualOK'))}}
 // Ubah satu hari: muka surat lain, atau tiada hafalan.
 function hHari(dt){
   const p=s.plan,n=p.n,h=J.hafal(s,dt)||{},u=(p.ubah||{})[dt];let a=h.dari||Math.max(1,p.siap),b=h.ke||a;
@@ -151,9 +159,9 @@ function hHari(dt){
     g('hl-ok').onclick=()=>{J.ubahHari(s,dt,[a,b]);lepas(t('mjHariOK'))};g('h0').onclick=()=>{J.ubahHari(s,dt,[0,0]);lepas(t('mjHariOK'))};g('hx')&&(g('hx').onclick=()=>{J.ubahHari(s,dt,null);lepas(t('mjHariOK'))})};
   lukis()}
 function mingguHTML(){
-  const p=s.plan;if(!p||!p.minggu.length)return '';const h=hi();
-  return `<div class="sect">${t('mjMgT')}<button class="link" data-mj="susun">${t('mjUbahJ')}</button></div><div class="group">${J.mingguIni(s,h).map(x=>{
-    const isi=x.rehat?t('mjTiadaH'):`${t('ms',x.dari,x.ke)} · ${jnTxt(x)}`,lalu=x.d<h,sudah=!x.rehat&&x.siap;
+  const p=s.plan;if(!p||!p.minggu.length)return '';const h=hi(),depan=!J.minggu(p,h)&&p.minggu[0].m>h,m=depan?p.minggu[0].m:h;
+  return `<div class="sect">${t(depan?'mjMgDT':'mjMgT')}<button class="link" data-mj="susun">${t('mjUbahJ')}</button></div><div class="group">${J.mingguIni(s,m).map(x=>{
+    const isi=x.rehat?t('mjTiadaH'):[t('ms',x.dari,x.ke),jnTxt(x)].filter(Boolean).join(' · '),lalu=x.d<h,sudah=!x.rehat&&x.siap;
     return `<button class="lg hd${x.d===h?' kini':''}${lalu?' lalu':''}" data-hd="${x.d}" aria-label="${tkPenuh(x.d)}, ${isi}${sudah?', '+t('mjSiap'):''}"><span><b>${tkPenuh(x.d)}</b><small>${isi}</small></span>${sudah?`<i class="tg-ok" aria-hidden="true">${CK}</i>`:'<em class="chev" aria-hidden="true">›</em>'}</button>`}).join('')}</div>`}
 function hPilih(){const d=helai(t('mjPilih'),`<div class="pt">${Array.from({length:30},(_,i)=>i+1).map(j=>`<button data-pj="${j}"${J.status(s,j)!=='belum'?' disabled':''}><b>${j}</b></button>`).join('')}</div>`);d.querySelectorAll('[data-pj]').forEach(b=>b.onclick=()=>hSusun(+b.dataset.pj))}
 function hJuz(j){
@@ -219,8 +227,8 @@ function vSedia(){
   const lagi=(sel)=>{const y=scrollY;vSedia();scrollTo(0,y);const e=V.querySelector(sel);e&&e.focus({preventScroll:true})};
   V.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const j=b.dataset.s;st.x[j]=st.x[j]?0:1;lagi(`[data-s="${j}"]`)});
   V.querySelector('#sj').onchange=e=>{st.j=+e.target.value;lagi('#sj')};
-  if(st.j){const o={j:st.j,n:nMs(st.j),m:st.m,a:Math.min(st.a,nMs(st.j)),p:st.p};ikatSusun(V,o,x=>{st.m=x.m;st.a=x.a;st.p=x.p})}
-  V.querySelector('#smula').onclick=()=>{const L=Object.keys(st.x).filter(j=>st.x[j]).map(Number);s=J.kosong();J.mula(s,L);if(st.j)J.rancang(s,st.j,nMs(st.j),st.m,Math.min(st.a,nMs(st.j)),st.p);st=null;simpan();c.render()}}
+  if(st.j){const o={j:st.j,n:nMs(st.j),m:st.m,a:Math.min(st.a,nMs(st.j)),p:st.p,hj:st.hj};ikatSusun(V,o,x=>{st.m=x.m;st.a=x.a;st.p=x.p;st.hj=x.hj})}
+  V.querySelector('#smula').onclick=()=>{const L=Object.keys(st.x).filter(j=>st.x[j]).map(Number);s=J.kosong();J.mula(s,L);if(st.j){J.rancang(s,st.j,nMs(st.j),st.m,Math.min(st.a,nMs(st.j)),st.p);simpanHujung({m:st.m,hj:st.hj})}st=null;simpan();c.render()}}
 
 R.murajaah=()=>{
   if(!s.sedia)return vSedia();
