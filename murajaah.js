@@ -229,7 +229,7 @@ const katAwal=p=>{const q=Q(),i=q.ps[p-1];let w=(q.w[i]||'').replace(/[\u06DE\u0
 function malapHTML(){
   const p=s.plan;if(!p)return '';const j=p.juz,n=nMs(j),a=p0(j),H=J.hariIni(s,hi()),b=H.baru&&!H.baru.siap?H.baru:null;
   const kotak=Array.from({length:n},(_,i)=>{const m=i+1,k=m<=p.siap?'ok':b&&m>=b.dari&&m<=b.ke?'kini':'',lm=lemah(j,m,m).length;
-    return `<div class="mp-k ${k}" role="listitem" aria-label="${t('ms',m,m)}, ${t('mjMalapK')[k==='ok'?0:k?1:2]}"><small>${m}</small>${(w=>`<b dir="rtl" lang="ar"${w.length>11?' class="pj"':''}>${esc(w)}</b>`)(katAwal(a+i))}${lm?'<i class="mp-w" aria-hidden="true"></i>':''}</div>`}).join('');
+    return `<div class="mp-k ${k}" role="listitem" aria-label="${t('ms',m,m)}, ${t('mjMalapK')[k==='ok'?0:k?1:2]}"><small>${m}</small>${(w=>`<b dir="rtl" lang="ar"${w.length>12?' class="pj"':''}>${esc(w)}</b>`)(katAwal(a+i))}${lm?'<i class="mp-w" aria-hidden="true"></i>':''}</div>`}).join('');
   return `<div class="sect">${t('mjMalapT',j)}</div><p class="sub">${t('mjMalapS',Math.min(p.siap,n),n)}</p>
   <div class="mp" role="list">${kotak}</div>
   <div class="mp-l"><span><i class="ok"></i>${t('mjMalapK')[0]}</span><span><i class="kini"></i>${t('mjMalapK')[1]}</span><span><i></i>${t('mjMalapK')[2]}</span></div>`}
