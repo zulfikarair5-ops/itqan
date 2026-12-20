@@ -34,8 +34,8 @@ header{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset
 .langsw button{min-width:38px;padding:0 8px;border:0;border-radius:19px;background:transparent;color:var(--muted);font:600 12.5px/1 var(--sans);letter-spacing:.04em;cursor:pointer;transition:background .2s,color .2s}
 .langsw button[aria-pressed=true]{background:color-mix(in srgb,var(--gold) 18%,transparent);color:var(--pri);font-weight:700}
 .langsw+.iconbtn{margin-left:0}
-main{flex:1;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 112px)}
-footer{position:fixed;left:0;right:0;bottom:0;padding:0 max(18px,env(safe-area-inset-left,0px)) calc(env(safe-area-inset-bottom,0px) + 12px);display:flex;justify-content:center;pointer-events:none;z-index:5}
+main{flex:1;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 88px)}
+footer{position:fixed;left:0;right:0;bottom:0;padding:0 max(18px,env(safe-area-inset-left,0px)) max(8px,calc(env(safe-area-inset-bottom,0px) - 12px));display:flex;justify-content:center;pointer-events:none;z-index:5}
 footer::before{content:"";position:absolute;inset:-28px 0 0 0;background:linear-gradient(transparent,var(--bg2) 70%);z-index:-1}
 .tabs{pointer-events:auto;width:100%;max-width:420px;height:64px;padding:6px;border-radius:32px;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:color-mix(in srgb,var(--surf) 86%,transparent);border:1px solid color-mix(in srgb,var(--gold) 26%,transparent);box-shadow:0 14px 34px -12px rgba(15,61,43,.35);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4)}
 .tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;border-radius:26px;background:transparent;color:var(--muted);font:500 13px/1.1 var(--sans);cursor:pointer;transition:background .2s,color .2s}
