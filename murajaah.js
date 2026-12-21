@@ -241,8 +241,9 @@ function rodaTarikh(el,d0,min,max,ubah){
   const nH=()=>new Date(y,m,0).getDate();
   const senarai=k=>k==='d'?Array.from({length:nH()},(_,i)=>i+1):k==='m'?M.map((x,i)=>i+1):Array.from({length:y1-y0+1},(_,i)=>y0+i);
   const nilai=k=>k==='d'?dd:k==='m'?m:y,teks=(k,v)=>k==='m'?M[v-1].toUpperCase():v;
-  const tanda=k=>{const i=Math.round(W[k].scrollTop/H);W[k].querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',j===i))};
-  const isi=k=>{L[k]=senarai(k);W[k].innerHTML=L[k].map((v,i)=>`<button type="button" tabindex="-1" data-i="${i}">${teks(k,v)}</button>`).join('');
+  // Tanda pilihan tengah: hanya bila indeks berubah, sekali setiap bingkai (elak kerja berat semasa scroll).
+  const S={},tanda=k=>{const i=Math.round(W[k].scrollTop/H);if(S[k]===i)return;const B=W[k].children;if(B[S[k]])B[S[k]].classList.remove('on');if(B[i])B[i].classList.add('on');S[k]=i};
+  const isi=k=>{L[k]=senarai(k);S[k]=-1;W[k].innerHTML=L[k].map((v,i)=>`<button type="button" tabindex="-1" data-i="${i}">${teks(k,v)}</button>`).join('');
     W[k].querySelectorAll('button').forEach(b=>b.onclick=()=>W[k].scrollTo({top:+b.dataset.i*H,behavior:'smooth'}))};
   const letak=(k,licin)=>{const i=Math.max(0,L[k].indexOf(nilai(k)));W[k].scrollTo({top:i*H,behavior:licin?'smooth':'auto'});
     W[k].setAttribute('aria-valuetext',teks(k,nilai(k)));tanda(k)};
@@ -255,7 +256,11 @@ function rodaTarikh(el,d0,min,max,ubah){
     if(nH()!==L.d.length)isi('d');
     ['d','m','y'].forEach(q=>{if(L[q][Math.round(W[q].scrollTop/H)]!==nilai(q))letak(q,q!==k);else{W[q].setAttribute('aria-valuetext',teks(q,nilai(q)));tanda(q)}});papar()};
   ['d','m','y'].forEach(k=>{isi(k);let tm=0;
-    W[k].addEventListener('scroll',()=>{tanda(k);clearTimeout(tm);tm=setTimeout(()=>tetap(k),130)},{passive:true});
+    let rf=0;const akhir=()=>{clearTimeout(tm);tm=0;tetap(k)};
+    W[k].addEventListener('scroll',()=>{if(!rf)rf=requestAnimationFrame(()=>{rf=0;tanda(k)});
+      // Tunggu roda betul-betul berhenti (termasuk momentum iOS) sebelum membaca nilai.
+      if(!('onscrollend' in window)){clearTimeout(tm);tm=setTimeout(akhir,220)}},{passive:true});
+    if('onscrollend' in window)W[k].addEventListener('scrollend',akhir);
     W[k].onkeydown=e=>{const a={ArrowUp:-1,ArrowDown:1}[e.key];if(!a)return;e.preventDefault();W[k].scrollTo({top:W[k].scrollTop+a*H,behavior:'smooth'})}});
   requestAnimationFrame(()=>{['d','m','y'].forEach(k=>letak(k));papar()})}
 // Tambah (id kosong) atau ubah rancangan khusus.
