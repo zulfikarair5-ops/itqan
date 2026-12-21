@@ -152,3 +152,16 @@ test('rekod bacaan lain bertarikh semalam: streak bersambung, akhir tidak diundu
   J.rekodBebas(s,1,1,5,D(2));J.rekodBebas(s,1,1,5,D(1));A.equal(s.akhir[1].d,D(2));
   J.rekodBebas(s,2,1,3,D(-1));A.equal(J.berturut(s,H).kini,2);A.equal(J.jumlahMs(s,D(-1),D(-1)),3);
   A.equal(J.batal(s).d,D(-1));A.equal(J.berturut(s,H).kini,0)});
+test('bacaan lain semalam yang menyambung baki: baki ditutup, juzuk habis diulang semalam, giliran tak berubah',()=>{
+  const s=S([1,2,3]);U(s,0,15);                       // semalam (H) juzuk 1 hanya ms 1–15
+  const T1=D(1);A.deepEqual(J.ulangan(s,T1).map(x=>[x.k,x.juz,x.dari,x.ke]),[['baki',1,16,20],['hari',2,1,20]]);
+  const e=J.rekodBebas(s,1,16,20,H,undefined,T1);
+  A.equal(e.jenis,'ulang');A.equal(e.habis,true);A.equal(e.d,H);
+  A.deepEqual(J.ulangan(s,T1).map(x=>[x.k,x.juz]),[['hari',2]]);A.equal(J.kiraUlang(s,H,H),1);A.equal(J.jumlahMs(s,H,H),20);
+  J.batal(s);A.deepEqual(J.ulangan(s,T1).map(x=>[x.k,x.juz,x.dari]),[['baki',1,16],['hari',2,1]]);
+  // Separuh baki: dipendekkan sahaja.
+  J.rekodBebas(s,1,16,18,H,undefined,T1);A.deepEqual(J.ulangan(s,T1)[0],{k:'baki',juz:1,dari:19,ke:20,siap:false});
+  // Tidak bertindih (mula selepas baki bermula) atau juzuk lain: kekal bacaan bebas.
+  A.equal(J.rekodBebas(s,1,20,20,H,undefined,T1).jenis,'bebas');A.equal(J.rekodBebas(s,3,1,5,H,undefined,T1).jenis,'bebas');
+  // Hari ini, menyambung tugas hari ini.
+  const f=J.rekodBebas(s,2,1,20,T1);A.equal(f.jenis,'ulang');A.equal(J.ulangan(s,T1).find(x=>x.k==='hari').siap,true)});
