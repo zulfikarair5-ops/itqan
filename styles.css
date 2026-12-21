@@ -572,7 +572,7 @@ h1{font-weight:800;font-size:32px;letter-spacing:-.035em}
 :root[data-mode=dark] .tabs{background:rgba(18,26,22,.7);box-shadow:var(--g-in),0 18px 40px -16px rgba(0,0,0,.8)}
 .tab{border-radius:18px;font-weight:600}
 .tab[aria-current=page]{background:var(--accs);color:var(--acc)}
-.tab:focus{outline:none}
+
 footer::before{background:linear-gradient(transparent,var(--bg1) 75%)}
 /* Utama v2 */
 .hm-head{margin:6px 2px 16px}

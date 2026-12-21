@@ -31,8 +31,8 @@ html[data-mode=light] .mode[aria-pressed=true] .star{color:#fff}html[data-mode=l
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 
 /* lima tab */
-.tabs{grid-template-columns:repeat(5,1fr);gap:2px;padding:5px}
-.tab{position:relative;font-size:11px;letter-spacing:-.01em}
+.tabs{grid-template-columns:repeat(4,1fr);gap:4px;padding:5px}
+.tab{position:relative;font-size:12px;letter-spacing:-.01em}
 .tab.ada::after{content:"";position:absolute;top:7px;left:calc(50% + 9px);width:8px;height:8px;border-radius:50%;background:var(--bad);border:1.5px solid var(--surf)}
 
 /* kad Hari ini di Utama */
@@ -114,7 +114,7 @@ html[data-mode=light] .mode[aria-pressed=true] .star{color:#fff}html[data-mode=l
 footer::before{background:linear-gradient(transparent,color-mix(in srgb,var(--bg1) 80%,transparent))}
 .hl{background:rgba(244,249,245,.86);backdrop-filter:blur(30px) saturate(1.5);-webkit-backdrop-filter:blur(30px) saturate(1.5);box-shadow:inset 0 1px 0 var(--g-bd)}
 :root[data-mode=dark] .hl{background:rgba(16,25,20,.84);--surf:rgba(255,255,255,.08);--g-bg:rgba(255,255,255,.08)}
-.tabs{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.22fr)}
+.tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
 /* Warna asas pada html; body lutsinar supaya cahaya di body::before kelihatan. */
 html{background:var(--bg1)}html body,html[data-mode=light] body,:root[data-mode=dark] body{background:transparent}
 html[data-mode=light] .hl{background:rgba(246,251,247,.94)}html[data-mode=light] .hl::backdrop{background:rgba(3,12,7,.42)}
@@ -204,3 +204,29 @@ html[data-mode=light] .cp-t i{background:#d93a2b}html[data-mode=light] .cp-t em{
 .mpb i{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;border-radius:1px;background:var(--ink)}
 .mps{margin:10px 0 0;font-size:13.5px;color:var(--muted)}.mps b{color:var(--ink);font-weight:700}
 .mpm{margin:4px 0 0;font-size:12.5px;color:var(--muted)}
+
+/* Amiri (SIL OFL 1.1) disimpan sendiri dalam fon/, tidak lagi dari Google Fonts. Hanya tebal 700 dipakai. */
+@font-face{font-family:'Amiri';font-style:normal;font-weight:700;font-display:swap;src:url(fon/amiri-700-arab.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'Amiri';font-style:normal;font-weight:700;font-display:swap;src:url(fon/amiri-700-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+/* Saiz sentuh minimum iPhone 44pt, dan teks kecil sekurang-kurangnya 11px. */
+.seg button{height:44px}
+.grow.hs>i small,.bc small,.fc-ring b small{font-size:11px}
+.brand{min-height:44px}
+/* Kawasan tekan 44px tanpa ubah susun atur. */
+.tg-b .link.tg-l{padding-block:12px;margin:-2px 0 -8px}
+.sect .link[data-mj=susun]{padding-block:12px;margin-block:-12px}
+
+/* Hari berturut-turut: kad kecil di Jadual dan kad Konsistensi di Rekod. */
+.stk{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:20px;background:var(--g-bg);border:1px solid var(--g-bd);box-shadow:var(--g-in),var(--g-sh);margin:6px 0 4px}
+.stk .fl{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:color-mix(in srgb,#e7a33e 18%,transparent);color:#c97c12;flex:none}
+:root[data-mode=dark] .stk .fl{color:#f0b354}
+.stk-b{flex:1;min-width:0}.stk-b b{display:block;font-size:16px;color:var(--ink)}.stk-b small{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.stk-b .wkd{display:flex;gap:6px;margin-top:8px}.wkd i{width:9px;height:9px;border-radius:50%;background:var(--line)}.wkd i.ada{background:var(--acc)}
+.wkd i.lk{background:transparent;box-shadow:inset 0 0 0 2px var(--acc)}.wkd i.dpn{background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
+.kon{padding:16px;border-radius:20px;background:var(--g-bg);border:1px solid var(--g-bd);box-shadow:var(--g-in),var(--g-sh);margin:6px 0 14px}
+.kon h3{margin:0 0 12px;font-size:16px}.kon .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.kon .two div{padding:12px;border-radius:14px;background:var(--surf);border:1px solid var(--line)}.kon .two b{display:block;font-size:24px;color:var(--ink)}.kon .two span{font-size:12.5px;color:var(--muted)}
+.kon .cal{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}.kon .cal i{aspect-ratio:1;border-radius:5px;background:var(--line)}
+.kon .cal i.ada{background:var(--acc)}.kon .cal i.lk{background:color-mix(in srgb,var(--acc) 35%,transparent)}
+.kon p{margin:10px 0 0;font-size:12.5px;color:var(--muted)}

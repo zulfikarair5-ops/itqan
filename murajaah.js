@@ -1,7 +1,7 @@
 // Tab Murajaah: skrin sahaja. Logik jadual dalam jadual.js; dipanggil oleh app.js melalui window.Murajaah(ctx).
 (function(){
 const TX={
-ms:{tabMj:'Murajaah',mjHari:'Jadual',mjPeta:'Peta juzuk',mjKal:'Rekod',mjJHT:'Jadual hari ini',mjJMT:'Jadual minggu ini',mjJDT:'Jadual minggu depan',mjHafalL:'Hafalan',mjUlangL:'Ulangan',mjTiadaJ:'Tiada jadual',mjRkUl:'Ulangan juzuk cerah',mjRkMg:'Minggu',mjRkBl:'Bulan',mjRkMgL:'Minggu lepas',mjRkBlL:'Bulan lepas',mjRkJum:n=>`jumlah ${n} kali`,mjRkTiadaM:'Tiada juzuk malap sekarang',mjRkSas:(p,n)=>`Sasaran hari ni ${p}% (${n} ms)`,mjRkLewat:n=>`Lewat ${n} ms`,mjRkAwal:n=>`Awal ${n} ms`,mjRkIkut:'Ikut jadual',mjRkPerlu:'Jadual belum disusun',mjRkUlS:'Juzuk cerah yang habis diulang',mjRkBaru:'Hafalan juzuk malap',mjRkBaruS:'Muka surat baru yang dihafal',mjKali:n=>`${n} kali`,mjMsN:n=>`${n} ms`,mjHarianT:'Rekod harian',mjRekodJ:'Rekod',mjUbahL:'Ubah',mjPapar:'Paparan murajaah',
+ms:{stkN:n=>`${n} hari berturut-turut`,stkPanjang:n=>`Rekod terpanjang ${n} hari`,stkSambung:n=>`Rekod hari ni untuk jadikan ${n} hari`,stkMula:'Mula semula hari ni',stkMinggu:'Minggu ini',stkAda:'direkod',stkLk:'dilangkau',stkTiada:'tiada rekod',konT:'Konsistensi murajaah',konKini:'hari berturut-turut',konPanjang:'rekod terpanjang',konS:'30 hari lepas · hijau = ada rekod, pudar = Langkau hari ni (tak putus)',tabMj:'Murajaah',mjHari:'Jadual',mjPeta:'Peta juzuk',mjKal:'Rekod',mjJHT:'Jadual hari ini',mjJMT:'Jadual minggu ini',mjJDT:'Jadual minggu depan',mjHafalL:'Hafalan',mjUlangL:'Ulangan',mjTiadaJ:'Tiada jadual',mjRkUl:'Ulangan juzuk cerah',mjRkMg:'Minggu',mjRkBl:'Bulan',mjRkMgL:'Minggu lepas',mjRkBlL:'Bulan lepas',mjRkJum:n=>`jumlah ${n} kali`,mjRkTiadaM:'Tiada juzuk malap sekarang',mjRkSas:(p,n)=>`Sasaran hari ni ${p}% (${n} ms)`,mjRkLewat:n=>`Lewat ${n} ms`,mjRkAwal:n=>`Awal ${n} ms`,mjRkIkut:'Ikut jadual',mjRkPerlu:'Jadual belum disusun',mjRkUlS:'Juzuk cerah yang habis diulang',mjRkBaru:'Hafalan juzuk malap',mjRkBaruS:'Muka surat baru yang dihafal',mjKali:n=>`${n} kali`,mjMsN:n=>`${n} ms`,mjHarianT:'Rekod harian',mjRekodJ:'Rekod',mjUbahL:'Ubah',mjPapar:'Paparan murajaah',
  mjSetT:'Susun jadual anda',mjSetS:'Tandakan juzuk cerah. Ulang sejuzuk sehari ikut turutan.',mjBelum:'belum',mjDapat:'cerah',
  mjSedang:'Juzuk yang sedang dihafal',mjTiada:'Tiada buat masa ini',mjTempoh:'Siapkan dalam',mjMinggu:n=>n+' minggu',mjHariN:n=>n+' hari',mjKurangH:'Kurang sehari',mjTambahH:'Tambah sehari',
  mjKadar:(a,b,r)=>`${a===b?a:a+'–'+b} muka surat sehari${r?`, ${r} hari tanpa hafalan baru`:''}`,mjKetat:'Ketat: kalau tertinggal sehari, tarikh siap akan terlajak.',mjSimpanT:'Simpan tempoh',mjTempohOK:'Tempoh ditukar',
@@ -202,6 +202,17 @@ function hJuz(j){
   let yakin=false;on('jx',e=>{if(!yakin){yakin=true;e.currentTarget.textContent=t('mjBuangY');return}J.buang(s,j);lepas()})}
 
 /* ---- tugas ---- */
+const API='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 01-10 0c0-2.2 1-3.6 2.2-4.6.2 1.6 1 2.6 2.1 2.9C11 8.6 11.2 5.6 12 3z"/></svg>';
+const stLabel=v=>t(v==='ada'?'stkAda':v==='lk'?'stkLk':'stkTiada');
+// Kad kecil hari berturut-turut di atas jadual hari ini, dengan titik Isnin hingga Ahad.
+function stkHTML(h){const b=J.berturut(s,h);if(!b.terpanjang)return '';
+  const n=J.hk(h)+1,W=J.jejak(s,h,n).concat(Array.from({length:7-n},(_,i)=>({d:J.tambah(h,i+1),v:'dpn'})));
+  const kecil=b.kini&&!b.hariIni?t('stkSambung',b.kini+1):t('stkPanjang',b.terpanjang);
+  return `<div class="stk"><span class="fl">${API}</span><span class="stk-b"><b>${b.kini?t('stkN',b.kini):t('stkMula')}</b><small>${kecil}</small><span class="wkd" role="img" aria-label="${t('stkMinggu')}: ${W.filter(x=>x.v!=='dpn').map(x=>t('dayS')[new Date(x.d+'T12:00:00').getDay()]+' '+stLabel(x.v)).join(', ')}">${W.map(x=>`<i class="${x.v}"></i>`).join('')}</span></span></div>`}
+// Kad Konsistensi dalam Rekod: hari berturut-turut, rekod terpanjang dan petak 30 hari.
+function konHTML(h){const b=J.berturut(s,h);if(!b.terpanjang)return '';
+  return `<div class="kon"><h3>${t('konT')}</h3><div class="two"><div><b>${b.kini}</b><span>${t('konKini')}</span></div><div><b>${b.terpanjang}</b><span>${t('konPanjang')}</span></div></div>
+  <div class="cal">${J.jejak(s,h,30).map(x=>`<i class="${x.v}" title="${tk(x.d)}: ${stLabel(x.v)}"></i>`).join('')}</div><p>${t('konS')}</p></div>`}
 const CK='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 function tugas(H){
   const L=[];
@@ -218,7 +229,7 @@ const lamaTak=()=>{const L=s.log[s.log.length-1];return L?J.beza(L.d,hi()):0};
 
 function vHari(){
   const h=hi(),H=J.hariIni(s,h),L=tugas(H),akhir=s.log[s.log.length-1],g=lamaTak();
-  return `<div class="sect">${t('mjJHT')}</div>${g>1?`<p class="ingat" role="status">${t('mjLama',g)}</p>`:''}
+  return `${stkHTML(h)}<div class="sect">${t('mjJHT')}</div>${g>1?`<p class="ingat" role="status">${t('mjLama',g)}</p>`:''}
   ${!H.tinggal?`<div class="habis"><i>${CK}</i><div><b>${t(H.selesai.length?'mjHabis':'mjTiadaT')}</b></div></div>`:''}
   ${L.length?`<div class="tgs">${L.map(kad).join('')}</div>`:''}
   ${s.plan?'':`<button class="addq" data-mj="pilih"><i aria-hidden="true">${c.IC.book}</i><span><b>${t('mjPilih')}</b><small>${t('mjPilihS')}</small></span><em aria-hidden="true">+</em></button>`}
@@ -294,7 +305,7 @@ function vKal(){
   const h=hi();if(!kal)kal=h.slice(0,7);if(!pilih||pilih.slice(0,7)!==kal)pilih=kal===h.slice(0,7)?h:null;
   const [y,m]=kal.split('-').map(Number),n=new Date(y,m,0).getDate(),w=new Date(y,m-1,1).getDay(),ada={};s.log.forEach(l=>{ada[l.d]=(ada[l.d]||0)+1});
   const ds=Array.from({length:n},(_,i)=>`${kal}-${String(i+1).padStart(2,'0')}`),lalu=ds.filter(d=>d<=h),b=lalu.filter(d=>ada[d]).length;
-  return `${papanHTML()}<div class="sect">${t('mjHarianT')}</div><div class="kt"><button class="iconbtn" data-kal="-1" aria-label="${t('mjLepas')}">‹</button><b>${t('mon')[m-1]} ${y}</b><button class="iconbtn" data-kal="1" aria-label="${t('mjDepan')}"${kal>=h.slice(0,7)?' disabled':''}>›</button></div>
+  return `${konHTML(h)}${papanHTML()}<div class="sect">${t('mjHarianT')}</div><div class="kt"><button class="iconbtn" data-kal="-1" aria-label="${t('mjLepas')}">‹</button><b>${t('mon')[m-1]} ${y}</b><button class="iconbtn" data-kal="1" aria-label="${t('mjDepan')}"${kal>=h.slice(0,7)?' disabled':''}>›</button></div>
   <div class="kg group">${t('dayS').map(x=>`<span class="kh">${x}</span>`).join('')}${'<span></span>'.repeat(w)}${ds.map((d,i)=>`<button data-d="${d}" class="${ada[d]?'ada':''}${d===h?' kini':''}" aria-pressed="${d===pilih}"${d>h?' disabled':''} aria-label="${i+1} ${t('mon')[m-1]}${ada[d]?', '+t('mjAda'):''}">${i+1}</button>`).join('')}</div>
   <p class="kalS">${t('mjKalS',b,lalu.length)}</p>
   ${pilih?`<div class="sect">${tk(pilih)}</div><div class="group">${s.log.filter(l=>l.d===pilih).map(l=>logTxt(l)+'</div>').join('')||`<p class="kos">${t('mjTiadaR')}</p>`}</div>`:''}`}

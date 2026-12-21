@@ -18,6 +18,7 @@ App murajaah peribadi, disalin daripada [Shafawi](https://github.com/zulfikarair
 - Juzuk cerah (sudah dapat) diulang ikut turutan, sejuzuk sehari. Juzuk hari ini ditetapkan bila app dibuka pada hari itu; hari app tidak dibuka tidak dikira.
 - Ulangan direkod ikut muka surat dengan pengukur bar (slide hingga muka surat terakhir). Tiada penilaian lancar / belum lancar.
 - Muka surat yang belum diulang pada hari itu menjadi tunggakan esok, di samping juzuk seterusnya. Tunggakan juzuk yang sama digabung.
+- Hari berturut-turut: hari dikira jika ada sebarang rekod atau hari itu dilangkau ("Langkau hari ni"). Hari ini yang belum direkod tidak memutuskan kiraan. Kad kecil di Jadual, kad Konsistensi (30 hari) di Rekod.
 - Statistik (tab Kalendar): jumlah muka surat diulang minggu ini, bulan ini, dan purata sehari 30 hari lepas.
 - Juzuk yang sedang dihafal masuk giliran sebagai separuh pertama sebaik separuh itu siap.
 - Hafalan baru ikut templat mingguan (minggu bermula Isnin), dua pilihan:
@@ -33,6 +34,8 @@ python3 -m http.server 8000
 node --test ujian/*.test.js
 ```
 
+`ujian/skrin.test.js` membuka setiap skrin dalam Chromium tersembunyi dan menyemak tiada ralat. Ia perlukan Playwright (`npm i -g playwright && npx playwright install chromium`); tanpanya ujian itu dilangkau.
+
 Naikkan `VERSION` dalam `sw.js` setiap kali fail app berubah.
 
 ## Storan
@@ -45,3 +48,4 @@ Semua rekod dalam `localStorage` dengan awalan `itqan.`, dalam telefon sahaja. C
 - Fon `data/hafs.ttf` (KFGQPC HAFS Uthmanic Script 3.0, 2010): lesen di dalam fail membenarkan guna, salin dan edar secara percuma; tidak boleh dijual atau diubah. Jangan subset atau tukar formatnya.
 - Fon mushaf `data/qcf1/` (KFGQPC QCF V1, 604 fail) daripada [qpc-fonts](https://github.com/mustafa0x/qpc-fonts), dan pecahan baris 1405H daripada `quran-madina-html` 2.2.2. Metadata fon hanya menyebut "All rights reserved"; kebenaran edar secara bertulis **belum ditemui** (semakan 2026-12-19, laman terma rasmi 404).
 - Bingkai nama surah: QCF4 QBSML (`quran-qcf4` 1.1.0).
+- Fon `fon/amiri-700-*.woff2`: Amiri Bold (SIL Open Font License 1.1), disimpan sendiri supaya app tidak bergantung pada Google Fonts.

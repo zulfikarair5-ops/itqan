@@ -16,7 +16,8 @@ const RENTAK=[10,5];                // muka surat baru seminggu: 10 = siap 2 min
 // ul: tugas ulangan hari ini {d, juz, dari, ke, baca}; baca = muka surat terakhir yang sudah diulang.
 // tunggak: baki muka surat hari-hari lepas [{juz, dari, ke}], dibawa ke hari berikutnya tanpa menahan giliran.
 // akhir: tarikh terakhir setiap juzuk diulang {d}.
-const kosong=()=>({v:3,sedia:false,plan:null,gilir:[],ul:null,tunggak:[],akhir:{},log:[]});
+// lk: tarikh hari yang dilangkau ("Langkau hari ni"), supaya kiraan hari berturut-turut tidak putus.
+const kosong=()=>({v:3,sedia:false,plan:null,gilir:[],ul:null,tunggak:[],akhir:{},log:[],lk:[]});
 // Pembahagian separuh: juzuk n muka surat -> [1..floor(n/2)], [floor(n/2)+1..n]
 const julat=(n,h)=>{const m=Math.floor(n/2);return h==='a'?[1,m]:[m+1,n]};
 const status=(s,j)=>s.plan&&s.plan.juz===j?'hafal':s.gilir.includes(j)?'dapat':'belum';
@@ -57,7 +58,7 @@ function rekodBaca(s,k,juz,ke,hi,iso){
   s.akhir[juz]={d:hi};
   return tolak(s,{jenis:'ulang',juz,dari,ke,lama,...(habis?{habis:true}:{})},hi,iso)}
 // Langkau ulangan juzuk hari ini (ya=false untuk batal). Esok juzuk yang sama disambung dari muka surat yang belum dibaca.
-function langkau(s,hi,ya){gulung(s,hi);const u=s.ul;if(!u||u.d!==hi||u.baca>=u.ke)return false;if(ya)u.langkau=true;else delete u.langkau;return true}
+function langkau(s,hi,ya){gulung(s,hi);const u=s.ul;if(!u||u.d!==hi||u.baca>=u.ke)return false;s.lk=(s.lk||[]).filter(x=>x!==hi);if(ya){u.langkau=true;s.lk.push(hi)}else delete u.langkau;return true}
 // Juzuk cerah yang habis diulang (termasuk yang dihabiskan melalui baki) dari tarikh a hingga b.
 const kiraUlang=(s,a,b)=>s.log.filter(l=>l.jenis==='ulang'&&l.habis&&l.d>=a&&l.d<=b).length;
 // Bilangan kali setiap juzuk cerah habis diulang dari tarikh a hingga b: {juz: kali}.
@@ -72,6 +73,17 @@ function ulangPada(s,hi,d){gulung(s,hi);if(d===hi)return s.ul?[s.ul.juz]:[];
   return [...new Set(s.log.filter(l=>l.d===d&&l.jenis==='ulang').map(l=>l.juz))]}
 // Jumlah muka surat diulang (rekod ulangan dan bacaan lain) dari tarikh a hingga b.
 const jumlahMs=(s,a,b)=>s.log.filter(l=>(l.jenis==='ulang'||l.jenis==='bebas')&&l.d>=a&&l.d<=b).reduce((t,l)=>t+l.ke-l.dari+1,0);
+
+/* ---- hari berturut-turut ----
+   Hari dijaga = ada sebarang rekod (ulangan, hafalan, bacaan lain) atau hari itu dilangkau.
+   Hari ini yang belum direkod tidak memutuskan kiraan sehingga hari itu berlalu. */
+function hariJaga(s){const o={};(s.lk||[]).forEach(d=>{o[d]='lk'});s.log.forEach(l=>{o[l.d]='ada'});return o}
+function berturut(s,hi){
+  const o=hariJaga(s);let d=o[hi]?hi:tambah(hi,-1),kini=0;while(o[d]){kini++;d=tambah(d,-1)}
+  let lama=0,run=0,sblm=null;Object.keys(o).filter(x=>x<=hi).sort().forEach(x=>{run=sblm&&beza(sblm,x)===1?run+1:1;sblm=x;if(run>lama)lama=run});
+  return {kini,terpanjang:Math.max(lama,kini),hariIni:!!o[hi]}}
+// Status n hari terakhir hingga hi (lama ke baru): 'ada' | 'lk' | ''.
+const jejak=(s,hi,n)=>{const o=hariJaga(s);return Array.from({length:n},(_,i)=>{const d=tambah(hi,i-n+1);return {d,v:o[d]||''}})};
 
 /* ---- hafalan baru: templat mingguan ikut blok 5 muka surat ----
    plan = {juz, n, siap, minggu:[{m, a, p}], ubah:{tarikh:[dari,ke]}}
@@ -161,6 +173,7 @@ function bersih(o){
     const U={};Object.entries(p.ubah&&typeof p.ubah==='object'?p.ubah:{}).forEach(([d,v])=>{if(T(d)&&Array.isArray(v)&&(v[0]===0&&v[1]===0||N(v[0],1,p.n)&&N(v[1],v[0],p.n)))U[d]=[v[0],v[1]]});
     s.plan={juz:p.juz,n:p.n,siap:p.siap,minggu:W,ubah:U}}
   // Versi 2 (baki separuh, belum lancar) tidak dibawa: giliran bersambung dari turutan yang sama.
+  s.lk=[...new Set((Array.isArray(o.lk)?o.lk:[]).filter(T))];
   s.gilir.forEach(j=>{const e=(o.akhir||{})[j];if(e&&T(e.d))s.akhir[j]={d:e.d}});
   const u=o.ul;if(u&&T(u.d)&&s.gilir.includes(u.juz)&&N(u.ke,1,24)&&N(u.dari,1,u.ke)&&N(u.baca,0,u.ke))s.ul={d:u.d,juz:u.juz,dari:u.dari,ke:u.ke,baca:u.baca};
   (Array.isArray(o.tunggak)?o.tunggak:[]).forEach(x=>{if(x&&s.gilir.includes(x.juz)&&N(x.ke,1,24)&&N(x.dari,1,x.ke)&&!s.tunggak.some(y=>y.juz===x.juz))s.tunggak.push({juz:x.juz,dari:x.dari,ke:x.ke})});
@@ -170,6 +183,6 @@ function bersih(o){
     s.log.push(e)});
   return s}
 
-const J={kosong,setN,gulung,rekodBaca,langkau,jumlahMs,kiraUlang,ulangJuz,jumlahBaru,ulangPada,hari,beza,tambah,hk,isnin,hujung,RENTAK,julat,status,porsi,mula,rancang,susun,ubahHari,minggu,templat,hafal,mingguIni,anggarSiap,sasaran,ulangan,seterusnya,hariIni,logHari,rekodBaru,rekodHafal,rekodBebas,batal,tandaDapat,buang,bersih};
+const J={kosong,berturut,jejak,setN,gulung,rekodBaca,langkau,jumlahMs,kiraUlang,ulangJuz,jumlahBaru,ulangPada,hari,beza,tambah,hk,isnin,hujung,RENTAK,julat,status,porsi,mula,rancang,susun,ubahHari,minggu,templat,hafal,mingguIni,anggarSiap,sasaran,ulangan,seterusnya,hariIni,logHari,rekodBaru,rekodHafal,rekodBebas,batal,tandaDapat,buang,bersih};
 if(typeof module!=='undefined'&&module.exports)module.exports=J;else root.Jadual=J;
 })(this);
