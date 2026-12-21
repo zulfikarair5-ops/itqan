@@ -239,7 +239,9 @@ function rodaTarikh(el,d0,min,max,ubah){
   el.innerHTML=`<div class="rd" role="group" aria-label="${t('mjTarikh')}"><i class="rd-p" aria-hidden="true"></i>${[['d','rdHari'],['m','rdBulan'],['y','rdTahun']].map(([k,l])=>`<div class="rd-c"><div class="rd-w" data-k="${k}" tabindex="0" role="spinbutton" aria-label="${t(l)}"></div><small>${t(l)}</small></div>`).join('')}</div><p class="rd-t" aria-live="polite"></p>`;
   const W={},L={};el.querySelectorAll('.rd-w').forEach(w=>W[w.dataset.k]=w);
   const nH=()=>new Date(y,m,0).getDate();
-  const senarai=k=>k==='d'?Array.from({length:nH()},(_,i)=>i+1):k==='m'?M.map((x,i)=>i+1):Array.from({length:y1-y0+1},(_,i)=>y0+i);
+  // Hanya pilihan yang sah dipaparkan (contoh: tiada hari esok bila max = hari ini), jadi roda tidak perlu melantun balik.
+  const [,m0,d0x]=min.split('-').map(Number),[,m1,d1x]=max.split('-').map(Number),jl=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
+  const senarai=k=>k==='d'?jl(y===y0&&m===m0?d0x:1,y===y1&&m===m1?Math.min(d1x,nH()):nH()):k==='m'?jl(y===y0?m0:1,y===y1?m1:12):jl(y0,y1);
   const nilai=k=>k==='d'?dd:k==='m'?m:y,teks=(k,v)=>k==='m'?M[v-1].toUpperCase():v;
   // Tanda pilihan tengah: hanya bila indeks berubah, sekali setiap bingkai (elak kerja berat semasa scroll).
   const S={},tanda=k=>{const i=Math.round(W[k].scrollTop/H);if(S[k]===i)return;const B=W[k].children;if(B[S[k]])B[S[k]].classList.remove('on');if(B[i])B[i].classList.add('on');S[k]=i};
@@ -253,7 +255,8 @@ function rodaTarikh(el,d0,min,max,ubah){
     if(k==='d')dd=v;else if(k==='m')m=v;else y=v;
     if(dd>nH())dd=nH();
     let x=`${y}-${pad(m)}-${pad(dd)}`;if(x<min)x=min;if(x>max)x=max;[y,m,dd]=x.split('-').map(Number);
-    if(nH()!==L.d.length)isi('d');
+    // Bina semula lajur bulan/hari jika julat sahnya berubah, dan letak terus (tanpa animasi) pada nilai semasa.
+    ['m','d'].forEach(q=>{if(q!==k&&senarai(q).join()!==L[q].join()){isi(q);letak(q,false)}});
     ['d','m','y'].forEach(q=>{if(L[q][Math.round(W[q].scrollTop/H)]!==nilai(q))letak(q,q!==k);else{W[q].setAttribute('aria-valuetext',teks(q,nilai(q)));tanda(q)}});papar()};
   ['d','m','y'].forEach(k=>{isi(k);let tm=0;
     let rf=0;const akhir=()=>{clearTimeout(tm);tm=0;tetap(k)};
