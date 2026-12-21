@@ -178,3 +178,14 @@ html[data-mode=light] body::before{background:radial-gradient(60% 34% at 92% -8%
 .mp-l i.ok{background:var(--btn);border-color:transparent}.mp-l i.kini{border:2px solid var(--gold)}
 .mp-k b.pj{font-size:12px;letter-spacing:-.02em}
 @media (max-width:350px){.mp-k{min-height:72px}}
+/* Peta juzuk cerah */
+.cp-p{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px 4px;scrollbar-width:none}.cp-p::-webkit-scrollbar{display:none}
+.cp-p button{flex:0 0 auto;min-width:46px;min-height:44px;padding:4px 10px;border-radius:14px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.cp-p button small{font-size:9.5px;font-weight:600;color:var(--gold)}
+.cp-p button[aria-pressed=true]{background:var(--isi);color:var(--pada);border-color:transparent}.cp-p button[aria-pressed=true] small{color:var(--pada)}
+.cp-k{cursor:pointer;color:inherit;font:inherit;min-height:72px;justify-content:flex-start;padding-top:7px}
+.cp-t{direction:ltr;display:flex;flex-wrap:wrap;justify-content:center;gap:3px;max-width:44px;margin-top:1px}
+.cp-t i{width:6px;height:6px;border-radius:50%;background:#ff6b5e}
+.cp-t em{font-style:normal;font-size:9.5px;font-weight:700;color:#ff6b5e;line-height:6px}
+html[data-mode=light] .cp-t i{background:#d93a2b}html[data-mode=light] .cp-t em{color:#d93a2b}
+.mp-l i.dot{width:8px;height:8px;border-radius:50%;border:0;background:#ff6b5e}
