@@ -1,7 +1,7 @@
 // Itqan service worker: keeps the app and the mushaf data available offline.
-const VERSION = 'itqan-v22';
+const VERSION = 'itqan-v23';
 const SHELL = ['./', 'index.html', 'awal.js', 'pengaman.js', 'styles.css', 'tema.css', 'jadual.js', 'murajaah.js', 'app.js', 'manifest.webmanifest',
-  'data/quran.json', 'data/mushaf.json', 'data/hafs.ttf', 'icons/icon.svg', 'icons/apple-touch-icon.png',
+  'data/quran.json', 'data/mushaf.json', 'data/hafs.ttf', 'fon/amiri-700-arab.woff2', 'fon/amiri-700-latin.woff2', 'icons/icon.svg', 'icons/apple-touch-icon.png',
   'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => {
@@ -18,12 +18,12 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  const isFont = url.host === 'fonts.googleapis.com' || url.host === 'fonts.gstatic.com' || url.host === 'cdn.jsdelivr.net';
+  const isFont = url.host === 'cdn.jsdelivr.net';
   if (url.origin !== location.origin && !isFont) return;
   // App files: network first so updates arrive, cache as fallback for offline.
   // Big data and fonts: cache first.
   if (req.mode === 'navigate') e.waitUntil(pulih());
-  const cacheFirst = isFont || url.pathname.includes('/data/');
+  const cacheFirst = isFont || url.pathname.includes('/data/') || url.pathname.includes('/fon/');
   e.respondWith(cacheFirst
     ? caches.match(req).then(hit => hit || fetch(req).then(res => store(req, res)))
     : fetch(req).then(res => store(req, res)).catch(() =>

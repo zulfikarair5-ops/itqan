@@ -45,3 +45,4 @@ Semua rekod dalam `localStorage` dengan awalan `itqan.`, dalam telefon sahaja. C
 - Fon `data/hafs.ttf` (KFGQPC HAFS Uthmanic Script 3.0, 2010): lesen di dalam fail membenarkan guna, salin dan edar secara percuma; tidak boleh dijual atau diubah. Jangan subset atau tukar formatnya.
 - Fon mushaf `data/qcf1/` (KFGQPC QCF V1, 604 fail) daripada [qpc-fonts](https://github.com/mustafa0x/qpc-fonts), dan pecahan baris 1405H daripada `quran-madina-html` 2.2.2. Metadata fon hanya menyebut "All rights reserved"; kebenaran edar secara bertulis **belum ditemui** (semakan 2026-12-19, laman terma rasmi 404).
 - Bingkai nama surah: QCF4 QBSML (`quran-qcf4` 1.1.0).
+- Fon `fon/amiri-700-*.woff2`: Amiri Bold (SIL Open Font License 1.1), disimpan sendiri supaya app tidak bergantung pada Google Fonts.

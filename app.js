@@ -89,7 +89,8 @@ const TX={
   archive:'Archive note',archived:'Note moved to Archive',inArkib:'This note is in the Archive. Restore it to revise it again.',arkib:'Archive',arkibN:n=>`Archive · ${n} notes`,arkibSub:'Archived notes. Open one to restore it.',
   restore:'Restore to Notes',restored:'Note restored',delForever:'Delete forever',tapDelForever:'Tap again to delete forever',deleted2:'Note deleted forever',emptyArkib:'No notes in the Archive.',emptyAll:'All notes are archived.',
   filter:'Filter',fJuz:'Juz',fSurah:'Surah',fDate:'Date noted',fAll:'All',dToday:'Today',d7:'Last 7 days',d30:'Last 30 days',dPick:'Pick a date…',clearF:'Clear filters',noMatch:'No notes match these filters.',imported:n=>`${n} notes imported`,badFile:'This file is not an Itqan or Shafawi backup',}};
-let LANG=store.get('lang','ms');if(!TX[LANG])LANG='ms';
+// App dalam BM sahaja (butang BM/EN dibuang). Teks EN disimpan dalam TX kalau perlu semula.
+let LANG='ms';
 const t=(k,...a)=>{const v=TX[LANG][k]??TX.ms[k];return typeof v==='function'?v(...a):v};
 const katName=k=>TX[LANG].kat[k]||k;
 // Teks statik dalam index.html (data-t = kunci, data-ta = kunci untuk aria-label).
@@ -347,7 +348,8 @@ function histHTML(){
   return `<div class="sect">${t('progT')}${vs.length?`<span>${t('avgN',avg)}</span>`:''}</div>
   <div class="group pad chart" role="img" aria-label="${t('chartAria')}"><div class="bars">${bars}</div></div>
   <div class="sect">${t('histT')}</div><div class="group">${rows}</div>`}
-R.pencapaian=()=>{V.innerHTML=`<h1>${t('tabProg')}</h1>${histHTML()}<p class="credit">${t('credit')}</p>`};
+// Pencapaian Tebuk kini di bawah skrin Tebuk; laluan lama dibawa ke situ.
+R.pencapaian=()=>R.mod();
 function scoreHTML(){const c=S.sc;if(!c.n)return '';return `<div class="scorep" role="status" aria-label="${t('score')} ${c.pts}/${c.n*2}"><small>${t('score')}</small><b>${c.pts}<span>/${c.n*2}</span></b></div>`}
 function finish(){
   const c=S.sc,cfg=S.cfg;
@@ -418,7 +420,8 @@ R.mod=()=>{
   ${ORN}
   <div class="modes">${MODES.map((m,i)=>`<button class="mode" data-mode="${m}" aria-pressed="${sel.mode===m}">${star(i+1)}<div><b>${t('modes')[m][0]}</b><span>${t('modes')[m][1]}</span></div><i class="tick"></i></button>`).join('')}</div>
   <div class="opts">${o}</div>
-  <div style="margin-top:14px"><button class="btn" id="mula"${(sel.mode==='nota'&&!nAct)||((sel.mode==='maqra'||sel.mode==='awalsurah')&&!pool().length)?' disabled':''}>${t('start')}</button></div>`;
+  <div style="margin-top:14px"><button class="btn" id="mula"${(sel.mode==='nota'&&!nAct)||((sel.mode==='maqra'||sel.mode==='awalsurah')&&!pool().length)?' disabled':''}>${t('start')}</button></div>
+  ${hist.length?histHTML():''}<p class="credit">${t('credit')}</p>`;
   V.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{sel.mode=b.dataset.mode;R.mod()});
   const g=id=>document.getElementById(id);
   g('juz')&&(g('juz').onchange=e=>sel.juz=+e.target.value);
@@ -687,7 +690,7 @@ function go(r){if(location.hash==='#'+r)render();else location.hash=r}
 function render(kekal){if(!Q)return;const r=(location.hash||'#home').slice(1),y=window.scrollY;if(r!=='nota'&&r!=='notad')dari=null;(R[r]||R.home)();markTab(R[r]?r:'home');MJ.lencana();window.scrollTo(0,kekal===true?y:0)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){e.preventDefault();go(b.dataset.go)}});
 document.querySelectorAll('[data-tab-go]').forEach(b=>b.onclick=()=>{const t=b.dataset.tabGo;go(t==='uji'?(S?'soalan':'mod'):t)});
-const TABOF={home:'home',ringkasan:'uji',mod:'uji',soalan:'uji',surah:'uji',teka:'uji',jawapan:'uji',ayatv:'uji',nota:'library',notad:'library',library:'library',pencapaian:'pencapaian'};
+const TABOF={home:'home',ringkasan:'uji',mod:'uji',soalan:'uji',surah:'uji',teka:'uji',jawapan:'uji',ayatv:'uji',nota:'library',notad:'library',library:'library',pencapaian:'uji'};
 function markTab(r){const t=dari&&(r==='nota'||r==='notad')?dari.r:TABOF[r]||'home';document.querySelectorAll('[data-tab-go]').forEach(b=>b.dataset.tabGo===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
 // Ciri murajaah (jadual.js + murajaah.js) disambung di sini sahaja.
 const MJ=window.Murajaah({V,R,TX,TABOF,IC,t,go,toast,esc,store,ub,pageOf,juzOf,gIdx,sName,katName,live,bindOpen,render,eksport:()=>exportNotes(),Q:()=>Q,bukaNota:(id,b)=>{openNote=id;editing=false;ndView=0;dari=b||null;go('notad')},

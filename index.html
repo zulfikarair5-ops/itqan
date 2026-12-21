@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <script src="awal.js"></script>
 <title>Itqan</title>
 <meta name="description" content="Rekod murajaah peribadi.">
@@ -45,9 +45,6 @@
 <link rel="apple-touch-startup-image" media="(device-width:440px) and (device-height:956px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait) and (prefers-color-scheme:dark)" href="icons/pembuka/1320x2868-dark.png">
 <link rel="preload" href="data/quran.json" as="fetch" crossorigin>
 <link rel="preload" href="data/hafs.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="tema.css">
 </head>
@@ -64,7 +61,6 @@
   <path d="M95 0Q84 0 77 -8Q70 -15 70 -25L70 -675Q70 -686 77 -693Q84 -700 95 -700L229 -700Q240 -700 248 -693Q255 -686 255 -675L255 -25Q255 -15 248 -8Q240 0 229 0ZM649 0Q585 0 539 -21Q492 -41 467 -85Q442 -128 442 -197L442 -389L364 -389Q353 -389 346 -396Q338 -403 338 -414L338 -495Q338 -506 346 -513Q353 -520 364 -520L442 -520L442 -685Q442 -696 450 -703Q457 -710 467 -710L583 -710Q594 -710 601 -703Q608 -696 608 -685L608 -520L733 -520Q744 -520 752 -513Q759 -506 759 -495L759 -414Q759 -403 752 -396Q744 -389 733 -389L608 -389L608 -211Q608 -177 621 -157Q634 -137 665 -137L742 -137Q753 -137 760 -130Q767 -123 767 -112L767 -25Q767 -15 760 -8Q753 0 742 0ZM1216 190Q1205 190 1198 183Q1191 175 1191 165L1191 -57Q1168 -25 1131 -8Q1094 10 1045 10Q996 10 957 -7Q918 -23 891 -53Q864 -83 849 -126Q834 -169 832 -223Q831 -243 831 -260Q831 -277 832 -297Q835 -353 850 -396Q865 -439 892 -469Q919 -499 958 -515Q996 -530 1045 -530Q1101 -530 1139 -510Q1177 -489 1200 -459L1200 -495Q1200 -506 1208 -513Q1215 -520 1225 -520L1338 -520Q1349 -520 1356 -513Q1363 -506 1363 -495L1363 165Q1363 175 1356 183Q1349 190 1338 190ZM1099 -124Q1131 -124 1151 -138Q1170 -151 1180 -173Q1190 -194 1191 -219Q1193 -239 1193 -257Q1193 -275 1191 -294Q1190 -321 1181 -344Q1172 -367 1152 -382Q1132 -396 1099 -396Q1066 -396 1047 -382Q1027 -368 1019 -344Q1010 -320 1008 -291Q1006 -260 1008 -229Q1010 -200 1019 -176Q1027 -152 1047 -138Q1066 -124 1099 -124ZM1637 10Q1583 10 1541 -11Q1498 -31 1473 -66Q1448 -101 1448 -145Q1448 -216 1506 -258Q1564 -299 1660 -314L1785 -333L1785 -347Q1785 -383 1770 -402Q1755 -421 1715 -421Q1687 -421 1670 -410Q1652 -399 1642 -380Q1633 -367 1617 -367L1505 -367Q1494 -367 1488 -374Q1482 -380 1483 -389Q1483 -407 1497 -431Q1510 -454 1538 -477Q1566 -500 1610 -515Q1654 -530 1717 -530Q1781 -530 1827 -515Q1873 -500 1902 -473Q1931 -446 1945 -410Q1958 -373 1958 -329L1958 -25Q1958 -15 1951 -8Q1943 0 1933 0L1817 0Q1806 0 1799 -8Q1792 -15 1792 -25L1792 -60Q1779 -41 1757 -25Q1735 -9 1706 1Q1676 10 1637 10ZM1684 -104Q1713 -104 1737 -117Q1760 -129 1774 -156Q1787 -182 1787 -222L1787 -236L1702 -221Q1655 -213 1634 -197Q1612 -180 1612 -158Q1612 -141 1622 -129Q1632 -117 1649 -111Q1665 -104 1684 -104ZM2096 0Q2085 0 2078 -8Q2071 -15 2071 -25L2071 -495Q2071 -506 2078 -513Q2085 -520 2096 -520L2211 -520Q2222 -520 2230 -513Q2237 -506 2237 -495L2237 -457Q2262 -488 2304 -509Q2346 -530 2403 -530Q2461 -530 2506 -504Q2550 -478 2576 -428Q2601 -378 2601 -304L2601 -25Q2601 -15 2594 -8Q2587 0 2576 0L2450 0Q2440 0 2433 -8Q2425 -15 2425 -25L2425 -298Q2425 -345 2403 -371Q2380 -396 2336 -396Q2295 -396 2271 -371Q2246 -345 2246 -298L2246 -25Q2246 -15 2239 -8Q2231 0 2221 0Z" transform="translate(3060,0) scale(0.84)" fill="currentColor"/>
 </svg>
     </button>
-    <div class="langsw" role="group" aria-label="Bahasa" data-ta="langAria"><button data-lang="ms" lang="ms" aria-pressed="true">BM</button><button data-lang="en" lang="en" aria-pressed="false">EN</button></div>
     <button class="iconbtn" id="theme" aria-label="Tukar mod gelap"></button>
   </header>
   <main id="view"><div class="loading" data-t="loading">Memuatkan mushaf…</div></main>
@@ -73,7 +69,6 @@
     <button class="tab" data-tab-go="murajaah"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 10-2.3 6.2M20 5v6h-6"/></svg><span data-t="tabMj">Murajaah</span></button>
     <button class="tab" data-tab-go="uji"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v13"/></svg><span data-t="tabUji">Tebuk</span></button>
     <button class="tab" data-tab-go="library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg><span data-t="tabLib">Catatan</span></button>
-    <button class="tab" data-tab-go="pencapaian"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M7 16.5v-5M12 16.5V7M17 16.5v-8"/></svg><span data-t="tabProg">Pencapaian</span></button>
   </nav></footer>
 </div>
 <script src="jadual.js"></script>
