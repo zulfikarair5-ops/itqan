@@ -173,8 +173,20 @@ function rekodHafal(s,hi,iso,ke){
   const dari=h.baca+1;ke=ke||h.ke;if(ke<dari||ke>h.ke)return null;
   if(ke>s.plan.siap)return rekodBaru(s,ke,hi,iso,dari);
   return {e:tolak(s,{jenis:'dapat',juz:h.juz,dari,ke,lama:gambar(s)},hi,iso)}}
-// hi boleh tarikh lepas (rekod yang terlupa dimasukkan); 'akhir' hanya dikemas kini jika tarikh ini lebih baru.
-function rekodBebas(s,juz,dari,ke,hi,iso){const lama=gambar(s);if(s.gilir.includes(juz)&&!(s.akhir[juz]&&s.akhir[juz].d>hi))s.akhir[juz]={d:hi};return tolak(s,{jenis:'bebas',juz,dari,ke,lama},hi,iso)}
+// Rekod bacaan lain pada tarikh hi (boleh tarikh lepas, contoh terlupa rekod semalam). kini = hari ini (asal: hi).
+// Jika bacaan itu menyambung baki ulangan juzuk yang sama (bermula pada atau sebelum muka surat pertama baki, dan sampai ke dalamnya),
+// ia dikira sebagai rekod ulangan untuk baki itu: baki ditutup atau dipendekkan, dan juzuk dikira habis diulang pada tarikh hi.
+// Begitu juga bacaan hari ini yang menyambung tugas ulangan hari ini. Selain itu ia kekal bacaan bebas; giliran tidak berubah.
+// 'akhir' hanya dikemas kini jika tarikh ini lebih baru.
+function rekodBebas(s,juz,dari,ke,hi,iso,kini){kini=kini||hi;gulung(s,kini);const lama=gambar(s);
+  if(s.gilir.includes(juz)&&!(s.akhir[juz]&&s.akhir[juz].d>hi))s.akhir[juz]={d:hi};
+  const x=s.tunggak.find(y=>y.juz===juz);
+  if(x&&dari<=x.dari&&ke>=x.dari){const habis=ke>=x.ke;if(habis)s.tunggak=s.tunggak.filter(y=>y!==x);else x.dari=ke+1;
+    return tolak(s,{jenis:'ulang',juz,dari,ke,lama,...(habis?{habis:true}:{})},hi,iso)}
+  const u=s.ul,a=u&&Math.max(u.dari,u.baca+1);
+  if(hi===kini&&u&&u.d===kini&&u.juz===juz&&!u.langkau&&u.baca<u.ke&&dari<=a&&ke>=a){u.baca=Math.min(ke,u.ke);const habis=u.baca>=u.ke;
+    return tolak(s,{jenis:'ulang',juz,dari,ke,lama,...(habis?{habis:true}:{})},hi,iso)}
+  return tolak(s,{jenis:'bebas',juz,dari,ke,lama},hi,iso)}
 function batal(s){const e=s.log[s.log.length-1];if(!e||!e.lama)return null;s.log.pop();Object.assign(s,e.lama);return e}
 // Perubahan giliran secara manual: rekod lama tidak boleh dibatalkan merentasinya.
 function putus(s){s.log.forEach(l=>{delete l.lama})}
