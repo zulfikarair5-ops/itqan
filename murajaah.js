@@ -111,17 +111,18 @@ function palang(el,juz,dari,ke,ubah,v0){
   w.onkeydown=e=>{const k={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(k){v=Math.max(dari-1,Math.min(ke,v+k))}else if(e.key==='Home')v=dari-1;else if(e.key==='End')v=ke;else return;e.preventDefault();lukis()};
   lukis()}
 const palangHTML=(dari,ke)=>`<div class="pb" role="slider" tabindex="0" aria-label="${t('mjSlide')}" aria-valuemin="${dari-1}" aria-valuemax="${ke}"><div class="pb-b"></div><div class="pb-k"></div></div>`;
-// Rekod ulangan: x = tugas {k, juz, dari, ke}
+// Rekod ulangan (juzuk cerah) atau hafalan (juzuk malap, k='baru'): x = tugas {k, juz, dari, ke}
 function hBaca(x,v0){
   const j=x.juz;let v=x.dari-1;
-  const d=helai(`${t(x.k==='baki'?'mjBakiT':'mjUl')} · ${t('juzN',j)}`,`<p class="pb-t" aria-live="polite"><b></b><small></small></p>${palangHTML(x.dari,x.ke)}
+  const d=helai(`${t(x.k==='baru'?'mjBaru':x.k==='baki'?'mjBakiT':'mjUl')} · ${t('juzN',j)}`,`<p class="pb-t" aria-live="polite"><b></b><small></small></p>${palangHTML(x.dari,x.ke)}
     <button class="btn" id="hl-ok" disabled>${t('mjSimpan')}</button><button class="btn ghost" id="hl-c" style="margin-top:10px">${t('mjTambahC')}</button><div id="hl-n"></div>`);
   const g=i=>d.querySelector('#'+i);
   palang(d,j,x.dari,x.ke,y=>{v=y;const ada=v>=x.dari;g('hl-ok').disabled=!ada;
     d.querySelector('.pb-t b').textContent=ada?t('ms',x.dari,v):t('ms',x.dari,x.ke);
     d.querySelector('.pb-t small').textContent=ada?`${t('mjBilMs',v-x.dari+1)} · ${mush(j,x.dari,v)} · ${surah(j,x.dari,v)}`:t('mjSlide');
     g('hl-n').innerHTML=notaHTML(lemah(j,x.dari,ada?v:x.ke));ikatNota(d,()=>hBaca(x,v))},v0);
-  g('hl-ok').onclick=()=>{if(J.rekodBaca(s,x.k,j,v,hi()))lepas()};
+  g('hl-ok').onclick=()=>{if(x.k!=='baru'){if(J.rekodBaca(s,x.k,j,v,hi()))lepas();return}
+    const r=J.rekodHafal(s,hi(),undefined,v);if(r)lepas(r.tamat?t('mjTamat',j):r.separuh?t('mjMasuk'):'')};
   g('hl-c').onclick=()=>{const v1=v;tutup();c.tambahNota(p0(j)+Math.max(v,x.dari)-1,kembali(()=>hBaca(x,v1)))}}
 function hLain(j0){
   let j=j0||s.gilir[0]||(s.plan?s.plan.juz:1),a=1,b=1;
@@ -206,7 +207,7 @@ function tugas(H){
   const L=[];
   const h=H.hafal;
   if(h&&h.perlu)L.push({k:'susun',j:h.juz,tag:t('mjBaru'),tj:`${t('juzN',h.juz)} · ${t('mjSusun').toLowerCase()}`,sub:t('mjSusunS'),act:t('mjSusunB')});
-  else if(H.baru){const x=H.baru;L.push({k:'baru',siap:x.siap,j:x.juz,tag:t('mjBaru'),tj:`${t('juzN',x.juz)} · ${t('ms',x.dari,x.ke)}`,sub:`${mush(x.juz,x.dari,x.ke)} · ${surah(x.juz,x.dari,x.ke)}`,nota:jnTxt(x),n:lemah(x.juz,x.dari,x.ke).length,act:t('mjHariSiap')})}
+  else if(H.baru){const x=H.baru,a=x.siap?x.dari:x.baca+1;L.push({k:'baru',siap:x.siap,j:x.juz,tag:t('mjBaru'),tj:`${t('juzN',x.juz)} · ${t('ms',a,x.ke)}`,sub:`${mush(x.juz,a,x.ke)} · ${surah(x.juz,a,x.ke)}`,nota:[jnTxt(x),a>x.dari?t('mjBilMs',x.ke-a+1)+' lagi':''].filter(Boolean).join(' · '),n:lemah(x.juz,a,x.ke).length,act:t('mjRekod')})}
   H.ulang.forEach(u=>{const a=u.siap?u.mula:u.dari;L.push({k:'ulang',kk:u.k,siap:u.siap,j:u.juz,tag:t(u.langkau?'mjLkT':u.k==='baki'?'mjBakiT':'mjUl'),tj:`${t('juzN',u.juz)} · ${t('ms',a,u.ke)}`,sub:`${mush(u.juz,a,u.ke)} · ${surah(u.juz,a,u.ke)}`,nota:u.langkau?t('mjLkN'):u.k==='hari'&&u.dari>u.mula?t('mjBilMs',u.ke-u.dari+1)+' lagi':'',n:u.langkau?0:lemah(u.juz,a,u.ke).length,act:t(u.langkau?'mjLkB':'mjRekod'),lk:u.k==='hari'&&!u.siap?(u.langkau?2:1):0,rehat:u.langkau})});
   return L}
 const kad=x=>`<div class="tg${x.siap?' ok':''}"><div class="tg-b"><small class="tg-k k-${x.k}">${x.tag}</small><b>${x.tj}</b><span>${esc(x.sub)}</span>${x.nota&&!x.siap?`<span class="tg-n">${x.nota}</span>`:''}${x.n?`<span class="tg-w">${t('mjLemahN',x.n)}</span>`:''}${x.lk===1?`<button class="link tg-l" data-lk="1">${t('mjLk')}</button>`:''}</div>${x.siap?`<i class="tg-ok" role="img" aria-label="${t('mjSiap')}">${CK}</i>`:`<button class="btn small${x.rehat?' ghost':''}" data-tg="${x.lk===2?'lk':x.k}" data-j="${x.j}" data-kk="${x.kk||''}" aria-label="${x.act}: ${x.tag}, ${x.tj}">${x.act}</button>`}</div>`;
@@ -274,7 +275,7 @@ R.murajaah=()=>{
   const semua=(q,f)=>V.querySelectorAll(q).forEach(b=>b.onclick=()=>f(b));
   semua('[data-pap]',b=>{pap=b.dataset.pap;c.render(true)});
   semua('[data-lk]',()=>{J.langkau(s,hi(),true);lepas()});
-  semua('[data-tg]',b=>{const j=+b.dataset.j,k=b.dataset.tg;if(k==='lk'){J.langkau(s,hi(),false);lepas()}else if(k==='baru'){const r=J.rekodHafal(s,hi());lepas(r&&(r.tamat?t('mjTamat',j):r.separuh?t('mjMasuk'):''))}else if(k==='ulang'){const u=J.ulangan(s,hi()).find(y=>y.juz===j&&y.k===b.dataset.kk);u&&hBaca(u)}else hSusun(j)});
+  semua('[data-tg]',b=>{const j=+b.dataset.j,k=b.dataset.tg;if(k==='lk'){J.langkau(s,hi(),false);lepas()}else if(k==='baru'){const h=J.hafal(s,hi());h&&!h.siap&&!h.rehat&&!h.perlu&&hBaca({k:'baru',juz:h.juz,dari:h.baca+1,ke:h.ke})}else if(k==='ulang'){const u=J.ulangan(s,hi()).find(y=>y.juz===j&&y.k===b.dataset.kk);u&&hBaca(u)}else hSusun(j)});
   semua('[data-hd]',b=>hHari(b.dataset.hd));
   semua('[data-mj]',b=>({lain:()=>hLain(),pilih:hPilih,susun(){hSusun(s.plan.juz)},sandar:c.eksport,batal(){J.batal(s);simpan();toast(t('mjBatalT'));c.render(true)}})[b.dataset.mj]());
   semua('[data-juz]',b=>hJuz(+b.dataset.juz));

@@ -105,3 +105,11 @@ test('batal langkau: kembali jadi baki seperti biasa', () => {
   J.gulung(s, J.tambah(d, 1));
   A.equal(s.ul.juz, 2); A.deepEqual(s.tunggak.map(x => x.juz), [1]);
 });
+test('hafalan baru: rekod sebahagian, baki boleh direkod kemudian; hari esok kira muka surat baru sahaja',()=>{
+  const s=J.rancang(S(),5,20,IS,1,10);const h0=J.hafal(s,IS);A.deepEqual([h0.dari,h0.ke,h0.baca,h0.siap],[1,5,0,false]);
+  J.rekodHafal(s,IS,undefined,3);let h=J.hafal(s,IS);A.deepEqual([h.baca,h.siap,s.plan.siap],[3,false,3]);A.equal(J.hariIni(s,IS).tinggal,2);
+  A.equal(J.rekodHafal(s,IS,undefined,2),null);A.equal(J.jumlahBaru(s,IS,IS),3);
+  // Selasa ulang 1-5: ms 4-5 masih baru
+  J.rekodHafal(s,E(1));A.equal(J.jumlahBaru(s,IS,E(1)),5);A.equal(J.hafal(s,E(1)).siap,true);
+  const k=J.bersih(JSON.parse(JSON.stringify(s)));A.equal(J.jumlahBaru(k,IS,E(1)),5);
+  J.batal(s);A.equal(J.hafal(s,E(1)).siap,false);A.equal(s.plan.siap,3)});
