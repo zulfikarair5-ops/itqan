@@ -27,7 +27,7 @@ ms:{stkN:n=>`${n} hari berturut-turut`,stkPanjang:n=>`Rekod terpanjang ${n} hari
  mjAkhir:d=>`Terakhir dibaca ${d}`,mjBelumU:'Belum dibaca dalam app',mjGil:n=>n===1?'Giliran seterusnya':`Giliran ke-${n}`,mjLalu:n=>n===0?'hari ini':n===1?'semalam':`${n} hari lalu`,mjProg:(a,b)=>`${a}/${b} ms`,mjTamatP:d=>`Sasaran siap ${d}`,
  mjUlangS:'Rekod bacaan',mjMulaH:'Mula hafal juzuk ini',mjGanti:j=>`Ini menggantikan hafalan Juzuk ${j} yang sedang berjalan. Kemajuannya akan hilang.`,mjTandaD:'Tanda juzuk cerah',mjTukarT:'Tukar tempoh',mjBuang:'Buang dari giliran',mjBuangY:'Tekan lagi untuk buang',
  mjPetaS:'Bila kali terakhir setiap juzuk dibaca.',mjKalS:(a,b)=>`${a} daripada ${b} hari ada murajaah`,mjLepas:'Bulan sebelum',mjDepan:'Bulan selepas',mjTiadaR:'Tiada rekod pada hari ini.',mjBebas:'Bacaan lain',
- mjSandar:'Simpan sandaran',mjSandarS:'Catatan, jadual dan skor dalam satu fail',mjHomeS:'Tanda juzuk yang sudah dapat, app susun sejuzuk sehari.',mjBuka:'Buka senarai',mjAda:'ada murajaah',mjEsok:'esok',
+ mjSandar:'Simpan sandaran',mjSandarS:'Catatan, jadual dan skor dalam satu fail',mjHomeS:'Tanda juzuk yang sudah dapat, app susun sejuzuk sehari.',mjBuka:'Lihat jadual',mjAda:'ada murajaah',mjEsok:'esok',
  mjGantiImp:'Fail ini mengandungi jadual murajaah. Gantikan jadual dalam telefon ini?',
  mjJp:'Paparan jadual',mjJpHari:'Hari ini',mjJpMg:'Minggu ni',mjJpBl:'Bulan ni',mjJBT:b=>`Jadual ${b}`,mjTanda3:['Hafalan','Ulangan','Rancangan'],
  mjRkDone:'Rekod ulangan yang dah buat',mjRkKos:'Belum ada rekod dalam tempoh ni.',
@@ -59,7 +59,7 @@ en:{tabMj:'Revision',mjHari:'Schedule',mjPeta:'Juz map',mjKal:'Records',mjJHT:'T
  mjAkhir:d=>`Last read ${d}`,mjBelumU:'Not read in the app yet',mjGil:n=>n===1?'Next in rotation':`Number ${n} in rotation`,mjLalu:n=>n===0?'today':n===1?'1 day ago':`${n} days ago`,mjProg:(a,b)=>`${a}/${b} pp.`,mjTamatP:d=>`Target finish ${d}`,
  mjUlangS:'Record reading',mjMulaH:'Start memorising this juz',mjGanti:j=>`This replaces Juz ${j}, now in progress. Its progress will be lost.`,mjTandaD:'Mark as clear',mjTukarT:'Change duration',mjBuang:'Remove from rotation',mjBuangY:'Tap again to remove',
  mjPetaS:'When each juz was last read.',mjKalS:(a,b)=>`Revised on ${a} of ${b} days`,mjLepas:'Previous month',mjDepan:'Next month',mjTiadaR:'No records on this day.',mjBebas:'Other reading',
- mjSandar:'Save a backup',mjSandarS:'Notes, schedule and scores in one file',mjHomeS:'Mark the juz you know and the app gives you one a day.',mjBuka:'Open list',mjAda:'revised',mjEsok:'tomorrow',
+ mjSandar:'Save a backup',mjSandarS:'Notes, schedule and scores in one file',mjHomeS:'Mark the juz you know and the app gives you one a day.',mjBuka:'View schedule',mjAda:'revised',mjEsok:'tomorrow',
  mjGantiImp:'This file contains a revision schedule. Replace the schedule on this phone?'}};
 
 window.Murajaah=function(c){
