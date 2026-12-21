@@ -33,7 +33,8 @@ test('skrin app', { skip: !chromium && 'Playwright tiada' }, async t => {
     const c = await b.newContext({ viewport: { width: 375, height: 667 }, isMobile: true, hasTouch: true, colorScheme: mode, serviceWorkers: 'block' });
     const p = await c.newPage(), ralat = [], luar = [];
     p.on('pageerror', e => ralat.push(e.message));
-    p.on('console', m => { if (m.type() === 'error') ralat.push(m.text()); });
+    // Ralat rangkaian (contoh fon bingkai surah dari CDN tidak dapat dicapai di mesin ujian) tidak dikira.
+    p.on('console', m => { if (m.type() === 'error' && !/^Failed to load resource: net::/.test(m.text())) ralat.push(m.text()); });
     p.on('request', r => { if (!r.url().startsWith(URL0) && !r.url().startsWith('data:')) luar.push(r.url()); });
     if (data) await c.addInitScript(d => { for (const [k, v] of Object.entries(d)) localStorage.setItem(k, JSON.stringify(v)); }, data);
     await p.goto(URL0);
@@ -82,6 +83,26 @@ test('skrin app', { skip: !chromium && 'Playwright tiada' }, async t => {
     A.match(await p.locator('.kon').innerText(), /Konsistensi murajaah/);
     A.equal(await p.locator('.kon .cal i').count(), 30);
     A.equal(await p.locator('.kon .cal i.ada').count(), 2);
+    A.deepEqual(ralat, []);
+    await c.close();
+  });
+
+  await t.test('Leret kembali dari nota ke Peta juzuk membuka semula helaian muka surat', async () => {
+    const mj = { v: 3, sedia: true, plan: null, gilir: [1, 2], ul: null, tunggak: [], akhir: {}, log: [], lk: [] };
+    const notes = [{ id: 'n1', surah: 1, ayah: 2, kategori: 'Perkataan', lain: '', perkataan: 'uji', ulangan: [0, 0, 0, 0, 0], selesai: false, dibuat: new Date().toISOString() }];
+    const { c, p, ralat } = await buka('light', { 'itqan.mj': mj, 'itqan.notes': notes });
+    await tab(p, 'murajaah');
+    await p.locator('.seg button', { hasText: 'Peta juzuk' }).first().click();
+    await p.waitForTimeout(300);
+    await p.click('[data-cp="1"]');
+    await p.locator('dialog.hl [data-nota]').first().click();
+    await p.waitForTimeout(400);
+    A.equal(await p.evaluate(() => location.hash), '#notad');
+    await p.goBack();                       // sama seperti leret ke kanan di iPhone
+    await p.waitForTimeout(500);
+    A.equal(await p.evaluate(() => location.hash), '#murajaah');
+    A.ok(await p.locator('dialog.hl[open]').isVisible(), 'helaian muka surat tidak dibuka semula');
+    A.match(await p.locator('dialog.hl').innerText(), /ms 1/);
     A.deepEqual(ralat, []);
     await c.close();
   });

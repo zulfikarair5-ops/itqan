@@ -687,7 +687,11 @@ function toast(m){let t=document.querySelector('.toast');if(!t){t=document.creat
 
 /* ---------- routing ---------- */
 function go(r){if(location.hash==='#'+r)render();else location.hash=r}
-function render(kekal){if(!Q)return;const r=(location.hash||'#home').slice(1),y=window.scrollY;if(r!=='nota'&&r!=='notad')dari=null;(R[r]||R.home)();markTab(R[r]?r:'home');MJ.lencana();window.scrollTo(0,kekal===true?y:0)}
+// Leret ke kanan (undur pelayar) dari nota ke skrin asal = sama seperti tekan butang kembali: helaian asal dibuka semula.
+let laluR=null;
+function render(kekal){if(!Q)return;const r=(location.hash||'#home').slice(1),y=window.scrollY;let balik=null;
+  if(r!=='nota'&&r!=='notad'){if(dari&&(laluR==='nota'||laluR==='notad')&&r===dari.r)balik=dari.f;dari=null}
+  laluR=r;(R[r]||R.home)();markTab(R[r]?r:'home');MJ.lencana();window.scrollTo(0,kekal===true?y:0);if(balik)setTimeout(balik,80)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){e.preventDefault();go(b.dataset.go)}});
 document.querySelectorAll('[data-tab-go]').forEach(b=>b.onclick=()=>{const t=b.dataset.tabGo;go(t==='uji'?(S?'soalan':'mod'):t)});
 const TABOF={home:'home',ringkasan:'uji',mod:'uji',soalan:'uji',surah:'uji',teka:'uji',jawapan:'uji',ayatv:'uji',nota:'library',notad:'library',library:'library',pencapaian:'uji'};
