@@ -178,3 +178,12 @@ html[data-mode=light] body::before{background:radial-gradient(60% 34% at 92% -8%
 .mp-l i.ok{background:var(--btn);border-color:transparent}.mp-l i.kini{border:2px solid var(--gold)}
 .mp-k b.pj{font-size:12px;letter-spacing:-.02em}
 @media (max-width:350px){.mp-k{min-height:72px}}
+/* Ulangan setiap juzuk cerah (Rekod) */
+.rkm{grid-template-columns:repeat(2,1fr);margin:10px 0 8px}
+.rkn{margin:4px 0 8px}.rkn span{text-align:center}.rkn b{display:block;font-size:16px}.rkn small{font-size:12.5px;color:var(--muted)}
+.rkj{list-style:none;margin:0;padding:0}
+.rkj li{display:grid;grid-template-columns:76px 1fr auto;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px}
+.rkj li:first-child{border-top:0}
+.rkj i{height:6px;border-radius:3px;background:var(--soft);overflow:hidden}.rkj em{display:block;height:100%;border-radius:3px;background:var(--pri)}
+.rkj b{font-weight:700;min-width:52px;text-align:right}
+.rkj li.z{color:var(--muted)}.rkj li.z b{font-weight:500}

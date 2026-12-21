@@ -105,3 +105,5 @@ test('batal langkau: kembali jadi baki seperti biasa', () => {
   J.gulung(s, J.tambah(d, 1));
   A.equal(s.ul.juz, 2); A.deepEqual(s.tunggak.map(x => x.juz), [1]);
 });
+test('rekod: bilangan ulangan setiap juzuk cerah',()=>{const s=S([1,2,3]);U(s,0);U(s,1);U(s,2,5);U(s,3);J.rekodBaca(s,'baki',3,20,D(4));
+  A.deepEqual(J.ulangJuz(s,H,D(4)),{1:2,2:1,3:1});A.deepEqual(J.ulangJuz(s,H,D(1)),{1:1,2:1});A.deepEqual(J.ulangJuz(s,D(9),D(9)),{})});
