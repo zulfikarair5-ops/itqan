@@ -18,6 +18,7 @@ App murajaah peribadi, disalin daripada [Shafawi](https://github.com/zulfikarair
 - Juzuk cerah (sudah dapat) diulang ikut turutan, sejuzuk sehari. Juzuk hari ini ditetapkan bila app dibuka pada hari itu; hari app tidak dibuka tidak dikira.
 - Ulangan direkod ikut muka surat dengan pengukur bar (slide hingga muka surat terakhir). Tiada penilaian lancar / belum lancar.
 - Muka surat yang belum diulang pada hari itu menjadi tunggakan esok, di samping juzuk seterusnya. Tunggakan juzuk yang sama digabung.
+- Hari berturut-turut: hari dikira jika ada sebarang rekod atau hari itu dilangkau ("Langkau hari ni"). Hari ini yang belum direkod tidak memutuskan kiraan. Kad kecil di Jadual, kad Konsistensi (30 hari) di Rekod.
 - Statistik (tab Kalendar): jumlah muka surat diulang minggu ini, bulan ini, dan purata sehari 30 hari lepas.
 - Juzuk yang sedang dihafal masuk giliran sebagai separuh pertama sebaik separuh itu siap.
 - Hafalan baru ikut templat mingguan (minggu bermula Isnin), dua pilihan:
@@ -32,6 +33,8 @@ App murajaah peribadi, disalin daripada [Shafawi](https://github.com/zulfikarair
 python3 -m http.server 8000
 node --test ujian/*.test.js
 ```
+
+`ujian/skrin.test.js` membuka setiap skrin dalam Chromium tersembunyi dan menyemak tiada ralat. Ia perlukan Playwright (`npm i -g playwright && npx playwright install chromium`); tanpanya ujian itu dilangkau.
 
 Naikkan `VERSION` dalam `sw.js` setiap kali fail app berubah.
 

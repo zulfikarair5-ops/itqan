@@ -119,3 +119,17 @@ test('sasaran timeline juzuk malap: 2 minggu dan 4 minggu',()=>{
   const a=J.rancang(S(),5,20,IS,1,10);A.deepEqual([J.sasaran(a,E(-1)),J.sasaran(a,IS),E(1),J.sasaran(a,E(2)),J.sasaran(a,E(6)),J.sasaran(a,E(7)),J.sasaran(a,E(13))].filter(x=>typeof x!=='string'),[0,5,10,10,15,20]);
   const b=J.rancang(S(),5,20,IS,1,5);A.deepEqual([J.sasaran(b,IS),J.sasaran(b,E(4)),J.sasaran(b,E(6)),J.sasaran(b,E(7)),J.sasaran(b,E(30))],[1,5,5,6,20]);
   J.ubahHari(b,E(1),[2,4]);A.equal(J.sasaran(b,E(1)),4);A.equal(J.sasaran(S(),IS),null)});
+test('hari berturut-turut: kiraan, hari ini belum rekod, langkau tidak putus',()=>{
+  const s=S();U(s,0);U(s,1);U(s,2);
+  A.deepEqual(J.berturut(s,D(2)),{kini:3,terpanjang:3,hariIni:true});
+  A.deepEqual(J.berturut(s,D(3)),{kini:3,terpanjang:3,hariIni:false});   // hari ini belum direkod: belum putus
+  A.equal(J.berturut(s,D(4)).kini,0);                                    // semalam tiada rekod: putus
+  J.ulangan(s,D(3));A.equal(J.langkau(s,D(3),true),true);U(s,4);
+  A.deepEqual([J.berturut(s,D(4)).kini,J.berturut(s,D(4)).terpanjang],[5,5])});
+test('batal langkau pada hari sama memadam tarikh langkau',()=>{
+  const s=S();U(s,0);J.ulangan(s,D(1));J.langkau(s,D(1),true);A.equal(J.berturut(s,D(1)).kini,2);
+  J.langkau(s,D(1),false);A.deepEqual(s.lk,[]);A.deepEqual(J.berturut(s,D(1)),{kini:1,terpanjang:1,hariIni:false})});
+test('jejak hari dan import tarikh langkau',()=>{
+  const s=S();U(s,0);J.ulangan(s,D(1));J.langkau(s,D(1),true);
+  A.deepEqual(J.jejak(s,D(2),4).map(x=>x.v),['','ada','lk','']);
+  const b=J.bersih(JSON.parse(JSON.stringify({...s,lk:[D(1),'rosak',D(1)]})));A.deepEqual(b.lk,[D(1)]);A.equal(J.berturut(b,D(1)).kini,2)});

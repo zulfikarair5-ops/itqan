@@ -216,3 +216,17 @@ html[data-mode=light] .cp-t i{background:#d93a2b}html[data-mode=light] .cp-t em{
 /* Kawasan tekan 44px tanpa ubah susun atur. */
 .tg-b .link.tg-l{padding-block:12px;margin:-2px 0 -8px}
 .sect .link[data-mj=susun]{padding-block:12px;margin-block:-12px}
+
+/* Hari berturut-turut: kad kecil di Jadual dan kad Konsistensi di Rekod. */
+.stk{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:20px;background:var(--g-bg);border:1px solid var(--g-bd);box-shadow:var(--g-in),var(--g-sh);margin:6px 0 4px}
+.stk .fl{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:color-mix(in srgb,#e7a33e 18%,transparent);color:#c97c12;flex:none}
+:root[data-mode=dark] .stk .fl{color:#f0b354}
+.stk-b{flex:1;min-width:0}.stk-b b{display:block;font-size:16px;color:var(--ink)}.stk-b small{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.stk-b .wkd{display:flex;gap:6px;margin-top:8px}.wkd i{width:9px;height:9px;border-radius:50%;background:var(--line)}.wkd i.ada{background:var(--acc)}
+.wkd i.lk{background:transparent;box-shadow:inset 0 0 0 2px var(--acc)}.wkd i.dpn{background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
+.kon{padding:16px;border-radius:20px;background:var(--g-bg);border:1px solid var(--g-bd);box-shadow:var(--g-in),var(--g-sh);margin:6px 0 14px}
+.kon h3{margin:0 0 12px;font-size:16px}.kon .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.kon .two div{padding:12px;border-radius:14px;background:var(--surf);border:1px solid var(--line)}.kon .two b{display:block;font-size:24px;color:var(--ink)}.kon .two span{font-size:12.5px;color:var(--muted)}
+.kon .cal{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}.kon .cal i{aspect-ratio:1;border-radius:5px;background:var(--line)}
+.kon .cal i.ada{background:var(--acc)}.kon .cal i.lk{background:color-mix(in srgb,var(--acc) 35%,transparent)}
+.kon p{margin:10px 0 0;font-size:12.5px;color:var(--muted)}

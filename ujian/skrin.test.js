@@ -1,0 +1,109 @@
+// Ujian skrin: buka app dalam pelayar tersembunyi (Playwright + Chromium), tekan butang utama,
+// dan pastikan setiap skrin dilukis tanpa ralat. Dilangkau jika Playwright tiada dalam mesin ini.
+// Jalankan: node --test ujian/*.test.js
+const test = require('node:test'), A = require('node:assert/strict');
+const http = require('node:http'), fs = require('node:fs'), path = require('node:path');
+
+let chromium = null;
+try { ({ chromium } = require('playwright')); } catch (_) { /* tiada Playwright */ }
+const ROOT = path.join(__dirname, '..');
+const JENIS = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json',
+  '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.webmanifest': 'application/manifest+json' };
+
+function pelayan() {
+  const srv = http.createServer((req, res) => {
+    const p = path.normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)).replace(/^([/\\])+/, '');
+    const f = path.join(ROOT, p || 'index.html');
+    if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end(); }
+    res.writeHead(200, { 'content-type': JENIS[path.extname(f)] || 'application/octet-stream' });
+    fs.createReadStream(f).pipe(res);
+  });
+  return new Promise(r => srv.listen(0, '127.0.0.1', () => r(srv)));
+}
+
+const hari = (n = 0) => { const d = new Date(); d.setDate(d.getDate() + n); return d.toLocaleDateString('sv'); };
+
+test('skrin app', { skip: !chromium && 'Playwright tiada' }, async t => {
+  const srv = await pelayan(), URL0 = `http://127.0.0.1:${srv.address().port}/`;
+  const b = await chromium.launch();
+  t.after(async () => { await b.close(); srv.close(); });
+
+  // Buka halaman baru; kumpul ralat dan permintaan ke hos luar.
+  async function buka(mode = 'light', data = null) {
+    const c = await b.newContext({ viewport: { width: 375, height: 667 }, isMobile: true, hasTouch: true, colorScheme: mode, serviceWorkers: 'block' });
+    const p = await c.newPage(), ralat = [], luar = [];
+    p.on('pageerror', e => ralat.push(e.message));
+    p.on('console', m => { if (m.type() === 'error') ralat.push(m.text()); });
+    p.on('request', r => { if (!r.url().startsWith(URL0) && !r.url().startsWith('data:')) luar.push(r.url()); });
+    if (data) await c.addInitScript(d => { for (const [k, v] of Object.entries(d)) localStorage.setItem(k, JSON.stringify(v)); }, data);
+    await p.goto(URL0);
+    await p.waitForSelector('#view .loading', { state: 'detached', timeout: 15000 });
+    return { c, p, ralat, luar };
+  }
+  const tab = async (p, n) => { await p.click(`[data-tab-go=${n}]`); await p.waitForTimeout(300); };
+  const teks = p => p.locator('#view').innerText();
+
+  await t.test('Utama: 3 bahagian dan 4 tab bawah, tiada butang BM/EN', async () => {
+    const { c, p, ralat, luar } = await buka();
+    A.equal(await p.locator('nav .tab').count(), 4);
+    A.equal(await p.locator('[data-lang]').count(), 0);
+    const x = await teks(p);
+    for (const k of ['Jadual murajaah', 'Tebuk hafazan', 'Catatan']) A.match(x, new RegExp(k, 'i'));
+    A.deepEqual(ralat, []); A.deepEqual(luar, []);
+    await c.close();
+  });
+
+  await t.test('Murajaah: susun jadual, kemudian Jadual, Peta juzuk dan Rekod', async () => {
+    const { c, p, ralat } = await buka();
+    await tab(p, 'murajaah');
+    A.match(await teks(p), /Susun jadual anda/);
+    await p.getByText('Mula jadual').last().click();
+    await p.waitForTimeout(300);
+    A.match(await teks(p), /Jadual hari ini/i);
+    for (const [s, cari] of [['Peta juzuk', /\b30\b/], ['Rekod', /Ulangan juzuk cerah/]]) {
+      await p.locator('.seg button', { hasText: s }).first().click();
+      await p.waitForTimeout(300);
+      A.match(await teks(p), cari, s);
+    }
+    A.deepEqual(ralat, []);
+    await c.close();
+  });
+
+  await t.test('Hari berturut-turut: kad di Jadual dan kad Konsistensi di Rekod', async () => {
+    const log = [-2, -1].map((n, i) => ({ id: 'x' + i, jenis: 'bebas', juz: 1, dari: 1, ke: 2, d: hari(n), t: hari(n) + 'T12:00:00.000Z' }));
+    const mj = { v: 3, sedia: true, plan: null, gilir: [1, 2, 3], ul: null, tunggak: [], akhir: {}, log, lk: [] };
+    const { c, p, ralat } = await buka('light', { 'itqan.mj': mj });
+    await tab(p, 'murajaah');
+    const k = p.locator('.stk');
+    A.match(await k.innerText(), /2 hari berturut-turut/);
+    A.match(await k.innerText(), /jadikan 3 hari/);
+    await p.locator('.seg button', { hasText: 'Rekod' }).first().click();
+    await p.waitForTimeout(300);
+    A.match(await p.locator('.kon').innerText(), /Konsistensi murajaah/);
+    A.equal(await p.locator('.kon .cal i').count(), 30);
+    A.equal(await p.locator('.kon .cal i.ada').count(), 2);
+    A.deepEqual(ralat, []);
+    await c.close();
+  });
+
+  await t.test('Tebuk: pilih mod, mula sesi, dan sejarah sesi dalam tab Tebuk', async () => {
+    const sesi = [{ t: new Date().toISOString(), cfg: { mode: 'juz', juz: 1, surah: 1, from: 1, to: 20, skop: 0 }, key: 'juz:1', n: 10, s: 8, p: 7, pts: 15, max: 20 }];
+    const { c, p, ralat } = await buka('dark', { 'itqan.sesi': sesi });
+    await tab(p, 'uji');
+    const x = await teks(p);
+    A.match(x, /Tebuk Hafazan/); A.match(x, /Sesi lepas/i); A.match(x, /Juzuk 1/);
+    await p.click('#mula');
+    await p.waitForTimeout(500);
+    A.ok((await teks(p)).length > 20, 'skrin soalan kosong');
+    A.deepEqual(ralat, []);
+    await c.close();
+  });
+
+  await t.test('Catatan: skrin dilukis', async () => {
+    const { c, p, ralat } = await buka();
+    await tab(p, 'library');
+    A.ok((await teks(p)).length > 5);
+    A.deepEqual(ralat, []);
+    await c.close();
+  });
+});
