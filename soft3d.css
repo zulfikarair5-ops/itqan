@@ -1,0 +1,125 @@
+/* Itqan Soft 3D: permukaan lembut, timbul sedikit, cahaya di tepi atas. Dimuat selepas tema.css.
+   Semua nilai melalui token di bawah supaya bayang, gradien, radius dan masa sama di seluruh app.
+   Tiga tahap kedalaman:
+     1 = latar dan elemen pasif (rata, tiada bayang)
+     2 = kad dan komponen biasa (bayang lembut, sorotan atas)
+     3 = butang utama dan tab aktif (paling timbul, gradien hijau neon)
+   Hanya rupa yang berubah; tiada kelas, data atau logik baru.
+   Awalan html:not(#s3) menaikkan kekhususan supaya fail ini menang atas styles.css dan tema.css tanpa !important. */
+
+/* ---------- Token: mod gelap ---------- */
+:root[data-mode=dark]{
+--bg1:#0B100D;--bg2:#0B100D;--surf:#161C18;--surf2:#202B23;--ink:#EDF4EF;--muted:#A3B3AB;
+--pri:#6BF779;--pri2:#5BE869;--acc:#6BF779;--good:#6BF779;--btn:#6BF779;--btn2:#6BF779;--isi:#6BF779;--onbtn:#04140A;--pada:#04140A;
+--line:#29352D;--soft:#1C241F;--accs:#183020;--hltext:#8CFA97;--paper:#161C18;--panel:#161C18;--panel2:#202B23;
+--s3-card:linear-gradient(180deg,#1A221D 0%,#161C18 60%);
+--s3-raise:linear-gradient(180deg,#26332A 0%,#202B23 100%);
+--s3-bd:#29352D;
+--s3-hi:inset 0 1px 0 rgba(255,255,255,.065);
+--s3-sh2:0 1px 1px rgba(0,0,0,.35),0 10px 22px -12px rgba(0,0,0,.75);
+--s3-shr:0 1px 1px rgba(0,0,0,.4),0 4px 10px -4px rgba(0,0,0,.6);
+--s3-btn:linear-gradient(180deg,#93FB9D 0%,#6BF779 48%,#4FDE5E 100%);
+--s3-btn-sh:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -2px 0 rgba(0,60,20,.28),0 2px 2px rgba(0,0,0,.4),0 10px 22px -8px rgba(0,0,0,.8),0 8px 20px -10px rgba(107,247,121,.45);
+--s3-well:#0F1511;
+--s3-well-sh:inset 0 2px 4px rgba(0,0,0,.5),inset 0 -1px 0 rgba(255,255,255,.04);
+--s3-tabs:linear-gradient(180deg,rgba(32,43,35,.92),rgba(22,28,24,.92));
+--s3-tabs-sh:inset 0 1px 0 rgba(255,255,255,.07),0 2px 4px rgba(0,0,0,.4),0 18px 36px -14px rgba(0,0,0,.9);
+--g-bg:#161C18;--g-bd:#29352D;--g-in:var(--s3-hi);--g-sh:var(--s3-sh2)}
+
+/* ---------- Token: mod cerah (identiti Soft 3D yang sama) ---------- */
+:root,html[data-mode=light]{
+--bg1:#ECF1ED;--bg2:#ECF1ED;--surf:#FFFFFF;--surf2:#F4F8F5;--ink:#0D1F17;--muted:#55675D;
+--pri:#117A38;--acc:#117A38;--isi:#6BF779;--btn:#6BF779;--btn2:#6BF779;--onbtn:#04140A;--pada:#04140A;
+--line:rgba(13,40,28,.09);--soft:#EEF3EF;--accs:#DDF6E1;
+--s3-card:linear-gradient(180deg,#FFFFFF 0%,#F8FBF9 100%);
+--s3-raise:linear-gradient(180deg,#FFFFFF 0%,#F1F6F2 100%);
+--s3-bd:rgba(13,40,28,.07);
+--s3-hi:inset 0 1px 0 #FFFFFF;
+--s3-sh2:0 1px 2px rgba(16,40,26,.06),0 10px 24px -12px rgba(16,40,26,.2);
+--s3-shr:0 1px 2px rgba(16,40,26,.1),0 4px 10px -4px rgba(16,40,26,.2);
+--s3-btn:linear-gradient(180deg,#9AFCA3 0%,#6BF779 48%,#52E061 100%);
+--s3-btn-sh:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 0 rgba(0,70,25,.18),0 2px 3px rgba(16,60,30,.2),0 10px 20px -8px rgba(30,150,60,.45);
+--s3-well:#E4EBE6;
+--s3-well-sh:inset 0 2px 4px rgba(16,40,26,.12),inset 0 -1px 0 rgba(255,255,255,.8);
+--s3-tabs:linear-gradient(180deg,rgba(255,255,255,.96),rgba(246,250,247,.94));
+--s3-tabs-sh:inset 0 1px 0 #fff,0 2px 4px rgba(16,40,26,.08),0 18px 36px -14px rgba(16,40,26,.35);
+--g-bg:#FFFFFF;--g-bd:rgba(13,40,28,.07);--g-in:var(--s3-hi);--g-sh:var(--s3-sh2)}
+
+:root{--s3-r:22px;--s3-r-sm:16px;--s3-t:200ms cubic-bezier(.2,.8,.2,1);--s3-press:inset 0 2px 5px rgba(0,0,0,.28),inset 0 -1px 0 rgba(255,255,255,.18)}
+
+/* ---------- Tahap 1: latar ---------- */
+:root[data-mode=dark] body::before{background:radial-gradient(60% 30% at 92% -8%,rgba(107,247,121,.08),transparent 72%),radial-gradient(70% 30% at 20% 108%,rgba(107,247,121,.05),transparent 72%)}
+html[data-mode=light] body::before{background:radial-gradient(60% 30% at 92% -8%,rgba(80,225,115,.14),transparent 72%),radial-gradient(70% 30% at 20% 108%,rgba(80,225,115,.1),transparent 72%)}
+
+/* ---------- Tahap 2: kad ---------- */
+html:not(#s3) :is(.tile,.stat,.panel,.mode,.group,.list,.empty,.focus,.kpi,.addq,.tg,.stk,.kon,.habis,.jr,.st,.verdict,.sopt,.fbtn,.scorep,.ring,.ncat,.postip){
+background:var(--s3-card);border:1px solid var(--s3-bd);box-shadow:var(--s3-hi),var(--s3-sh2);backdrop-filter:none;-webkit-backdrop-filter:none}
+html:not(#s3) :is(.tile,.panel,.group,.list,.empty,.focus,.addq,.tg,.kon,.habis,.mode){border-radius:var(--s3-r)}
+html:not(#s3) .stk{border-radius:24px}
+html:not(#s3) .focus{border-radius:24px}
+html:not(#s3) .focus::before{opacity:.55}
+/* Kad tugas yang sudah selesai turun ke tahap 1 */
+html:not(#s3) .tg.ok{background:transparent;box-shadow:none;border-color:var(--s3-bd)}
+/* Petak dalam kad: sedikit tenggelam, bukan timbul */
+html:not(#s3) :is(.stk-a,.stk .wkd,.rk .st,.kon .two div){background:var(--s3-well);border:0;box-shadow:var(--s3-well-sh)}
+html:not(#s3) .qcard{box-shadow:var(--s3-hi),var(--s3-sh2)}
+/* Kad yang boleh ditekan: tenggelam sedikit */
+:is(.tile,.mode,.addq,.nb,.grow,button.lg.hd){transition:transform var(--s3-t),box-shadow var(--s3-t),background-color var(--s3-t)}
+html:not(#s3) :is(.tile,.mode,.addq,.nb):active{transform:translateY(1px) scale(.995);box-shadow:var(--s3-well-sh)}
+
+/* ---------- Tahap 3: butang utama ---------- */
+html:not(#s3) .btn:not(.ghost),html:not(#s3) .tile.main,html:not(#s3) .nb.n1{background:var(--s3-btn);color:var(--onbtn);border:0;box-shadow:var(--s3-btn-sh);transition:transform var(--s3-t),box-shadow var(--s3-t),filter var(--s3-t)}
+html:not(#s3) .btn:not(.ghost):active,html:not(#s3) .tile.main:active,html:not(#s3) .nb.n1:active{transform:translateY(2px);box-shadow:var(--s3-press),0 1px 2px rgba(0,0,0,.25);filter:saturate(.95) brightness(.97)}
+html:not(#s3) .btn:not(.ghost):disabled{box-shadow:none;transform:none}
+/* Butang kedua: timbul tahap 2, neutral */
+html:not(#s3) .btn.ghost,html:not(#s3) .iconbtn,html:not(#s3) .stp button,html:not(#s3) .hl .nb:not(.n1){background:var(--s3-raise);border:1px solid var(--s3-bd);box-shadow:var(--s3-hi),var(--s3-shr);color:var(--ink);backdrop-filter:none;-webkit-backdrop-filter:none;transition:transform var(--s3-t),box-shadow var(--s3-t)}
+html:not(#s3) .iconbtn{color:var(--muted)}
+html:not(#s3) .btn.ghost:active,html:not(#s3) .iconbtn:active,html:not(#s3) .stp button:active{transform:translateY(2px);box-shadow:var(--s3-well-sh)}
+html:not(#s3) .pill{background:var(--s3-btn);color:var(--onbtn);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 2px 6px -2px rgba(0,0,0,.35)}
+
+/* ---------- Pemilih segmen: alur tenggelam, pilihan aktif timbul ---------- */
+html:not(#s3) .seg{background:var(--s3-well);border:1px solid var(--s3-bd);box-shadow:var(--s3-well-sh);backdrop-filter:none;-webkit-backdrop-filter:none}
+html:not(#s3) .seg button{transition:background-color var(--s3-t),color var(--s3-t),box-shadow var(--s3-t),transform var(--s3-t)}
+html:not(#s3) .seg button[aria-pressed=true]{background:var(--s3-raise);color:var(--ink);box-shadow:var(--s3-hi),var(--s3-shr)}
+html:not(#s3) .seg button:active{transform:translateY(1px)}
+html:not(#s3) .cp-p button{background:var(--s3-raise);border:1px solid var(--s3-bd);box-shadow:var(--s3-hi),var(--s3-shr)}
+html:not(#s3) .cp-p button[aria-pressed=true]{background:var(--s3-btn);color:var(--onbtn);border-color:transparent;box-shadow:var(--s3-btn-sh)}
+
+/* ---------- Navigasi bawah: pil terapung ---------- */
+footer{padding-bottom:max(12px,calc(env(safe-area-inset-bottom,0px) - 6px))}
+html:not(#s3) .tabs{height:68px;padding:6px;border-radius:34px;background:var(--s3-tabs);border:1px solid var(--s3-bd);box-shadow:var(--s3-tabs-sh);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3)}
+html:not(#s3) .tab{border-radius:28px;color:var(--muted);background:transparent;box-shadow:none;transition:background-color var(--s3-t),color var(--s3-t),box-shadow var(--s3-t),transform var(--s3-t)}
+html:not(#s3) .tab[aria-current=page]{background:var(--s3-btn);color:var(--onbtn);font-weight:700;box-shadow:var(--s3-btn-sh);transform:translateY(-1px)}
+html:not(#s3) .tab:active{transform:translateY(1px)}
+html:not(#s3) .tab.ada::after{border-color:var(--surf)}
+
+/* ---------- Petak status (peta, kalendar) ---------- */
+html:not(#s3) :is(.pt .dapat,.mp-k.ok,.kg .ada){background:var(--s3-btn);color:var(--onbtn);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 3px 8px -4px rgba(0,0,0,.45)}
+html:not(#s3) .pt button:not(.dapat),html:not(#s3) .mp-k:not(.ok){background:var(--s3-well);box-shadow:var(--s3-well-sh);border-color:transparent}
+html:not(#s3) .pt .hafal{border:2px solid var(--gold)}
+html:not(#s3) .mp-k.kini{border:2px solid var(--gold);background:color-mix(in srgb,var(--gold) 12%,var(--s3-well))}
+html:not(#s3) .pt .dapat.lemah{background:var(--gold2);color:var(--ink);box-shadow:var(--s3-well-sh)}
+html:not(#s3) .wk-d[aria-pressed=true]{background:var(--s3-raise);border-color:var(--s3-bd);box-shadow:var(--s3-hi),var(--s3-shr)}
+
+/* ---------- Bar kemajuan: alur tenggelam, isian bergradien yang tumbuh ---------- */
+html:not(#s3) :is(.gb-b,.mpb,.rkj i){background:var(--s3-well);box-shadow:var(--s3-well-sh)}
+html:not(#s3) .gb-b i{background:linear-gradient(180deg,#9AFCA3,#6BF779 55%,#4FDE5E);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 0 12px color-mix(in srgb,var(--isi) 55%,transparent)}
+html:not(#s3) .gb.emas .gb-b i,html:not(#s3) .mpb em{background:linear-gradient(180deg,#F8D27E,#E9AE48 55%,#D18F26);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 0 12px rgba(240,179,84,.45)}
+html:not(#s3) .rkj em{background:linear-gradient(180deg,#9AFCA3,var(--isi))}
+html[data-mode=light]:not(#s3) .rkj em{background:linear-gradient(180deg,#2FA457,var(--pri))}
+html:not(#s3) .pb-b i{background:var(--s3-well);border-color:transparent;box-shadow:var(--s3-well-sh)}
+html:not(#s3) .pb-b i.on{background:linear-gradient(180deg,#9AFCA3,#6BF779 60%,#4FDE5E);box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.gb-b i,.mpb em,.rkj em{transform-origin:left center;animation:s3Isi .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes s3Isi{from{transform:scaleX(0)}}
+
+/* ---------- Helaian bawah dan input ---------- */
+html:not(#s3) .hl{border-radius:28px 28px 0 0;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 -12px 40px -12px rgba(0,0,0,.5)}
+:root[data-mode=dark] .hl{background:rgba(18,24,20,.94);--surf:#202B23}
+html:not(#s3) :is(select,input[type=text],input[type=number],input[type=date],textarea.nta){background-color:var(--s3-well);border:1px solid var(--s3-bd);box-shadow:var(--s3-well-sh)}
+html:not(#s3) .toast{background:var(--s3-raise);border:1px solid var(--s3-bd);box-shadow:var(--s3-hi),var(--s3-sh2)}
+
+/* ---------- Gerakan halus ---------- */
+.hl{animation-duration:.22s}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:0s!important;animation:none!important}
+  html:not(#s3) .tab[aria-current=page]{transform:none}}
