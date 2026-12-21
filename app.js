@@ -42,7 +42,7 @@ const TX={
   grade:['Mumtaz','Jayyid Jiddan','Jayyid','Maqbul'],keepGoing:'Teruskan usaha',wrongT:'Ayat untuk diulang',wrongS:'Surah salah',wrongP:'Kedudukan salah',tapWr:'Tekan ayat untuk lihat kedudukannya dalam mushaf.',backSum:'Sesi tamat',
   saveWrong:n=>`Simpan ${n} ayat ke Catatan`,savedWrong:n=>`${n} ayat disimpan ke Catatan`,allSavedW:'Sudah disimpan ke Catatan ✓',newSess:'Sesi baharu',toHome:'Ke Utama',bothWrong:'Surah dan kedudukan salah',
   progT:'Perkembangan 7 hari',avgN:n=>`Purata ${n}%`,histT:'Sesi lepas',chartAria:'Peratus skor setiap hari, 7 hari lepas',
-  days:['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'],dayS:['Ahd','Isn','Sel','Rab','Kha','Jum','Sab'],mon:['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis'],today:'Hari ini',dTbL:'sesi minggu ini',dTbT:'Purata markah 7 hari',dTbS:n=>n?`${n} soalan dijawab minggu ini`:'Belum ada sesi minggu ini',dTbM:'Hari bertebuk',dCtL:'nota aktif',dCtT:'Nota yang dah dikuasai',dCtS:n=>n?`${n} nota baru minggu ini`:'Tiada nota baru minggu ini',dCtU:'nota',dCtM:'Hari menulis nota',nSess:n=>`${n} sesi`,qs:n=>`${n} soalan`,
+  days:['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'],dayS:['Ahd','Isn','Sel','Rab','Kha','Jum','Sab'],mon:['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis'],today:'Hari ini',nSess:n=>`${n} sesi`,qs:n=>`${n} soalan`,
   shareTitle:'Sandaran Itqan',
   editNote:'Edit',editTitle:'Edit nota',saveEdit:'Simpan',cancel:'Batal',edited:'Nota dikemas kini',
   dCat:d=>'Dicatat '+d,dEdit:d=>'dikemas kini '+d,dArk:d=>'Diarkibkan '+d,noDate:'Tiada tarikh',
@@ -320,7 +320,6 @@ R.home=()=>{
   // Tebuk hafazan (20 Dis 2026, permintaan pengguna): sentiasa terus ke pilihan mod, bukan ulang sesi lepas; sesi terakhir hanya dipapar sebagai info.
   const sesi=`<button class="addq" data-go="mod"><i aria-hidden="true">${IC.book}</i><span><b>${t('startT')}</b>${L?`<small>${t('lastSess')} ${fdate(L.t)} · ${pct(L)}%</small>`:''}</span><em class="chev" aria-hidden="true">›</em></button>`;
   V.innerHTML=`<div class="hm-head"><p class="hm-day">${t('days')[td.getDay()]}, ${td.getDate()} ${t('mon')[td.getMonth()]}</p><h1 class="duo">${t('hm1')}<br><span>${t('hm2')}</span></h1></div>
-  ${MJ.stkUtama()}
   <section class="hm-s"><h2 class="sect">${t('hmJ')}</h2>${MJ.kadUtama()}</section>
   <section class="hm-s"><h2 class="sect">${t('hmT')}</h2>${sesi}</section>
   <section class="hm-s"><h2 class="sect">${t('hmC')}</h2><button class="addq" data-go="nota"><i aria-hidden="true">${IC.pen}</i><span><b>${t('addT')}</b></span><em aria-hidden="true">+</em></button></section>`;
@@ -399,14 +398,6 @@ R.ayatv=()=>{
   g('av-back').onclick=()=>go('ringkasan')};
 
 const MODES=['rawak','juz','surah','julat','maqra','awalsurah','nota'];
-// Dashboard Tebuk: sesi minggu ini, purata markah 7 hari (bar emas), bulatan hari yang ada sesi.
-const IKSASAR='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>';
-function dashTebuk(){const W=MJ.mgIni(d=>hist.some(h=>ymd(h.t)===d)),m=W[0].d,M=hist.filter(h=>ymd(h.t)>=m);
-  const td=new Date();td.setDate(td.getDate()-6);const L=hist.filter(h=>new Date(h.t)>=new Date(td.toDateString())),P=L.reduce((a,h)=>a+h.pts,0),X=L.reduce((a,h)=>a+h.max,0),p=X?Math.round(P*100/X):0;
-  return MJ.dash({ic:IKSASAR,n:M.length,lbl:t('dTbL'),tt:t('dTbT'),sub:t('dTbS',M.reduce((a,h)=>a+h.n,0)),bar:{a:p,b:100,emas:1,teks:`<b>${p}%</b>`,kanan:X?t('grade')[gradeOf(p)]:'–',lbl:t('dTbT')+': '},wk:W,wkLbl:t('dTbM')})}
-// Dashboard Catatan: nota aktif, nota yang diarkibkan (dikuasai) daripada semua, bulatan hari yang ada nota baru.
-function dashCatatan(){if(!notes.length)return '';const ark=notes.filter(n=>n.arkib).length,W=MJ.mgIni(d=>notes.some(n=>ymd(n.dibuat)===d)),m=W[0].d;
-  return MJ.dash({ic:IC.pen.replace('<svg ','<svg width="26" height="26" '),hijau:1,n:notes.length-ark,lbl:t('dCtL'),tt:t('dCtT'),sub:t('dCtS',notes.filter(n=>ymd(n.dibuat)>=m).length),bar:{a:ark,b:notes.length,u:t('dCtU')},wk:W,wkLbl:t('dCtM')})}
 R.mod=()=>{
   const act=live().length;
   let o='';
@@ -426,7 +417,7 @@ R.mod=()=>{
    <div style="flex:1.4"><label class="f" for="ns">${t('fSurah')}</label><select id="ns"><option value="0">${t('fAll')}</option>${surs.map(x=>`<option value="${x}"${sel.ns===x?' selected':''}>${x}. ${esc(sName(x))}</option>`).join('')}</select></div></div>
    <p class="sub" style="margin:10px 2px 0">${nAct?t('notaMode',nAct,notaWhere()):t('noInScope')}</p>`:`<p class="sub" style="margin:12px 0 0">${t('noActive')}</p>`}
   V.innerHTML=`<div class="top"><h1>${t('modTitle')}</h1><button class="link" data-go="home">${t('back')}</button></div>
-  ${dashTebuk()}${ORN}
+  ${ORN}
   <div class="modes">${MODES.map((m,i)=>`<button class="mode" data-mode="${m}" aria-pressed="${sel.mode===m}">${star(i+1)}<div><b>${t('modes')[m][0]}</b><span>${t('modes')[m][1]}</span></div><i class="tick"></i></button>`).join('')}</div>
   <div class="opts">${o}</div>
   <div style="margin-top:14px"><button class="btn" id="mula"${(sel.mode==='nota'&&!nAct)||((sel.mode==='maqra'||sel.mode==='awalsurah')&&!pool().length)?' disabled':''}>${t('start')}</button></div>
@@ -644,7 +635,6 @@ R.library=()=>{
    ${F.d==='pick'?`<input type="date" id="fday" value="${F.day}" max="${ymd(new Date().toISOString())}">`:''}
    ${fc||F.d?`<button class="link" id="fclr">${t('clearF')}</button>`:''}</div>`;
   V.innerHTML=`<div class="top"><div><h1>${t('tabLib')}</h1></div><button class="btn small addn" data-go="nota" aria-label="${t('addNoteAria')}">${t('addNote')}</button></div>
-  ${dashCatatan()}
   ${LV.length?`<div class="segrow"><div class="seg" role="group" aria-label="${t('filterAria')}">${[['semua',t('fSemua'),nAll],['arkib',t('arkib'),nArk]].map(t=>`<button data-tab="${t[0]}" aria-pressed="${tab===t[0]}">${t[1]} ${t[2]}</button>`).join('')}</div>
   <button class="fbtn" id="fbtn" aria-expanded="${fopen}" aria-label="${t('filter')}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>${fc?`<b>${fc}</b>`:''}</button></div>${fopen?fp:''}`:''}
   <div class="list">${L.length?L.map(n=>noteCard(n,ndate(n.dibuat)||t('noDate'))).join(''):LV.length?`<div class="empty">${fc?`${t('noMatch')}${fopen?'':`<div><button class="link" id="fclr2">${t('clearF')}</button></div>`}`:tab==='arkib'?t('emptyArkib'):t('emptyAll')}</div>`:`<div class="empty">${star(IC.pen,'gold')}<b>${t('noNotes')}</b><div style="margin-top:14px;display:grid;gap:6px"><button class="btn" data-go="nota">${t('firstNote')}</button>${notes.length?'':`<button class="link" id="demo">${t('demo')}</button>`}</div></div>`}</div>
