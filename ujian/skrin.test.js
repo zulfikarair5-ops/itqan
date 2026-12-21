@@ -70,22 +70,61 @@ test('skrin app', { skip: !chromium && 'Playwright tiada' }, async t => {
     await c.close();
   });
 
-  await t.test('Hari berturut-turut: kad di Jadual dan kad Konsistensi di Rekod', async () => {
+  await t.test('Hari berturut-turut: kad padat di Jadual, rekod terpanjang & statistik di Rekod', async () => {
     const log = [-2, -1].map((n, i) => ({ id: 'x' + i, jenis: 'bebas', juz: 1, dari: 1, ke: 2, d: hari(n), t: hari(n) + 'T12:00:00.000Z' }));
     const mj = { v: 3, sedia: true, plan: null, gilir: [1, 2, 3], ul: null, tunggak: [], akhir: {}, log, lk: [] };
     const { c, p, ralat } = await buka('light', { 'itqan.mj': mj });
     await tab(p, 'murajaah');
-    const k = p.locator('.stk');
-    A.match(await k.innerText(), /^2\s+hari berturut/);
-    A.match(await k.innerText(), /jadikan 3 hari/);
-    A.equal(await p.locator('.stk .wd').count(), 7);
-    A.equal(await p.locator('.stk .wd i.kini').count(), 1);
-    A.match(await p.locator('.tg .gb').first().innerText(), /0\s*\/\s*\d+ ms/);
-    await p.locator('.seg button', { hasText: 'Rekod' }).first().click();
+    const k = p.locator('.stj');
+    A.match(await k.innerText(), /^2 hari berturut-turut/);
+    A.equal(await p.locator('.stj .sj').count(), 7);
+    A.equal(await p.locator('.stj .sj i.kini').count(), 1);
+    const tinggi = (await k.boundingBox()).height;
+    A.ok(tinggi >= 60 && tinggi <= 96, 'tinggi kad streak ' + tinggi);
+    // Tiada kemajuan lagi: tiada bar kosong; Rekod dan Langkau hari ini ada.
+    A.equal(await p.locator('.tj .gb').count(), 0);
+    A.equal(await p.locator('.tj [data-tg=ulang]').count(), 1);
+    A.equal(await p.locator('.tj [data-lk]').count(), 1);
+    A.match(await p.locator('.jh p').first().innerText(), /, \d+ \w+ · 1 tugasan belum siap/);
+    // Kandungan tab lain tidak muncul dalam Jadual.
+    const x = await teks(p);
+    A.doesNotMatch(x, /Sejarah bacaan|Konsistensi|Rekod ulangan yang dah buat|Rancang jadual/i);
+    await p.locator('.mjs button', { hasText: 'Rekod' }).click();
     await p.waitForTimeout(300);
     A.match(await p.locator('.kon').innerText(), /Konsistensi murajaah/);
+    A.match(await p.locator('.kon').innerText(), /rekod terpanjang/);
     A.equal(await p.locator('.kon .cal i').count(), 30);
     A.equal(await p.locator('.kon .cal i.ada').count(), 2);
+    A.equal(await p.locator('.rst > div').count(), 3);
+    A.match(await teks(p), /Sejarah bacaan/i);
+    A.equal(await p.locator('.rkd .lg').count(), 2);
+    A.deepEqual(ralat, []);
+    await c.close();
+  });
+
+  await t.test('Jadual Hari ini: langkau, rekod, semua selesai, batal dari Rekod, tiada limpahan mendatar', async () => {
+    const mj = { v: 3, sedia: true, plan: null, gilir: [1, 2, 3], ul: null, tunggak: [], akhir: {}, log: [], lk: [] };
+    const { c, p, ralat } = await buka('dark', { 'itqan.mj': mj });
+    await tab(p, 'murajaah');
+    A.ok(await p.evaluate(() => document.scrollingElement.scrollWidth <= innerWidth), 'limpahan mendatar');
+    await p.locator('.tj [data-lk]').click(); await p.waitForTimeout(300);
+    A.equal(await p.locator('.tjd.lk').count(), 1);
+    await p.locator('.tjd.lk [data-tg=lk]').click(); await p.waitForTimeout(300);
+    A.equal(await p.locator('.tj [data-tg=ulang]').count(), 1);
+    await p.locator('.tj [data-tg=ulang]').click();
+    const pb = await p.locator('dialog.hl .pb').boundingBox();
+    await p.mouse.click(pb.x + pb.width - 2, pb.y + 20);
+    await p.click('#hl-ok'); await p.waitForTimeout(300);
+    A.match(await p.locator('.jk.ok').innerText(), /Semua selesai!/);
+    A.equal(await p.locator('.tjd[data-sd]').count(), 1);
+    // Butiran kad selesai: batal rekod terakhir.
+    await p.locator('.tjd[data-sd]').click();
+    A.ok(await p.locator('dialog.hl #hb').isVisible());
+    await p.locator('dialog.hl .hl-x').click();
+    await p.locator('.mjs button', { hasText: 'Rekod' }).click(); await p.waitForTimeout(300);
+    await p.locator('.rkd [data-mj=batal]').click(); await p.waitForTimeout(300);
+    await p.locator('.mjs button', { hasText: 'Jadual' }).click(); await p.waitForTimeout(300);
+    A.equal(await p.locator('.tj [data-tg=ulang]').count(), 1);
     A.deepEqual(ralat, []);
     await c.close();
   });
@@ -110,7 +149,7 @@ test('skrin app', { skip: !chromium && 'Playwright tiada' }, async t => {
     await c.close();
   });
 
-  await t.test('Jadual: Hari ini / Minggu ni / Bulan ni, rekod, rancangan khusus, peta malap boleh ditekan', async () => {
+  await t.test('Jadual: Hari ini / Minggu ini / Bulan ini, rancangan khusus, sejarah di Rekod, peta malap boleh ditekan', async () => {
     const isn = (() => { const d = new Date(); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d.toLocaleDateString('sv'); })();
     const log = [{ id: 'a', jenis: 'bebas', juz: 1, dari: 1, ke: 3, d: hari(0), t: hari(0) + 'T08:00:00.000Z' }];
     const mj = { v: 3, sedia: true, plan: { juz: 5, n: 20, siap: 5, minggu: [{ m: isn, a: 1, p: 10 }], ubah: {} }, gilir: [1, 2, 3], ul: null, tunggak: [], akhir: {}, log, lk: [] };
@@ -118,23 +157,38 @@ test('skrin app', { skip: !chromium && 'Playwright tiada' }, async t => {
     const notes = [nota('n47', 4, 47), nota('n24', 4, 24), nota('n37', 4, 37)];
     const { c, p, ralat } = await buka('dark', { 'itqan.mj': mj, 'itqan.notes': notes });
     await tab(p, 'murajaah');
-    A.match(await teks(p), /Rekod ulangan yang dah buat/i);
-    A.match(await teks(p), /Rancang jadual/i);
-    for (const [s, sel] of [['Minggu ni', '.wk-r [data-wd]'], ['Bulan ni', '[data-bd]']]) {
-      await p.locator('.jps button', { hasText: s }).click(); await p.waitForTimeout(200);
-      A.ok(await p.locator(sel).count() >= 7, s);
-    }
+    A.match(await teks(p), /Jadual hari ini/);
+    A.match(await teks(p), /Rekod bacaan lain/);
+    await p.locator('.jps button', { hasText: 'Minggu ini' }).click(); await p.waitForTimeout(200);
+    A.equal(await p.locator('.wk-r [data-wd]').count(), 7);
+    A.match(await p.locator('.jh h2').innerText(), /Jadual minggu ini/);
+    A.equal(await p.locator('[data-mj=susun]').count(), 1);
+    await p.locator('[data-mgn="1"]').click(); await p.waitForTimeout(200);
+    A.match(await p.locator('.jh h2').innerText(), /Jadual minggu depan/);
+    await p.locator('[data-mgn="-1"]').click(); await p.waitForTimeout(200);
+    await p.locator('.wk-r [data-wd]').nth(6).click(); await p.waitForTimeout(200);
+    A.match(await p.locator('.jday-h').innerText(), /^Ahad, /);
+    await p.locator('.jps button', { hasText: 'Bulan ini' }).click(); await p.waitForTimeout(200);
+    A.ok(await p.locator('[data-bd]').count() >= 28);
+    await p.locator('[data-bln="1"]').click(); await p.waitForTimeout(200);
+    await p.locator('[data-bln="-1"]').click(); await p.waitForTimeout(200);
     // Tambah rancangan khusus untuk hari ini, kemudian ia jadi tugas yang boleh direkod.
     await p.locator('[data-mj=khas]').click();
     await p.selectOption('#kj', '3'); await p.selectOption('#kk', '4');
     await p.click('#hl-ok'); await p.waitForTimeout(300);
-    A.equal(await p.locator('.rkd + p, [data-rk]').count() >= 1, true);
+    A.ok(await p.locator('.jday [data-rk]').count() >= 1);
+    A.match(await p.locator('[data-mj=rcs]').innerText(), /1 rancangan akan datang/);
+    await p.locator('[data-mj=rcs]').click();
+    A.equal(await p.locator('dialog.hl [data-rk]').count(), 1);
+    await p.locator('dialog.hl .hl-x').click();
     await p.locator('.jps button', { hasText: 'Hari ini' }).click(); await p.waitForTimeout(200);
-    A.match(await p.locator('.tgs').innerText(), /Rancangan khusus/);
+    A.match(await p.locator('.tjs').first().innerText(), /Rancangan khusus/i);
     await p.locator('[data-tg=khas]').click();
     const pb = await p.locator('dialog.hl .pb').boundingBox();
     await p.mouse.click(pb.x + pb.width - 4, pb.y + 20);
     await p.click('#hl-ok'); await p.waitForTimeout(300);
+    A.match(await p.locator('.tjs.sm').innerText(), /Rancangan khusus/);
+    await p.locator('.mjs button', { hasText: 'Rekod' }).click(); await p.waitForTimeout(300);
     A.match(await p.locator('.rkd').innerText(), /Rancangan khusus/);
     // Peta juzuk malap: tekan muka surat, catatan tersusun ikut ayat.
     await p.locator('.mjs button', { hasText: 'Peta juzuk' }).click(); await p.waitForTimeout(300);
