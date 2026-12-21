@@ -76,7 +76,7 @@ test('skrin app', { skip: !chromium && 'Playwright tiada' }, async t => {
     const { c, p, ralat } = await buka('light', { 'itqan.mj': mj });
     await tab(p, 'murajaah');
     const k = p.locator('.stk');
-    A.match(await k.innerText(), /2 hari berturut-turut/);
+    A.match(await k.innerText(), /^2\s+hari berturut/);
     A.match(await k.innerText(), /jadikan 3 hari/);
     A.equal(await p.locator('.stk .wd').count(), 7);
     A.equal(await p.locator('.stk .wd i.kini').count(), 1);
