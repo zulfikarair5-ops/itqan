@@ -78,6 +78,9 @@ test('skrin app', { skip: !chromium && 'Playwright tiada' }, async t => {
     const k = p.locator('.stk');
     A.match(await k.innerText(), /2 hari berturut-turut/);
     A.match(await k.innerText(), /jadikan 3 hari/);
+    A.equal(await p.locator('.stk .wd').count(), 7);
+    A.equal(await p.locator('.stk .wd i.kini').count(), 1);
+    A.match(await p.locator('.tg .gb').first().innerText(), /0\s*\/\s*\d+ ms/);
     await p.locator('.seg button', { hasText: 'Rekod' }).first().click();
     await p.waitForTimeout(300);
     A.match(await p.locator('.kon').innerText(), /Konsistensi murajaah/);

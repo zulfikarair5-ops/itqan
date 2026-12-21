@@ -218,12 +218,31 @@ html[data-mode=light] .cp-t i{background:#d93a2b}html[data-mode=light] .cp-t em{
 .sect .link[data-mj=susun]{padding-block:12px;margin-block:-12px}
 
 /* Hari berturut-turut: kad kecil di Jadual dan kad Konsistensi di Rekod. */
-.stk{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:20px;background:var(--g-bg);border:1px solid var(--g-bd);box-shadow:var(--g-in),var(--g-sh);margin:6px 0 4px}
-.stk .fl{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:color-mix(in srgb,#e7a33e 18%,transparent);color:#c97c12;flex:none}
-:root[data-mode=dark] .stk .fl{color:#f0b354}
-.stk-b{flex:1;min-width:0}.stk-b b{display:block;font-size:16px;color:var(--ink)}.stk-b small{display:block;font-size:13px;color:var(--muted);margin-top:2px}
-.stk-b .wkd{display:flex;gap:6px;margin-top:8px}.wkd i{width:9px;height:9px;border-radius:50%;background:var(--line)}.wkd i.ada{background:var(--acc)}
-.wkd i.lk{background:transparent;box-shadow:inset 0 0 0 2px var(--acc)}.wkd i.dpn{background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
+/* Kad hari berturut-turut: petak api bercahaya + bulatan Isnin–Ahad bertanda ✓ */
+.stk{display:flex;align-items:stretch;gap:12px;padding:12px;border-radius:24px;background:var(--g-bg);border:1px solid var(--g-bd);box-shadow:var(--g-in),var(--g-sh);margin:6px 0 4px}
+.stk-a{flex:none;width:96px;padding:12px 6px 10px;border-radius:18px;background:var(--soft);display:flex;flex-direction:column;align-items:center;text-align:center}
+.stk-a .fl{width:52px;height:52px;display:grid;place-items:center;color:#f0a73a;filter:drop-shadow(0 0 10px rgba(240,167,58,.75))}
+.stk-a .fl svg{width:46px;height:46px}
+.stk-a>b{font-size:28px;font-weight:750;line-height:1;margin-top:10px;color:var(--ink);letter-spacing:-.02em}.stk-a>small{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.2}
+.stk-b{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center}.stk-b>b{display:block;font-size:15.5px;color:var(--ink)}.stk-b>small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.stk .wkd{display:flex;justify-content:space-between;gap:2px;margin-top:10px;padding:8px 6px;border-radius:16px;background:var(--soft)}
+.wd{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;min-width:0}.wd small{font-size:10.5px;color:var(--muted)}
+.wd i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--line);color:var(--pada)}
+.wd i svg{width:13px;height:13px}
+.wd i.ada{background:var(--isi);box-shadow:0 0 10px color-mix(in srgb,var(--isi) 70%,transparent)}
+.wd i.lk{background:color-mix(in srgb,var(--isi) 30%,transparent)}
+.wd i.kini{background:conic-gradient(var(--acc) var(--p,0%),var(--line) 0);-webkit-mask:radial-gradient(circle,transparent 8.5px,#000 9px);mask:radial-gradient(circle,transparent 8.5px,#000 9px)}
+.wd:has(i.ada) small,.wd:has(i.kini) small{color:var(--ink);font-weight:650}
+html[data-mode=light] .wd i.ada{box-shadow:0 0 8px rgba(117,251,132,.9)}
+/* Bar kemajuan bercahaya (hijau = ulangan, emas = juzuk malap) */
+.gb{margin-top:10px}.gb-t{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:13px;color:var(--muted)}
+.gb-t b{font-size:17px;font-weight:750;color:var(--ink)}.gb-t em{font-style:normal;font-weight:650;color:var(--muted)}
+.gb-b{position:relative;height:9px;margin-top:6px;border-radius:5px;background:var(--soft)}
+.gb-b i{display:block;height:100%;border-radius:5px;background:var(--isi);box-shadow:0 0 12px color-mix(in srgb,var(--isi) 75%,transparent)}
+.gb-b i[style="width:0%"]{box-shadow:none}
+.gb.emas .gb-b i{background:linear-gradient(90deg,#d8952a,#f6c562);box-shadow:0 0 12px rgba(240,179,84,.6)}
+.gb-b s{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;border-radius:1px;background:var(--ink)}
+.gb.besar .gb-t b{font-size:30px;letter-spacing:-.02em}.gb.besar .gb-t em{font-size:18px;color:var(--ink)}.gb.besar .gb-b{height:12px;border-radius:6px}.gb.besar .gb-b i{border-radius:6px}
 .kon{padding:16px;border-radius:20px;background:var(--g-bg);border:1px solid var(--g-bd);box-shadow:var(--g-in),var(--g-sh);margin:6px 0 14px}
 .kon h3{margin:0 0 12px;font-size:16px}.kon .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
 .kon .two div{padding:12px;border-radius:14px;background:var(--surf);border:1px solid var(--line)}.kon .two b{display:block;font-size:24px;color:var(--ink)}.kon .two span{font-size:12.5px;color:var(--muted)}
