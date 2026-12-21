@@ -1,6 +1,6 @@
 // Itqan service worker: keeps the app and the mushaf data available offline.
-const VERSION = 'itqan-v25';
-const SHELL = ['./', 'index.html', 'awal.js', 'pengaman.js', 'styles.css', 'tema.css', 'jadual.js', 'murajaah.js', 'app.js', 'manifest.webmanifest',
+const VERSION = 'itqan-v26';
+const SHELL = ['./', 'index.html', 'awal.js', 'pengaman.js', 'styles.css', 'tema.css', 'soft3d.css', 'jadual.js', 'murajaah.js', 'app.js', 'manifest.webmanifest',
   'data/quran.json', 'data/mushaf.json', 'data/hafs.ttf', 'fon/amiri-700-arab.woff2', 'fon/amiri-700-latin.woff2', 'icons/icon.svg', 'icons/apple-touch-icon.png',
   'icons/icon-192.png', 'icons/icon-512.png'];
 

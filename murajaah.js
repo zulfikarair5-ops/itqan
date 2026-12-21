@@ -1,7 +1,7 @@
 // Tab Murajaah: skrin sahaja. Logik jadual dalam jadual.js; dipanggil oleh app.js melalui window.Murajaah(ctx).
 (function(){
 const TX={
-ms:{stkN:n=>`${n} hari berturut-turut`,stkPanjang:n=>`Rekod terpanjang ${n} hari`,stkSambung:n=>`Rekod hari ni untuk jadikan ${n} hari`,stkMula:'Mula semula hari ni',stkMinggu:'Minggu ini',stkAda:'direkod',stkLk:'dilangkau',stkTiada:'tiada rekod',stkHari:'hari berturut',konT:'Konsistensi murajaah',konKini:'hari berturut-turut',konPanjang:'rekod terpanjang',konS:'30 hari lepas · hijau = ada rekod, pudar = Langkau hari ni (tak putus)',tabMj:'Murajaah',mjHari:'Jadual',mjPeta:'Peta juzuk',mjKal:'Rekod',mjJHT:'Jadual hari ini',mjJMT:'Jadual minggu ini',mjJDT:'Jadual minggu depan',mjHafalL:'Hafalan',mjUlangL:'Ulangan',mjTiadaJ:'Tiada jadual',mjRkUl:'Ulangan juzuk cerah',mjRkMg:'Minggu',mjRkBl:'Bulan',mjRkMgL:'Minggu lepas',mjRkBlL:'Bulan lepas',mjRkJum:n=>`jumlah ${n} kali`,mjRkTiadaM:'Tiada juzuk malap sekarang',mjRkSas:(p,n)=>`Sasaran hari ni ${p}% (${n} ms)`,mjRkLewat:n=>`Lewat ${n} ms`,mjRkAwal:n=>`Awal ${n} ms`,mjRkIkut:'Ikut jadual',mjRkPerlu:'Jadual belum disusun',mjRkUlS:'Juzuk cerah yang habis diulang',mjRkBaru:'Hafalan juzuk malap',mjRkBaruS:'Muka surat baru yang dihafal',mjKali:n=>`${n} kali`,mjMsN:n=>`${n} ms`,mjHarianT:'Rekod harian',mjRekodJ:'Rekod',mjUbahL:'Ubah',mjPapar:'Paparan murajaah',
+ms:{stkN:n=>`${n} hari berturut-turut`,stkPanjang:n=>`Rekod terpanjang ${n} hari`,stkSambung:n=>`Rekod hari ni untuk jadikan ${n} hari`,stkMula:'Mula semula hari ni',stkMinggu:'Minggu ini',stkMgS:'Streak minggu ini',stkAda:'direkod',stkLk:'dilangkau',stkTiada:'tiada rekod',stkHari:'hari berturut',konT:'Konsistensi murajaah',konKini:'hari berturut-turut',konPanjang:'rekod terpanjang',konS:'30 hari lepas · hijau = ada rekod, pudar = Langkau hari ni (tak putus)',tabMj:'Murajaah',mjHari:'Jadual',mjPeta:'Peta juzuk',mjKal:'Rekod',mjJHT:'Jadual hari ini',mjJMT:'Jadual minggu ini',mjJDT:'Jadual minggu depan',mjHafalL:'Hafalan',mjUlangL:'Ulangan',mjTiadaJ:'Tiada jadual',mjRkUl:'Ulangan juzuk cerah',mjRkMg:'Minggu',mjRkBl:'Bulan',mjRkMgL:'Minggu lepas',mjRkBlL:'Bulan lepas',mjRkJum:n=>`jumlah ${n} kali`,mjRkTiadaM:'Tiada juzuk malap sekarang',mjRkSas:(p,n)=>`Sasaran hari ni ${p}% (${n} ms)`,mjRkLewat:n=>`Lewat ${n} ms`,mjRkAwal:n=>`Awal ${n} ms`,mjRkIkut:'Ikut jadual',mjRkPerlu:'Jadual belum disusun',mjRkUlS:'Juzuk cerah yang habis diulang',mjRkBaru:'Hafalan juzuk malap',mjRkBaruS:'Muka surat baru yang dihafal',mjKali:n=>`${n} kali`,mjMsN:n=>`${n} ms`,mjHarianT:'Rekod harian',mjRekodJ:'Rekod',mjUbahL:'Ubah',mjPapar:'Paparan murajaah',
  mjSetT:'Susun jadual anda',mjSetS:'Tandakan juzuk cerah. Ulang sejuzuk sehari ikut turutan.',mjBelum:'belum',mjDapat:'cerah',
  mjSedang:'Juzuk yang sedang dihafal',mjTiada:'Tiada buat masa ini',mjTempoh:'Siapkan dalam',mjMinggu:n=>n+' minggu',mjHariN:n=>n+' hari',mjKurangH:'Kurang sehari',mjTambahH:'Tambah sehari',
  mjKadar:(a,b,r)=>`${a===b?a:a+'–'+b} muka surat sehari${r?`, ${r} hari tanpa hafalan baru`:''}`,mjKetat:'Ketat: kalau tertinggal sehari, tarikh siap akan terlajak.',mjSimpanT:'Simpan tempoh',mjTempohOK:'Tempoh ditukar',
@@ -27,7 +27,7 @@ ms:{stkN:n=>`${n} hari berturut-turut`,stkPanjang:n=>`Rekod terpanjang ${n} hari
  mjAkhir:d=>`Terakhir dibaca ${d}`,mjBelumU:'Belum dibaca dalam app',mjGil:n=>n===1?'Giliran seterusnya':`Giliran ke-${n}`,mjLalu:n=>n===0?'hari ini':n===1?'semalam':`${n} hari lalu`,mjProg:(a,b)=>`${a}/${b} ms`,mjTamatP:d=>`Sasaran siap ${d}`,
  mjUlangS:'Rekod bacaan',mjMulaH:'Mula hafal juzuk ini',mjGanti:j=>`Ini menggantikan hafalan Juzuk ${j} yang sedang berjalan. Kemajuannya akan hilang.`,mjTandaD:'Tanda juzuk cerah',mjTukarT:'Tukar tempoh',mjBuang:'Buang dari giliran',mjBuangY:'Tekan lagi untuk buang',
  mjPetaS:'Bila kali terakhir setiap juzuk dibaca.',mjKalS:(a,b)=>`${a} daripada ${b} hari ada murajaah`,mjLepas:'Bulan sebelum',mjDepan:'Bulan selepas',mjTiadaR:'Tiada rekod pada hari ini.',mjBebas:'Bacaan lain',
- mjSandar:'Simpan sandaran',mjSandarS:'Catatan, jadual dan skor dalam satu fail',mjHomeS:'Tanda juzuk yang sudah dapat, app susun sejuzuk sehari.',mjBuka:'Buka senarai',mjAda:'ada murajaah',mjEsok:'esok',
+ mjSandar:'Simpan sandaran',mjSandarS:'Catatan, jadual dan skor dalam satu fail',mjHomeS:'Tanda juzuk yang sudah dapat, app susun sejuzuk sehari.',mjBuka:'Lihat jadual',mjAda:'ada murajaah',mjEsok:'esok',
  mjGantiImp:'Fail ini mengandungi jadual murajaah. Gantikan jadual dalam telefon ini?',
  mjJp:'Paparan jadual',mjJpHari:'Hari ini',mjJpMg:'Minggu ni',mjJpBl:'Bulan ni',mjJBT:b=>`Jadual ${b}`,mjTanda3:['Hafalan','Ulangan','Rancangan'],
  mjRkDone:'Rekod ulangan yang dah buat',mjRkKos:'Belum ada rekod dalam tempoh ni.',
@@ -59,7 +59,7 @@ en:{tabMj:'Revision',mjHari:'Schedule',mjPeta:'Juz map',mjKal:'Records',mjJHT:'T
  mjAkhir:d=>`Last read ${d}`,mjBelumU:'Not read in the app yet',mjGil:n=>n===1?'Next in rotation':`Number ${n} in rotation`,mjLalu:n=>n===0?'today':n===1?'1 day ago':`${n} days ago`,mjProg:(a,b)=>`${a}/${b} pp.`,mjTamatP:d=>`Target finish ${d}`,
  mjUlangS:'Record reading',mjMulaH:'Start memorising this juz',mjGanti:j=>`This replaces Juz ${j}, now in progress. Its progress will be lost.`,mjTandaD:'Mark as clear',mjTukarT:'Change duration',mjBuang:'Remove from rotation',mjBuangY:'Tap again to remove',
  mjPetaS:'When each juz was last read.',mjKalS:(a,b)=>`Revised on ${a} of ${b} days`,mjLepas:'Previous month',mjDepan:'Next month',mjTiadaR:'No records on this day.',mjBebas:'Other reading',
- mjSandar:'Save a backup',mjSandarS:'Notes, schedule and scores in one file',mjHomeS:'Mark the juz you know and the app gives you one a day.',mjBuka:'Open list',mjAda:'revised',mjEsok:'tomorrow',
+ mjSandar:'Save a backup',mjSandarS:'Notes, schedule and scores in one file',mjHomeS:'Mark the juz you know and the app gives you one a day.',mjBuka:'View schedule',mjAda:'revised',mjEsok:'tomorrow',
  mjGantiImp:'This file contains a revision schedule. Replace the schedule on this phone?'}};
 
 window.Murajaah=function(c){
@@ -421,13 +421,27 @@ function kadUtama(){
   const H=J.hariIni(s,hi()),L=tugas(H).filter(x=>!x.rehat),A=[],g=lamaTak();
   return `<section class="focus"><div class="fc-top"><span class="pill">${tkPenuh(hi())}</span><span class="fc-when">${H.tinggal?t('mjTinggal',H.tinggal):''}</span></div>
   ${g>1?`<p class="fc-g">${t('mjLama',g)}</p>`:''}
-  ${L.length?`<ul class="fl">${L.map(x=>`<li${x.siap?' class="ok"':''}><i aria-hidden="true">${x.siap?CK:''}</i><span><b>${x.tj}</b><small>${x.tag}${x.siap?' · '+t('mjSiap').toLowerCase():''}</small></span></li>`).join('')}</ul>`:`<b class="fc-t">${t(H.selesai.length?'mjHabis':'mjTiadaT')}</b>${A.length?`<p>${t('mjNext',A[0].j,tk(A[0].d))}</p>`:''}`}
+  ${L.length?`<ul class="fl">${L.map(x=>`<li${x.siap?' class="ok"':''}><i aria-hidden="true">${x.siap?CK:''}</i><span><b>${x.tj}</b>${x.siap?`<small>${t('mjSiap')}</small>`:''}</span></li>`).join('')}</ul>`:`<b class="fc-t">${t(H.selesai.length?'mjHabis':'mjTiadaT')}</b>${A.length?`<p>${t('mjNext',A[0].j,tk(A[0].d))}</p>`:''}`}
   <div class="fc-act"><button class="btn" data-go="murajaah">${t('mjBuka')}</button></div></section>`}
+// Kad hari berturut-turut di Utama (21 Dis 2026, permintaan pengguna): sama seperti di tab Jadual.
+function stkUtama(){if(!s.sedia)return '';const h=hi(),H=J.hariIni(s,h),L=tugas(H);
+  const kj=L.filter(x=>x.bar||x.siap&&x.k!=='susun'),f=H.tinggal&&kj.length?kj.reduce((m,x)=>m+(x.siap?1:x.bar[0]/x.bar[1]),0)/kj.length:null;
+  return stkKecil(h,f)}
+// Versi padat untuk Utama (21 Dis 2026, permintaan pengguna): api kecil + "N hari berturut-turut", subtitle,
+// dan tujuh bulatan kecil sebaris. Data dan pengiraan sama dengan stkHTML.
+function stkKecil(h,f=null){const b=J.berturut(s,h);if(!b.terpanjang)return '';
+  const n=J.hk(h)+1,W=J.jejak(s,h,n).concat(Array.from({length:7-n},(_,i)=>({d:J.tambah(h,i+1),v:'dpn'})));
+  const hb=d=>t('dayS')[new Date(d+'T12:00:00').getDay()];
+  const bul=x=>{const kini=x.d===h&&(f!=null||!x.v),p=Math.round(Math.max(0,Math.min(1,f))*100);
+    return `<span class="sd${kini?' kini':''}"><i class="${kini?'kini':x.v}"${kini?` style="--p:${p}%"`:''}>${!kini&&x.v==='ada'?CK:''}</i><small>${hb(x.d)}</small></span>`};
+  return `<section class="stc"><div class="stc-t"><span class="stc-f" aria-hidden="true">${APIP}</span><b>${b.kini?t('stkN',b.kini):t('stkMula')}</b></div>
+  <small class="stc-s">${t('stkMgS')}</small>
+  <div class="stc-d" role="img" aria-label="${t('stkMgS')}: ${W.filter(x=>x.v!=='dpn').map(x=>hb(x.d)+' '+stLabel(x.v)).join(', ')}">${W.map(bul).join('')}</div></section>`}
 function lencana(){const b=document.querySelector('[data-tab-go=murajaah]');if(!b||!Q())return;const n=s.sedia?J.hariIni(s,hi()).tinggal:0;b.classList.toggle('ada',n>0);if(n)b.setAttribute('aria-label',`${t('tabMj')}, ${t('mjTinggal',n)}`);else b.removeAttribute('aria-label')}
 let hariAkhir=hi();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&hariAkhir!==hi()){hariAkhir=hi();kal=pilih=blM=blP=null;lencana();if(!dlg&&/^(#home|#murajaah|)$/.test(location.hash))c.render()}});
 addEventListener('hashchange',tutup);
-return {kadUtama,lencana,
+return {kadUtama,stkUtama,lencana,
   data:()=>{const o=JSON.parse(JSON.stringify(s));o.log.forEach(l=>{delete l.lama});return o},
   import(o){const b=J.bersih(o);if(!b||!b.sedia)return false;if(s.sedia&&!confirm(t('mjGantiImp')))return false;s=b;simpan();return true}};
 };

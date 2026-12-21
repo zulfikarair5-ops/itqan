@@ -16,7 +16,7 @@ const TX={
   juz:'Juzuk',juzN:n=>'Juzuk '+n,pageRight:'Muka kanan',pageLeft:'Muka kiri',rehalAria:'Mushaf terbuka di atas rehal kayu',
   hTebuk:'Tebuk Ayat',hTebukSub:'Sambung ayat dan kenal pasti kedudukannya',hNota:"Catatan Muraja'ah",hNotaSub:'Rekod ayat yang selalu tersangkut',
   ringAria:(r,t)=>`${r} daripada ${t} ulangan`,activeNotes:'nota',done:'arkib',
-  hm1:'Murajaah',hm2:'hari ini.',hmJ:'Jadual murajaah',hmT:'Tebuk hafazan',hmC:'Catatan',lastSess:'Sesi terakhir',marks:(a,b)=>`${a}/${b} markah`,retest:'Uji semula',otherMode:'Mod lain',firstT:'Uji hafazan pertama anda',firstSub:'Sambung ayat, kemudian kenal pasti surah dan kedudukannya.',startT:'Mula Tebuk Ayat',kToday:'sesi hari ini',kAvg:'purata 7 hari',kNotes:'nota aktif',addT:'Tambah catatan',addS:'Tandakan ayat yang lemah',dueT:'Perlu diulang',
+  hm1:'Murajaah',hm2:'hari ini.',hmJ:'Jadual murajaah',hmT:'Tebuk hafazan',hmC:'Catatan',hmA:'Akses pantas',hmCm:'Catatan murajaah',lastSess:'Sesi terakhir',marks:(a,b)=>`${a}/${b} markah`,retest:'Uji semula',otherMode:'Mod lain',firstT:'Uji hafazan pertama anda',firstSub:'Sambung ayat, kemudian kenal pasti surah dan kedudukannya.',startT:'Mula Tebuk Ayat',kToday:'sesi hari ini',kAvg:'purata 7 hari',kNotes:'nota aktif',addT:'Tambah catatan',addS:'Tandakan ayat yang lemah',dueT:'Perlu diulang',
   credit:'Teks dan susun atur Mushaf Madinah: KFGQPC, melalui dataset quran-text (CC BY 4.0).',
   modes:{rawak:['30 juzuk','Mana-mana ayat dalam Quran'],juz:['Juzuk','Pilih satu juzuk'],surah:['Surah','Pilih satu surah'],julat:['Julat muka surat','Dari muka surat X hingga Y'],maqra:["Awal maqra'","Ayat pertama setiap maqra' (rubu' hizb)"],awalsurah:['Awal surah','Ayat pertama setiap surah'],nota:['Dari nota','Ayat sebelum setiap ayat lemah']},
   surah:'Surah',fromPage:'Dari muka surat',to:'Hingga',scope:'Skop',all30:'Semua 30 juzuk',inSel:n=>`${n} ayat dalam pilihan ini`,
@@ -56,7 +56,7 @@ const TX={
   juz:'Juz',juzN:n=>'Juz '+n,pageRight:'Right page',pageLeft:'Left page',rehalAria:'Open mushaf on a wooden rehal',
   hTebuk:'Ayah Test',hTebukSub:'Continue the ayah and identify its position',hNota:"Muraja'ah Notes",hNotaSub:'Keep track of ayahs you often get stuck on',
   ringAria:(r,t)=>`${r} of ${t} revisions`,activeNotes:'notes',done:'archived',
-  hm1:'Murajaah',hm2:'for today.',hmJ:'Revision schedule',hmT:'Memorisation test',hmC:'Notes',lastSess:'Last session',marks:(a,b)=>`${a}/${b} points`,retest:'Test again',otherMode:'Other mode',firstT:'Take your first test',firstSub:'Continue the ayah, then identify its surah and position.',startT:'Start Ayah Test',kToday:'sessions today',kAvg:'7-day average',kNotes:'active notes',addT:'Add note',addS:'Mark an ayah you find hard',dueT:'Due for review',
+  hm1:'Murajaah',hm2:'for today.',hmJ:'Revision schedule',hmT:'Memorisation test',hmC:'Notes',hmA:'Quick access',hmCm:'Revision notes',lastSess:'Last session',marks:(a,b)=>`${a}/${b} points`,retest:'Test again',otherMode:'Other mode',firstT:'Take your first test',firstSub:'Continue the ayah, then identify its surah and position.',startT:'Start Ayah Test',kToday:'sessions today',kAvg:'7-day average',kNotes:'active notes',addT:'Add note',addS:'Mark an ayah you find hard',dueT:'Due for review',
   credit:'Mushaf Madinah text and layout: KFGQPC, via the quran-text dataset (CC BY 4.0).',
   modes:{rawak:['All 30 juz','Any ayah in the Quran'],juz:['Juz','Pick one juz'],surah:['Surah','Pick one surah'],julat:['Page range','From page X to Y'],maqra:["Start of maqra'","First ayah of each maqra' (rub' al-hizb)"],awalsurah:['Start of surah','First ayah of each surah'],nota:['From notes','The ayah before each weak ayah']},
   surah:'Surah',fromPage:'From page',to:'To',scope:'Scope',all30:'All 30 juz',inSel:n=>`${n} ayahs in this selection`,
@@ -315,14 +315,17 @@ function fitPage(root){
 /* ---------- screens ---------- */
 const R={};
 R.home=()=>{
-  // Utama (20 Dis 2026, permintaan pengguna): tiga bahagian sahaja, iaitu jadual murajaah hari ini, Tebuk hafazan dan Tambah catatan.
+  // Utama (20 Dis 2026, permintaan pengguna): jadual murajaah hari ini, kemudian akses pantas ke Tebuk hafazan dan Tambah catatan.
   const L=hist.length?hist[hist.length-1]:null,td=new Date();
   // Tebuk hafazan (20 Dis 2026, permintaan pengguna): sentiasa terus ke pilihan mod, bukan ulang sesi lepas; sesi terakhir hanya dipapar sebagai info.
-  const sesi=`<button class="addq" data-go="mod"><i aria-hidden="true">${IC.book}</i><span><b>${t('startT')}</b>${L?`<small>${t('lastSess')} ${fdate(L.t)} · ${pct(L)}%</small>`:''}</span><em class="chev" aria-hidden="true">›</em></button>`;
-  V.innerHTML=`<div class="hm-head"><p class="hm-day">${t('days')[td.getDay()]}, ${td.getDate()} ${t('mon')[td.getMonth()]}</p><h1 class="duo">${t('hm1')}<br><span>${t('hm2')}</span></h1></div>
+  // Akses pantas (21 Dis 2026, permintaan pengguna): Tebuk dan Catatan jadi dua butang gaya widget, sebelah-menyebelah.
+  const wg=(go,ic,tt,sub)=>`<button class="wg" data-go="${go}"><i aria-hidden="true">${ic}</i><b>${tt}</b><small>${sub}</small></button>`;
+  V.innerHTML=`<div class="hm-head"><p class="hm-day">${t('days')[td.getDay()]}, ${td.getDate()} ${t('mon')[td.getMonth()]}</p><h1 class="duo">${t('hm1')} <span>${t('hm2')}</span></h1></div>
   <section class="hm-s"><h2 class="sect">${t('hmJ')}</h2>${MJ.kadUtama()}</section>
-  <section class="hm-s"><h2 class="sect">${t('hmT')}</h2>${sesi}</section>
-  <section class="hm-s"><h2 class="sect">${t('hmC')}</h2><button class="addq" data-go="nota"><i aria-hidden="true">${IC.pen}</i><span><b>${t('addT')}</b></span><em aria-hidden="true">+</em></button></section>`;
+  ${MJ.stkUtama()}
+  <section class="hm-s"><h2 class="sect">${t('hmA')}</h2><div class="wgs">
+  ${wg('mod',IC.book,t('hmT'),L?`${t('lastSess')} ${fdate(L.t)} · ${pct(L)}%`:t('startT'))}
+  ${wg('nota',IC.pen,t('hmCm'),t('addT'))}</div></section>`;
   bindOpen()};
 
 /* ---------- skor & sejarah sesi ---------- */
