@@ -178,3 +178,29 @@ html[data-mode=light] body::before{background:radial-gradient(60% 34% at 92% -8%
 .mp-l i.ok{background:var(--btn);border-color:transparent}.mp-l i.kini{border:2px solid var(--gold)}
 .mp-k b.pj{font-size:12px;letter-spacing:-.02em}
 @media (max-width:350px){.mp-k{min-height:72px}}
+/* Peta juzuk cerah */
+.cp-p{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px 4px;scrollbar-width:none}.cp-p::-webkit-scrollbar{display:none}
+.cp-p button{flex:0 0 auto;min-width:46px;min-height:44px;padding:4px 10px;border-radius:14px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.cp-p button small{font-size:9.5px;font-weight:600;color:var(--gold)}
+.cp-p button[aria-pressed=true]{background:var(--isi);color:var(--pada);border-color:transparent}.cp-p button[aria-pressed=true] small{color:var(--pada)}
+.cp-k{cursor:pointer;color:inherit;font:inherit;min-height:72px;justify-content:flex-start;padding-top:7px}
+.cp-t{direction:ltr;display:flex;flex-wrap:wrap;justify-content:center;gap:3px;max-width:44px;margin-top:1px}
+.cp-t i{width:6px;height:6px;border-radius:50%;background:#ff6b5e}
+.cp-t em{font-style:normal;font-size:9.5px;font-weight:700;color:#ff6b5e;line-height:6px}
+html[data-mode=light] .cp-t i{background:#d93a2b}html[data-mode=light] .cp-t em{color:#d93a2b}
+.mp-l i.dot{width:8px;height:8px;border-radius:50%;border:0;background:#ff6b5e}
+/* Ulangan setiap juzuk cerah (Rekod) */
+.rkm{grid-template-columns:repeat(2,1fr);margin:10px 0 8px}
+.rkn{margin:4px 0 8px}.rkn span{text-align:center}.rkn b{display:block;font-size:16px}.rkn small{font-size:12.5px;color:var(--muted)}
+.rkj{list-style:none;margin:0;padding:0}
+.rkj li{display:grid;grid-template-columns:76px 1fr auto;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px}
+.rkj li:first-child{border-top:0}
+.rkj i{height:6px;border-radius:3px;background:var(--soft);overflow:hidden}.rkj em{display:block;height:100%;border-radius:3px;background:var(--pri)}
+.rkj b{font-weight:700;min-width:52px;text-align:right}
+.rkj li.z{color:var(--muted)}.rkj li.z b{font-weight:500}
+/* Juzuk malap: peratus ikut timeline */
+.mpc{display:flex;align-items:baseline;justify-content:space-between;margin:10px 0 8px}.mpc b{font-size:34px;font-weight:750;letter-spacing:-.02em}.mpc span{color:var(--muted);font-size:14px}
+.mpb{position:relative;height:10px;border-radius:5px;background:var(--soft)}.mpb em{display:block;height:100%;border-radius:5px;background:var(--gold)}
+.mpb i{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;border-radius:1px;background:var(--ink)}
+.mps{margin:10px 0 0;font-size:13.5px;color:var(--muted)}.mps b{color:var(--ink);font-weight:700}
+.mpm{margin:4px 0 0;font-size:12.5px;color:var(--muted)}

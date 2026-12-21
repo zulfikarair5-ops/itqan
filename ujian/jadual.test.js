@@ -105,3 +105,17 @@ test('batal langkau: kembali jadi baki seperti biasa', () => {
   J.gulung(s, J.tambah(d, 1));
   A.equal(s.ul.juz, 2); A.deepEqual(s.tunggak.map(x => x.juz), [1]);
 });
+test('hafalan baru: rekod sebahagian, baki boleh direkod kemudian; hari esok kira muka surat baru sahaja',()=>{
+  const s=J.rancang(S(),5,20,IS,1,10);const h0=J.hafal(s,IS);A.deepEqual([h0.dari,h0.ke,h0.baca,h0.siap],[1,5,0,false]);
+  J.rekodHafal(s,IS,undefined,3);let h=J.hafal(s,IS);A.deepEqual([h.baca,h.siap,s.plan.siap],[3,false,3]);A.equal(J.hariIni(s,IS).tinggal,2);
+  A.equal(J.rekodHafal(s,IS,undefined,2),null);A.equal(J.jumlahBaru(s,IS,IS),3);
+  // Selasa ulang 1-5: ms 4-5 masih baru
+  J.rekodHafal(s,E(1));A.equal(J.jumlahBaru(s,IS,E(1)),5);A.equal(J.hafal(s,E(1)).siap,true);
+  const k=J.bersih(JSON.parse(JSON.stringify(s)));A.equal(J.jumlahBaru(k,IS,E(1)),5);
+  J.batal(s);A.equal(J.hafal(s,E(1)).siap,false);A.equal(s.plan.siap,3)});
+test('rekod: bilangan ulangan setiap juzuk cerah',()=>{const s=S([1,2,3]);U(s,0);U(s,1);U(s,2,5);U(s,3);J.rekodBaca(s,'baki',3,20,D(4));
+  A.deepEqual(J.ulangJuz(s,H,D(4)),{1:2,2:1,3:1});A.deepEqual(J.ulangJuz(s,H,D(1)),{1:1,2:1});A.deepEqual(J.ulangJuz(s,D(9),D(9)),{})});
+test('sasaran timeline juzuk malap: 2 minggu dan 4 minggu',()=>{
+  const a=J.rancang(S(),5,20,IS,1,10);A.deepEqual([J.sasaran(a,E(-1)),J.sasaran(a,IS),E(1),J.sasaran(a,E(2)),J.sasaran(a,E(6)),J.sasaran(a,E(7)),J.sasaran(a,E(13))].filter(x=>typeof x!=='string'),[0,5,10,10,15,20]);
+  const b=J.rancang(S(),5,20,IS,1,5);A.deepEqual([J.sasaran(b,IS),J.sasaran(b,E(4)),J.sasaran(b,E(6)),J.sasaran(b,E(7)),J.sasaran(b,E(30))],[1,5,5,6,20]);
+  J.ubahHari(b,E(1),[2,4]);A.equal(J.sasaran(b,E(1)),4);A.equal(J.sasaran(S(),IS),null)});
