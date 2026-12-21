@@ -86,7 +86,6 @@ html:not(#s3) .cp-p button{background:var(--s3-raise);border:1px solid var(--s3-
 html:not(#s3) .cp-p button[aria-pressed=true]{background:var(--s3-btn);color:var(--onbtn);border-color:transparent;box-shadow:var(--s3-btn-sh)}
 
 /* ---------- Navigasi bawah: pil terapung ---------- */
-footer{padding-bottom:max(12px,calc(env(safe-area-inset-bottom,0px) - 6px))}
 html:not(#s3) .tabs{height:68px;padding:6px;border-radius:34px;background:var(--s3-tabs);border:1px solid var(--s3-bd);box-shadow:var(--s3-tabs-sh);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3)}
 html:not(#s3) .tab{border-radius:28px;color:var(--muted);background:transparent;box-shadow:none;transition:background-color var(--s3-t),color var(--s3-t),box-shadow var(--s3-t),transform var(--s3-t)}
 html:not(#s3) .tab[aria-current=page]{background:var(--s3-btn);color:var(--onbtn);font-weight:700;box-shadow:var(--s3-btn-sh);transform:translateY(-1px)}
@@ -124,17 +123,45 @@ html:not(#s3) .toast{background:var(--s3-raise);border:1px solid var(--s3-bd);bo
   *,*::before,*::after{transition-duration:0s!important;animation:none!important}
   html:not(#s3) .tab[aria-current=page]{transform:none}}
 
-/* ---------- Utama: akses pantas gaya widget (Tebuk, Catatan murajaah) ---------- */
+/* ---------- Utama (21 Dis 2026): susunan Jadual → streak → akses pantas ---------- */
+.hm-head{margin:0 2px 12px}.hm-day{margin:0 0 2px}
+h1.duo{font-size:30px;line-height:1.1;letter-spacing:-.035em}
+@media (max-width:340px){h1.duo{font-size:26px}}
+header{padding-bottom:8px}
+
+/* Streak padat: maklumat sokongan, lebih kecil daripada kad jadual */
+.stc{margin:12px 0 0;padding:12px 14px 12px;border-radius:var(--s3-r);background:var(--s3-card);border:1px solid var(--s3-bd);box-shadow:var(--s3-hi),var(--s3-shr)}
+.stc-t{display:flex;align-items:center;gap:6px}
+.stc-f{flex:none;width:20px;height:20px;display:grid;place-items:center;color:#F0A73A;filter:drop-shadow(0 0 5px rgba(240,167,58,.55))}
+.stc-f svg{width:18px;height:18px}
+.stc-t b{font-size:15px;font-weight:700;letter-spacing:-.01em}
+.stc-s{display:block;margin:1px 0 10px 26px;font-size:12px;color:var(--muted)}
+.stc-d{display:flex;justify-content:space-between;gap:2px}
+.sd{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+.sd small{font-size:10.5px;color:var(--muted)}
+.sd i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--s3-well);box-shadow:var(--s3-well-sh);color:var(--onbtn)}
+.sd i svg{width:11px;height:11px}
+.sd i.ada{background:var(--s3-btn);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 2px 5px -2px rgba(0,0,0,.4)}
+.sd i.lk{background:color-mix(in srgb,var(--isi) 32%,var(--s3-well));box-shadow:none}
+.sd i.kini{background:conic-gradient(var(--isi) var(--p,0%),var(--s3-well) 0);box-shadow:none;-webkit-mask:radial-gradient(circle,transparent 6.5px,#000 7px);mask:radial-gradient(circle,transparent 6.5px,#000 7px)}
+.sd:has(i.ada) small,.sd.kini small{color:var(--ink);font-weight:650}
+
+/* Akses pantas: kad minimal, seluruh kad boleh ditekan */
 .wgs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.wg{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:132px;padding:14px 14px 16px;border-radius:var(--s3-r);color:var(--ink);font:inherit;text-align:left;cursor:pointer;
-background:var(--s3-card);border:1px solid var(--s3-bd);box-shadow:var(--s3-hi),var(--s3-sh2);transition:transform var(--s3-t),box-shadow var(--s3-t)}
+.wg{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:14px;border-radius:var(--s3-r);color:var(--ink);font:inherit;text-align:left;cursor:pointer;
+background:var(--s3-card);border:1px solid var(--s3-bd);box-shadow:var(--s3-hi),var(--s3-shr);transition:transform var(--s3-t),box-shadow var(--s3-t)}
 .wg:active{transform:translateY(2px);box-shadow:var(--s3-well-sh)}
-.wg-a{display:flex;align-items:center;justify-content:space-between;width:100%;margin-bottom:auto;padding-bottom:18px}
-.wg-a i{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--accs);color:var(--acc);box-shadow:var(--s3-hi)}
-.wg-a i svg{width:21px;height:21px}
-.wg-a em{font-style:normal;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:19px;font-weight:700;line-height:1;background:var(--s3-btn);color:var(--onbtn);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 3px 8px -3px rgba(0,0,0,.45)}
-.wg b{font-size:16.5px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
-.wg small{font-size:12.5px;color:var(--muted);line-height:1.3}
-/* Utama: kad hari berturut-turut di atas jadual; senarai tugas tanpa label jenis */
-.app .hm-head+.stk{margin:0 0 6px}
+.wg>i{width:38px;height:38px;margin-bottom:10px;border-radius:12px;display:grid;place-items:center;background:var(--accs);color:var(--acc)}
+.wg>i svg{width:19px;height:19px}
+.wg b{font-size:15px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
+.wg small{font-size:12px;color:var(--muted);line-height:1.3}
+
+/* Navigasi bawah: lebih kecil, kandungan tidak tertutup, hormat safe area iPhone */
+html:not(#s3) .tabs{height:60px;padding:5px;border-radius:30px}
+html:not(#s3) .tab{border-radius:25px;font-size:11.5px}
+html:not(#s3) .tab svg{width:20px;height:20px}
+html:not(#s3) .tab[aria-current=page]{transform:none}
+footer{padding-bottom:max(10px,env(safe-area-inset-bottom,0px))}
+main{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 96px)}
+/* Kad hari berturut-turut di atas jadual; senarai tugas tanpa label jenis */
 ul.fl li{align-items:center}ul.fl i{margin-top:0}

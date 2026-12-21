@@ -319,13 +319,13 @@ R.home=()=>{
   const L=hist.length?hist[hist.length-1]:null,td=new Date();
   // Tebuk hafazan (20 Dis 2026, permintaan pengguna): sentiasa terus ke pilihan mod, bukan ulang sesi lepas; sesi terakhir hanya dipapar sebagai info.
   // Akses pantas (21 Dis 2026, permintaan pengguna): Tebuk dan Catatan jadi dua butang gaya widget, sebelah-menyebelah.
-  const wg=(go,ic,tt,sub,tanda)=>`<button class="wg" data-go="${go}"><span class="wg-a"><i aria-hidden="true">${ic}</i><em aria-hidden="true">${tanda}</em></span><b>${tt}</b><small>${sub}</small></button>`;
-  V.innerHTML=`<div class="hm-head"><p class="hm-day">${t('days')[td.getDay()]}, ${td.getDate()} ${t('mon')[td.getMonth()]}</p><h1 class="duo">${t('hm1')}<br><span>${t('hm2')}</span></h1></div>
-  ${MJ.stkUtama()}
+  const wg=(go,ic,tt,sub)=>`<button class="wg" data-go="${go}"><i aria-hidden="true">${ic}</i><b>${tt}</b><small>${sub}</small></button>`;
+  V.innerHTML=`<div class="hm-head"><p class="hm-day">${t('days')[td.getDay()]}, ${td.getDate()} ${t('mon')[td.getMonth()]}</p><h1 class="duo">${t('hm1')} <span>${t('hm2')}</span></h1></div>
   <section class="hm-s"><h2 class="sect">${t('hmJ')}</h2>${MJ.kadUtama()}</section>
+  ${MJ.stkUtama()}
   <section class="hm-s"><h2 class="sect">${t('hmA')}</h2><div class="wgs">
-  ${wg('mod',IC.book,t('hmT'),L?`${t('lastSess')} ${fdate(L.t)} · ${pct(L)}%`:t('startT'),'›')}
-  ${wg('nota',IC.pen,t('hmCm'),t('addT'),'+')}</div></section>`;
+  ${wg('mod',IC.book,t('hmT'),L?`${t('lastSess')} ${fdate(L.t)} · ${pct(L)}%`:t('startT'))}
+  ${wg('nota',IC.pen,t('hmCm'),t('addT'))}</div></section>`;
   bindOpen()};
 
 /* ---------- skor & sejarah sesi ---------- */
