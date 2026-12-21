@@ -205,6 +205,15 @@ test('skrin app', { skip: !chromium && 'Playwright tiada' }, async t => {
     await p.locator('dialog.hl .hl-x').click();
     await p.locator('.mjs button', { hasText: 'Jadual' }).click(); await p.waitForTimeout(200);
     await p.locator('[data-mj=lain]').click(); await p.selectOption('#lj', '5'); await p.selectOption('#lk', '20');
+    // Rekod bacaan lain untuk semalam (terlupa): roda tarikh undur sehari, simpan, dan semalam ada dalam sejarah.
+    await p.waitForTimeout(300);
+    const roda = p.locator('dialog.hl .rd-w[data-k=d]');
+    const sb = await p.evaluate(() => { const d = new Date(); d.setDate(d.getDate() - 1); return d.getDate(); });
+    await roda.evaluate((w, n) => { const i = [...w.querySelectorAll('button')].findIndex(b => b.textContent.trim() === String(n)); w.scrollTop = i * 40; }, sb);
+    await p.waitForTimeout(600);
+    await p.click('#hl-ok'); await p.waitForTimeout(300);
+    const L = await p.evaluate(() => JSON.parse(localStorage.getItem('itqan.mj')).log);
+    A.equal(L[L.length - 1].d, (() => { const d = new Date(); d.setDate(d.getDate() - 1); return d.toLocaleDateString('sv'); })());
     A.deepEqual(ralat, []);
     await c.close();
   });

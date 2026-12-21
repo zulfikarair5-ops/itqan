@@ -173,7 +173,8 @@ function rekodHafal(s,hi,iso,ke){
   const dari=h.baca+1;ke=ke||h.ke;if(ke<dari||ke>h.ke)return null;
   if(ke>s.plan.siap)return rekodBaru(s,ke,hi,iso,dari);
   return {e:tolak(s,{jenis:'dapat',juz:h.juz,dari,ke,lama:gambar(s)},hi,iso)}}
-function rekodBebas(s,juz,dari,ke,hi,iso){const lama=gambar(s);if(s.gilir.includes(juz))s.akhir[juz]={d:hi};return tolak(s,{jenis:'bebas',juz,dari,ke,lama},hi,iso)}
+// hi boleh tarikh lepas (rekod yang terlupa dimasukkan); 'akhir' hanya dikemas kini jika tarikh ini lebih baru.
+function rekodBebas(s,juz,dari,ke,hi,iso){const lama=gambar(s);if(s.gilir.includes(juz)&&!(s.akhir[juz]&&s.akhir[juz].d>hi))s.akhir[juz]={d:hi};return tolak(s,{jenis:'bebas',juz,dari,ke,lama},hi,iso)}
 function batal(s){const e=s.log[s.log.length-1];if(!e||!e.lama)return null;s.log.pop();Object.assign(s,e.lama);return e}
 // Perubahan giliran secara manual: rekod lama tidak boleh dibatalkan merentasinya.
 function putus(s){s.log.forEach(l=>{delete l.lama})}

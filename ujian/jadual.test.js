@@ -147,3 +147,8 @@ test('rancangan khusus: rekod sebahagian, giliran tidak berubah, batal dan impor
   A.deepEqual(J.khasSemua(s,D(1)).map(x=>x.juz),[1]);
   J.khasUbah(s,e.id,{d:D(1),juz:2,dari:1,ke:3});A.equal(J.khasPada(s,D(1))[0].juz,2);
   J.khasBuang(s,e.id);A.equal(J.khasSemua(s).length,1)});
+test('rekod bacaan lain bertarikh semalam: streak bersambung, akhir tidak diundur',()=>{
+  const s=S();J.rekodBebas(s,2,1,3,D(-2));A.equal(J.berturut(s,H).kini,0);
+  J.rekodBebas(s,1,1,5,D(2));J.rekodBebas(s,1,1,5,D(1));A.equal(s.akhir[1].d,D(2));
+  J.rekodBebas(s,2,1,3,D(-1));A.equal(J.berturut(s,H).kini,2);A.equal(J.jumlahMs(s,D(-1),D(-1)),3);
+  A.equal(J.batal(s).d,D(-1));A.equal(J.berturut(s,H).kini,0)});
