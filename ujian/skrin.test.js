@@ -76,8 +76,11 @@ test('skrin app', { skip: !chromium && 'Playwright tiada' }, async t => {
     const { c, p, ralat } = await buka('light', { 'itqan.mj': mj });
     await tab(p, 'murajaah');
     const k = p.locator('.stk');
-    A.match(await k.innerText(), /2 hari berturut-turut/);
+    A.match(await k.innerText(), /^2\s+hari berturut/);
     A.match(await k.innerText(), /jadikan 3 hari/);
+    A.equal(await p.locator('.stk .wd').count(), 7);
+    A.equal(await p.locator('.stk .wd i.kini').count(), 1);
+    A.match(await p.locator('.tg .gb').first().innerText(), /0\s*\/\s*\d+ ms/);
     await p.locator('.seg button', { hasText: 'Rekod' }).first().click();
     await p.waitForTimeout(300);
     A.match(await p.locator('.kon').innerText(), /Konsistensi murajaah/);
@@ -103,6 +106,47 @@ test('skrin app', { skip: !chromium && 'Playwright tiada' }, async t => {
     A.equal(await p.evaluate(() => location.hash), '#murajaah');
     A.ok(await p.locator('dialog.hl[open]').isVisible(), 'helaian muka surat tidak dibuka semula');
     A.match(await p.locator('dialog.hl').innerText(), /ms 1/);
+    A.deepEqual(ralat, []);
+    await c.close();
+  });
+
+  await t.test('Jadual: Hari ini / Minggu ni / Bulan ni, rekod, rancangan khusus, peta malap boleh ditekan', async () => {
+    const isn = (() => { const d = new Date(); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d.toLocaleDateString('sv'); })();
+    const log = [{ id: 'a', jenis: 'bebas', juz: 1, dari: 1, ke: 3, d: hari(0), t: hari(0) + 'T08:00:00.000Z' }];
+    const mj = { v: 3, sedia: true, plan: { juz: 5, n: 20, siap: 5, minggu: [{ m: isn, a: 1, p: 10 }], ubah: {} }, gilir: [1, 2, 3], ul: null, tunggak: [], akhir: {}, log, lk: [] };
+    const nota = (id, surah, ayah) => ({ id, surah, ayah, kategori: 'Perkataan', lain: '', perkataan: id, ulangan: [0, 0, 0, 0, 0], selesai: false, dibuat: new Date().toISOString() });
+    const notes = [nota('n47', 4, 47), nota('n24', 4, 24), nota('n37', 4, 37)];
+    const { c, p, ralat } = await buka('dark', { 'itqan.mj': mj, 'itqan.notes': notes });
+    await tab(p, 'murajaah');
+    A.match(await teks(p), /Rekod ulangan yang dah buat/i);
+    A.match(await teks(p), /Rancang jadual/i);
+    for (const [s, sel] of [['Minggu ni', '.wk-r [data-wd]'], ['Bulan ni', '[data-bd]']]) {
+      await p.locator('.jps button', { hasText: s }).click(); await p.waitForTimeout(200);
+      A.ok(await p.locator(sel).count() >= 7, s);
+    }
+    // Tambah rancangan khusus untuk hari ini, kemudian ia jadi tugas yang boleh direkod.
+    await p.locator('[data-mj=khas]').click();
+    await p.selectOption('#kj', '3'); await p.selectOption('#kk', '4');
+    await p.click('#hl-ok'); await p.waitForTimeout(300);
+    A.equal(await p.locator('.rkd + p, [data-rk]').count() >= 1, true);
+    await p.locator('.jps button', { hasText: 'Hari ini' }).click(); await p.waitForTimeout(200);
+    A.match(await p.locator('.tgs').innerText(), /Rancangan khusus/);
+    await p.locator('[data-tg=khas]').click();
+    const pb = await p.locator('dialog.hl .pb').boundingBox();
+    await p.mouse.click(pb.x + pb.width - 4, pb.y + 20);
+    await p.click('#hl-ok'); await p.waitForTimeout(300);
+    A.match(await p.locator('.rkd').innerText(), /Rancangan khusus/);
+    // Peta juzuk malap: tekan muka surat, catatan tersusun ikut ayat.
+    await p.locator('.mjs button', { hasText: 'Peta juzuk' }).click(); await p.waitForTimeout(300);
+    const kotak = p.locator('[data-mpk]');
+    A.equal(await kotak.count(), 20);
+    const ada = p.locator('[data-mpk]:has(.cp-t)');
+    A.ok(await ada.count() >= 1);
+    await ada.first().click();
+    A.ok(await p.locator('dialog.hl[open]').isVisible());
+    await p.locator('dialog.hl .hl-x').click();
+    await p.locator('.mjs button', { hasText: 'Jadual' }).click(); await p.waitForTimeout(200);
+    await p.locator('[data-mj=lain]').click(); await p.selectOption('#lj', '5'); await p.selectOption('#lk', '20');
     A.deepEqual(ralat, []);
     await c.close();
   });

@@ -133,3 +133,17 @@ test('jejak hari dan import tarikh langkau',()=>{
   const s=S();U(s,0);J.ulangan(s,D(1));J.langkau(s,D(1),true);
   A.deepEqual(J.jejak(s,D(2),4).map(x=>x.v),['','ada','lk','']);
   const b=J.bersih(JSON.parse(JSON.stringify({...s,lk:[D(1),'rosak',D(1)]})));A.deepEqual(b.lk,[D(1)]);A.equal(J.berturut(b,D(1)).kini,2)});
+test('rancangan khusus: rekod sebahagian, giliran tidak berubah, batal dan import',()=>{
+  const s=S([1,2,3]);J.ulangan(s,D(0));const g=s.gilir.slice();
+  const e=J.khasBaru(s,{d:D(0),juz:3,dari:1,ke:10});J.khasBaru(s,{d:D(2),juz:1,dari:5,ke:6});
+  A.equal(J.hariIni(s,D(0)).khas.length,1);A.equal(J.hariIni(s,D(0)).tinggal,2);
+  A.equal(J.rekodKhas(s,e.id,0,D(0)),null);J.rekodKhas(s,e.id,4,D(0));
+  let k=J.khasPada(s,D(0))[0];A.deepEqual([k.baca,k.siap],[4,false]);
+  A.equal(J.rekodKhas(s,e.id,3,D(0)),null);J.rekodKhas(s,e.id,10,D(0));k=J.khasPada(s,D(0))[0];A.equal(k.siap,true);
+  A.deepEqual(s.gilir,g);A.equal(J.hariIni(s,D(0)).tinggal,1);A.equal(J.jumlahMs(s,D(0),D(0)),10);
+  const b=J.bersih(JSON.parse(JSON.stringify({...s,rc:s.rc.concat({id:'x',d:'rosak',juz:1,dari:1,ke:2})})));
+  A.equal(b.rc.length,2);A.equal(J.khasPada(b,D(0))[0].siap,true);
+  J.batal(s);A.equal(J.khasPada(s,D(0))[0].baca,4);
+  A.deepEqual(J.khasSemua(s,D(1)).map(x=>x.juz),[1]);
+  J.khasUbah(s,e.id,{d:D(1),juz:2,dari:1,ke:3});A.equal(J.khasPada(s,D(1))[0].juz,2);
+  J.khasBuang(s,e.id);A.equal(J.khasSemua(s).length,1)});
