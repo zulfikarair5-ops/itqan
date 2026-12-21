@@ -174,6 +174,10 @@ test('skrin app', { skip: !chromium && 'Playwright tiada' }, async t => {
     await p.locator('[data-bln="-1"]').click(); await p.waitForTimeout(200);
     // Tambah rancangan khusus untuk hari ini, kemudian ia jadi tugas yang boleh direkod.
     await p.locator('[data-mj=khas]').click();
+    // Roda tarikh: hari, bulan, tahun; tarikh asal hari ini.
+    A.equal(await p.locator('dialog.hl .rd-w').count(), 3);
+    await p.waitForTimeout(200);
+    A.match(await p.locator('dialog.hl .rd-t').innerText(), /hari ini/);
     await p.selectOption('#kj', '3'); await p.selectOption('#kk', '4');
     await p.click('#hl-ok'); await p.waitForTimeout(300);
     A.ok(await p.locator('.jday [data-rk]').count() >= 1);

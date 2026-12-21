@@ -214,3 +214,17 @@ html:not(#s3) .mjv .pt.ptk .hafal{border:2px solid var(--gold)}
 .mjv .ptk-l i{width:10px;height:10px;border-radius:3px;background:var(--j-well);box-shadow:var(--j-well-sh)}
 .mjv .ptk-l i.ok{background:var(--j-g);box-shadow:none}
 .mjv .ptk-l i.hf{background:transparent;box-shadow:inset 0 0 0 2px var(--gold)}
+
+/* ---------- Roda tarikh (Tambah/Ubah rancangan), gaya iOS dalam Soft 3D ---------- */
+.rd{position:relative;display:grid;grid-template-columns:1fr 1.2fr 1.2fr;gap:6px;padding:14px 14px 10px;margin:0 0 8px;border-radius:24px;
+  background:var(--s3-raise);border:1px solid var(--s3-bd);box-shadow:var(--s3-hi),var(--s3-sh2)}
+.rd-p{position:absolute;left:14px;right:14px;top:54px;height:40px;border-radius:12px;background:var(--s3-well);box-shadow:var(--s3-well-sh);pointer-events:none}
+.rd-c{position:relative;display:flex;flex-direction:column;align-items:center;min-width:0}
+.rd-w{width:100%;height:120px;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none;padding:40px 0;box-sizing:border-box;outline:none;
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 34%,#000 66%,transparent);mask-image:linear-gradient(180deg,transparent,#000 34%,#000 66%,transparent)}
+.rd-w::-webkit-scrollbar{display:none}
+.rd-w:focus-visible{box-shadow:inset 0 0 0 2px var(--acc);border-radius:12px}
+.rd-w button{display:block;width:100%;height:40px;padding:0;border:0;background:none;font:inherit;font-size:19px;font-weight:600;color:var(--muted);scroll-snap-align:center;font-variant-numeric:tabular-nums;letter-spacing:.02em;cursor:pointer;transition:color .15s,transform .15s}
+.rd-w button.on{color:var(--ink);font-weight:750;transform:scale(1.06)}
+.rd-c small{margin-top:6px;font-size:11px;font-weight:650;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.rd-t{margin:4px 0 6px;text-align:center;font-size:14px;font-weight:650;color:var(--ink)}
