@@ -187,3 +187,9 @@ html[data-mode=light] body::before{background:radial-gradient(60% 34% at 92% -8%
 .rkj i{height:6px;border-radius:3px;background:var(--soft);overflow:hidden}.rkj em{display:block;height:100%;border-radius:3px;background:var(--pri)}
 .rkj b{font-weight:700;min-width:52px;text-align:right}
 .rkj li.z{color:var(--muted)}.rkj li.z b{font-weight:500}
+/* Juzuk malap: peratus ikut timeline */
+.mpc{display:flex;align-items:baseline;justify-content:space-between;margin:10px 0 8px}.mpc b{font-size:34px;font-weight:750;letter-spacing:-.02em}.mpc span{color:var(--muted);font-size:14px}
+.mpb{position:relative;height:10px;border-radius:5px;background:var(--soft)}.mpb em{display:block;height:100%;border-radius:5px;background:var(--gold)}
+.mpb i{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;border-radius:1px;background:var(--ink)}
+.mps{margin:10px 0 0;font-size:13.5px;color:var(--muted)}.mps b{color:var(--ink);font-weight:700}
+.mpm{margin:4px 0 0;font-size:12.5px;color:var(--muted)}
