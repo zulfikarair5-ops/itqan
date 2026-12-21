@@ -60,6 +60,8 @@ function rekodBaca(s,k,juz,ke,hi,iso){
 function langkau(s,hi,ya){gulung(s,hi);const u=s.ul;if(!u||u.d!==hi||u.baca>=u.ke)return false;if(ya)u.langkau=true;else delete u.langkau;return true}
 // Juzuk cerah yang habis diulang (termasuk yang dihabiskan melalui baki) dari tarikh a hingga b.
 const kiraUlang=(s,a,b)=>s.log.filter(l=>l.jenis==='ulang'&&l.habis&&l.d>=a&&l.d<=b).length;
+// Bilangan kali setiap juzuk cerah habis diulang dari tarikh a hingga b: {juz: kali}.
+const ulangJuz=(s,a,b)=>s.log.filter(l=>l.jenis==='ulang'&&l.habis&&l.d>=a&&l.d<=b).reduce((o,l)=>(o[l.juz]=(o[l.juz]||0)+1,o),{});
 // Muka surat hafalan baru juzuk malap dari tarikh a hingga b.
 // b = muka surat baru pertama bila rekod itu bermula dengan muka surat yang sudah dihafal.
 const jumlahBaru=(s,a,b)=>s.log.filter(l=>l.jenis==='baru'&&l.d>=a&&l.d<=b).reduce((t,l)=>t+l.ke-(l.b||l.dari)+1,0);
@@ -106,6 +108,10 @@ function hafal(s,d){
 const mingguIni=(s,d)=>{const m=isnin(d);return Array.from({length:7},(_,i)=>{const x=tambah(m,i);return {d:x,...(hafal(s,x)||{})}})};
 // Anggaran siap: Jumaat minggu yang meliputi muka surat terakhir.
 function anggarSiap(p){const L=p.minggu||[];if(!L.length)return null;const e=L[L.length-1],k=Math.max(0,Math.ceil((p.n-e.a+1)/e.p)-1);return tambah(e.m,k*7+4)}
+// Sasaran timeline: muka surat juzuk malap yang patut sudah dihafal hingga hujung hari d (ikut jadual mingguan dan hari yang diubah).
+function sasaran(s,d){const p=s.plan;if(!p||!(p.minggu||[]).length)return null;let x=0;
+  for(let e=p.minggu[0].m;e<=d;e=tambah(e,1)){const h=hafal(s,e);if(h&&h.ke)x=Math.max(x,h.ke)}
+  return Math.min(x,p.n)}
 // Susun atau ubah jadual mulai minggu m. Muka surat sebelum a dianggap sudah dihafal.
 function susun(s,m,a,p){
   const x=s.plan;if(!x)return;putus(s);m=isnin(m);
@@ -164,6 +170,6 @@ function bersih(o){
     s.log.push(e)});
   return s}
 
-const J={kosong,setN,gulung,rekodBaca,langkau,jumlahMs,kiraUlang,jumlahBaru,ulangPada,hari,beza,tambah,hk,isnin,hujung,RENTAK,julat,status,porsi,mula,rancang,susun,ubahHari,minggu,templat,hafal,mingguIni,anggarSiap,ulangan,seterusnya,hariIni,logHari,rekodBaru,rekodHafal,rekodBebas,batal,tandaDapat,buang,bersih};
+const J={kosong,setN,gulung,rekodBaca,langkau,jumlahMs,kiraUlang,ulangJuz,jumlahBaru,ulangPada,hari,beza,tambah,hk,isnin,hujung,RENTAK,julat,status,porsi,mula,rancang,susun,ubahHari,minggu,templat,hafal,mingguIni,anggarSiap,sasaran,ulangan,seterusnya,hariIni,logHari,rekodBaru,rekodHafal,rekodBebas,batal,tandaDapat,buang,bersih};
 if(typeof module!=='undefined'&&module.exports)module.exports=J;else root.Jadual=J;
 })(this);
