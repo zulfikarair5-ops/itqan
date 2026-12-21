@@ -203,3 +203,14 @@ html:not(#s3) .mjv .sect{font-size:12px;letter-spacing:.08em;margin:24px 4px 10p
 /* Ruang bawah supaya kandungan terakhir boleh di-scroll melepasi navigasi terapung */
 .mjv{padding-bottom:8px}
 .mjv .rst-s{margin-bottom:4px}
+
+/* Peta juzuk keseluruhan: padat, nombor sahaja (21 Dis 2026) */
+.mjv .ptk-s{margin:0 4px 10px;font-size:13.5px;color:var(--j-mut)}
+html:not(#s3) .mjv .pt.ptk{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:0 0 8px}
+html:not(#s3) .mjv .pt.ptk button{min-height:44px;padding:0;border-radius:12px}
+html:not(#s3) .mjv .pt.ptk b{font-size:15.5px;font-weight:700}
+html:not(#s3) .mjv .pt.ptk .hafal{border:2px solid var(--gold)}
+.mjv .ptk-l{margin:0 4px 4px}
+.mjv .ptk-l i{width:10px;height:10px;border-radius:3px;background:var(--j-well);box-shadow:var(--j-well-sh)}
+.mjv .ptk-l i.ok{background:var(--j-g);box-shadow:none}
+.mjv .ptk-l i.hf{background:transparent;box-shadow:inset 0 0 0 2px var(--gold)}
