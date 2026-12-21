@@ -249,3 +249,12 @@ html[data-mode=light] .wd i.ada{box-shadow:0 0 8px rgba(117,251,132,.9)}
 .kon .cal{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}.kon .cal i{aspect-ratio:1;border-radius:5px;background:var(--line)}
 .kon .cal i.ada{background:var(--acc)}.kon .cal i.lk{background:color-mix(in srgb,var(--acc) 35%,transparent)}
 .kon p{margin:10px 0 0;font-size:12.5px;color:var(--muted)}
+/* Jadual: Hari ini / Minggu ni / Bulan ni, rancangan khusus */
+.wk-t .t-k{background:#5b9dff}html[data-mode=light] .wk-t .t-k{background:#2f6fd6}
+.mp-l.jl{margin-top:10px}.mp-l.jl i{width:8px;height:8px;border-radius:50%;border:0}
+.mp-l.jl i.t-h{background:var(--acc)}.mp-l.jl i.t-u{background:var(--gold)}.mp-l.jl i.t-k{background:#5b9dff}html[data-mode=light] .mp-l.jl i.t-k{background:#2f6fd6}
+.bl{row-gap:2px}.bl .kh{padding:2px 0 4px}
+.bl-d{min-height:48px;padding:6px 0 4px}.bl-d b{font-size:15.5px}.bl-d.lalu b{opacity:.55}
+.bl-n{margin:0 0 6px}.bl-n b{font-size:16px}
+.rkd .wk-h{margin:12px 16px 0}.rkd .wk-h:first-child{margin-top:10px}.rkd .kos{margin:12px 16px;color:var(--muted);font-size:14px}
+.mp-k.cp-k.ok .cp-t i{background:#b3261e}.mp-k.cp-k.ok .cp-t em{color:#b3261e}
