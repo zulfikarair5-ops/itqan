@@ -421,13 +421,17 @@ function kadUtama(){
   const H=J.hariIni(s,hi()),L=tugas(H).filter(x=>!x.rehat),A=[],g=lamaTak();
   return `<section class="focus"><div class="fc-top"><span class="pill">${tkPenuh(hi())}</span><span class="fc-when">${H.tinggal?t('mjTinggal',H.tinggal):''}</span></div>
   ${g>1?`<p class="fc-g">${t('mjLama',g)}</p>`:''}
-  ${L.length?`<ul class="fl">${L.map(x=>`<li${x.siap?' class="ok"':''}><i aria-hidden="true">${x.siap?CK:''}</i><span><b>${x.tj}</b><small>${x.tag}${x.siap?' · '+t('mjSiap').toLowerCase():''}</small></span></li>`).join('')}</ul>`:`<b class="fc-t">${t(H.selesai.length?'mjHabis':'mjTiadaT')}</b>${A.length?`<p>${t('mjNext',A[0].j,tk(A[0].d))}</p>`:''}`}
+  ${L.length?`<ul class="fl">${L.map(x=>`<li${x.siap?' class="ok"':''}><i aria-hidden="true">${x.siap?CK:''}</i><span><b>${x.tj}</b>${x.siap?`<small>${t('mjSiap')}</small>`:''}</span></li>`).join('')}</ul>`:`<b class="fc-t">${t(H.selesai.length?'mjHabis':'mjTiadaT')}</b>${A.length?`<p>${t('mjNext',A[0].j,tk(A[0].d))}</p>`:''}`}
   <div class="fc-act"><button class="btn" data-go="murajaah">${t('mjBuka')}</button></div></section>`}
+// Kad hari berturut-turut di Utama (21 Dis 2026, permintaan pengguna): sama seperti di tab Jadual.
+function stkUtama(){if(!s.sedia)return '';const h=hi(),H=J.hariIni(s,h),L=tugas(H);
+  const kj=L.filter(x=>x.bar||x.siap&&x.k!=='susun'),f=H.tinggal&&kj.length?kj.reduce((m,x)=>m+(x.siap?1:x.bar[0]/x.bar[1]),0)/kj.length:null;
+  return stkHTML(h,f)}
 function lencana(){const b=document.querySelector('[data-tab-go=murajaah]');if(!b||!Q())return;const n=s.sedia?J.hariIni(s,hi()).tinggal:0;b.classList.toggle('ada',n>0);if(n)b.setAttribute('aria-label',`${t('tabMj')}, ${t('mjTinggal',n)}`);else b.removeAttribute('aria-label')}
 let hariAkhir=hi();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&hariAkhir!==hi()){hariAkhir=hi();kal=pilih=blM=blP=null;lencana();if(!dlg&&/^(#home|#murajaah|)$/.test(location.hash))c.render()}});
 addEventListener('hashchange',tutup);
-return {kadUtama,lencana,
+return {kadUtama,stkUtama,lencana,
   data:()=>{const o=JSON.parse(JSON.stringify(s));o.log.forEach(l=>{delete l.lama});return o},
   import(o){const b=J.bersih(o);if(!b||!b.sedia)return false;if(s.sedia&&!confirm(t('mjGantiImp')))return false;s=b;simpan();return true}};
 };

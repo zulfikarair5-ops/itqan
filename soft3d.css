@@ -135,3 +135,6 @@ background:var(--s3-card);border:1px solid var(--s3-bd);box-shadow:var(--s3-hi),
 .wg-a em{font-style:normal;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:19px;font-weight:700;line-height:1;background:var(--s3-btn);color:var(--onbtn);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 3px 8px -3px rgba(0,0,0,.45)}
 .wg b{font-size:16.5px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
 .wg small{font-size:12.5px;color:var(--muted);line-height:1.3}
+/* Utama: kad hari berturut-turut di atas jadual; senarai tugas tanpa label jenis */
+.app .hm-head+.stk{margin:0 0 6px}
+ul.fl li{align-items:center}ul.fl i{margin-top:0}
