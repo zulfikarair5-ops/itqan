@@ -450,6 +450,29 @@ test('skrin app', { skip: !chromium && 'Playwright tiada' }, async t => {
     await c.close();
   });
 
+  await t.test('Fail sandaran berniat jahat: HTML dalam id atau medan lain tidak masuk ke skrin, nombor ayat pelik ditolak', async () => {
+    const html = x => `"><meta http-equiv="refresh" content="0;url=/jahat"><a class="palsu" href="/jahat">${x}</a>`;
+    const nota = (id, o) => ({ id, surah: 2, ayah: 102, kategori: 'Perkataan', perkataan: '', ulangan: [], dibuat: '2026-12-01T00:00:00Z', ...o });
+    const semak = async p => { await p.waitForTimeout(400); A.equal(new URL(p.url()).pathname, '/'); A.equal(await p.locator('.palsu').count(), 0); };
+    // Diimport melalui skrin Catatan.
+    let { c, p, ralat } = await buka();
+    await tab(p, 'library');
+    await p.setInputFiles('#im', { name: 's.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ nota: [
+      nota('baik-1'), nota(html('id')), nota('b', { kategori: html('k'), perkataan: html('p'), lain: html('l'), dibuat: html('d'), dikemaskini: html('e') }),
+      nota('c', { ayah: 1.5 }), nota('d', { surah: 1.5 }), null] })) });
+    await semak(p);
+    const ids = await p.evaluate(() => JSON.parse(localStorage.getItem('itqan.notes')).map(n => n.id));
+    A.equal(ids.length, 3); A.ok(ids.includes('baik-1')); ids.forEach(i => A.match(i, /^[\w-]{1,40}$/));
+    await p.locator('[data-open]').first().click(); await semak(p);
+    A.deepEqual(ralat, []); await c.close();
+    // Sudah tersimpan dalam telefon sebelum pembetulan ini: masih boleh dibuka dan diarkib.
+    ({ c, p, ralat } = await buka('light', { 'itqan.notes': [nota(html('id'), { ulangan: [0, 0, 0, 0, 0] })] }));
+    await tab(p, 'library'); await semak(p);
+    await p.locator('[data-open]').first().click(); await semak(p);
+    A.equal(await p.locator('#nd-back').count(), 1);
+    A.deepEqual(ralat, []); await c.close();
+  });
+
   await t.test('Catatan: skrin dilukis', async () => {
     const { c, p, ralat } = await buka();
     await tab(p, 'library');
