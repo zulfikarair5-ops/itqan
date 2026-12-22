@@ -17,7 +17,7 @@ App murajaah peribadi, disalin daripada [Shafawi](https://github.com/zulfikarair
 
 - Juzuk cerah (sudah dapat) diulang ikut turutan, sejuzuk sehari. Juzuk hari ini ditetapkan bila app dibuka pada hari itu; hari app tidak dibuka tidak dikira.
 - Ulangan direkod ikut muka surat dengan pengukur bar (slide hingga muka surat terakhir). Tiada penilaian lancar / belum lancar.
-- Muka surat yang belum diulang pada hari itu menjadi tunggakan esok, di samping juzuk seterusnya. Tunggakan juzuk yang sama digabung.
+- Muka surat yang belum diulang pada hari itu menjadi tunggakan esok, di samping juzuk seterusnya, termasuk bila hari itu dilangkau. Tunggakan juzuk yang sama digabung. Jika juzuk yang sama ada sebagai baki dan tugas hari ini, satu bacaan yang meliputi kedua-duanya menutup kedua-duanya.
 - Hari berturut-turut: hari dikira jika ada sebarang rekod atau hari itu dilangkau ("Langkau hari ni"). Hari ini yang belum direkod tidak memutuskan kiraan. Kad kecil di Jadual, kad Konsistensi (30 hari) di Rekod.
 - Statistik (tab Kalendar): jumlah muka surat diulang minggu ini, bulan ini, dan purata sehari 30 hari lepas.
 - Juzuk yang sedang dihafal masuk giliran sebagai separuh pertama sebaik separuh itu siap.
@@ -25,7 +25,8 @@ App murajaah peribadi, disalin daripada [Shafawi](https://github.com/zulfikarair
   - **2 minggu (10 ms seminggu):** Isn–Sel ms 1–5, Rab–Kha ms 6–10, Jum ms 1–10, Sab & Ahd ulang. Minggu kedua: 11–15, 16–20, Jum 11–20, Sab 1–10, Ahd 11–20.
   - **4 minggu (5 ms seminggu):** satu muka surat baru sehari Isn–Jum; Sab & Ahd ulang semua yang sudah dihafal (1–5, 1–10, 1–15, 1–20).
 - Setiap hari boleh diubah sendiri (muka surat lain atau tiada hafalan). Jadual boleh disusun semula mulai minggu ini atau minggu depan; muka surat sebelum titik mula dianggap sudah dihafal.
-- Tekan Siap: muka surat yang belum pernah dihafal direkod sebagai hafalan baru, selainnya sebagai ulangan juzuk semasa.
+- Hanya muka surat yang direkod dikira dihafal. Yang tertinggal kekal belum; ia diulang dalam jadual minggu itu, dan jika masih belum direkod selepas jadual habis, ia jadi tugas sehingga juzuk lengkap.
+- Rekod: muka surat yang belum pernah dihafal direkod sebagai hafalan baru, selainnya sebagai ulangan juzuk semasa.
 
 ## Jalankan
 
@@ -40,7 +41,7 @@ Naikkan `VERSION` dalam `sw.js` setiap kali fail app berubah.
 
 ## Storan
 
-Semua rekod dalam `localStorage` dengan awalan `itqan.`, dalam telefon sahaja. Cache luar talian berawalan `itqan-`.
+Semua rekod dalam `localStorage` dengan awalan `itqan.`, dalam telefon sahaja. Cache luar talian berawalan `itqan-`; fon mushaf dalam `itqan-mushaf` kekal merentas versi.
 
 ## Sumber data dan lesen
 

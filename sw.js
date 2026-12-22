@@ -1,5 +1,8 @@
 // Itqan service worker: keeps the app and the mushaf data available offline.
-const VERSION = 'itqan-v31';
+const VERSION = 'itqan-v32';
+// Fon mushaf (setiap muka surat dan bingkai surah) disimpan berasingan supaya tidak terpadam bila VERSION naik.
+const FON = 'itqan-mushaf';
+const fonMushaf = url => url.host === 'cdn.jsdelivr.net' || url.pathname.includes('/data/qcf1/');
 const SHELL = ['./', 'index.html', 'awal.js', 'pengaman.js', 'styles.css', 'tema.css', 'soft3d.css', 'jadual.css', 'jadual.js', 'murajaah.js', 'app.js', 'manifest.webmanifest',
   'data/quran.json', 'data/mushaf.json', 'data/hafs.ttf', 'fon/amiri-700-arab.woff2', 'fon/amiri-700-latin.woff2', 'icons/icon.svg', 'icons/apple-touch-icon.png',
   'icons/icon-192.png', 'icons/icon-512.png'];
@@ -10,9 +13,18 @@ self.addEventListener('install', e => {
 
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
-    .then(keys => Promise.all(keys.filter(k => k.startsWith('itqan-') && k !== VERSION).map(k => caches.delete(k))))
+    .then(keys => Promise.all(keys.filter(k => k.startsWith('itqan-') && k !== VERSION && k !== FON)
+      .map(k => pindahFon(k).catch(() => {}).then(() => caches.delete(k)))))
     .then(() => self.clients.claim()));
 });
+
+// Versi lama menyimpan fon mushaf dalam cache versi: pindahkan dahulu supaya tidak perlu dimuat turun semula.
+async function pindahFon(k) {
+  const lama = await caches.open(k), baru = await caches.open(FON);
+  for (const req of await lama.keys()) {
+    if (fonMushaf(new URL(req.url)) && !await baru.match(req)) await baru.put(req, await lama.match(req));
+  }
+}
 
 self.addEventListener('fetch', e => {
   const req = e.request;
@@ -40,7 +52,7 @@ async function pulih() {
 function store(req, res) {
   if (res && (res.ok || res.type === 'opaque')) {
     const copy = res.clone();
-    caches.open(VERSION).then(c => c.put(req, copy));
+    caches.open(fonMushaf(new URL(req.url)) ? FON : VERSION).then(c => c.put(req, copy));
   }
   return res;
 }
