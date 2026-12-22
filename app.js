@@ -701,8 +701,7 @@ const TABOF={home:'home',ringkasan:'uji',mod:'uji',soalan:'uji',surah:'uji',teka
 function markTab(r){const t=dari&&(r==='nota'||r==='notad')?dari.r:TABOF[r]||'home';document.querySelectorAll('[data-tab-go]').forEach(b=>b.dataset.tabGo===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
 // Ciri murajaah (jadual.js + murajaah.js) disambung di sini sahaja.
 // Hujung ayat (k perkataan terakhir) dengan nombor ayat, sebagai pembuka untuk menyambung ayat seterusnya.
-const ayHujung=(gi,k)=>{const [a,b]=rng(gi),m=Math.max(a,b+1-k);return (m>a?'… ':'')+esc(Q.w.slice(m,b+1).join(' '))+' <span class="am">۝'+AD(ayNo(gi))+'</span>'};
-const MJ=window.Murajaah({ayText,ayHujung,semuaNota:()=>notes,
+const MJ=window.Murajaah({ayText,semuaNota:()=>notes,
  // Keputusan latihan ayat lemah: "dapat" menanda satu ulangan; lima ulangan lengkap = Arkib, sama seperti di halaman catatan.
  latihNota:(L,v)=>{const d=ymd(new Date());L.forEach(n=>{n.latih={d,v:v?1:0};if(v){const i=n.ulangan.findIndex(x=>!x);if(i>=0)n.ulangan[i]=1;if(n.ulangan.every(Boolean)&&!n.arkib)setArk(n,true)}});save()},
  ayHead,showPage,surOf,ayNo,KAT,
