@@ -149,7 +149,8 @@ button.lg.hd{width:100%;background:none;border:0;border-top:1px solid var(--line
 .wk-d small{font-size:11.5px;color:var(--muted);font-weight:600}.wk-d b{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
 .wk-d.kini b{color:var(--acc)}.wk-d[aria-pressed=true]{background:var(--accs);border-color:var(--g-bd)}
 .wk-t{display:flex;gap:3px;height:12px;align-items:center}.wk-t i{width:6px;height:6px;border-radius:50%;display:block}
-.wk-t .t-h{background:var(--acc)}.wk-t .t-u{background:var(--gold)}.wk-t .t-ok{width:12px;height:12px;color:var(--acc);display:flex}.wk-t .t-ok svg{width:12px;height:12px}
+/* Emas = hafalan (juzuk malap), hijau = ulangan (juzuk cerah), sama seperti kad tugas dan peta. */
+.wk-t .t-h{background:var(--gold)}.wk-t .t-u{background:var(--acc)}.wk-t .t-ok{width:12px;height:12px;color:var(--acc);display:flex}.wk-t .t-ok svg{width:12px;height:12px}
 .wk-x{margin-top:8px;border-top:1px solid var(--line)}.wk-h{margin:10px 6px 2px;font-size:13px;font-weight:700;color:var(--muted)}
 .wk-x .lg{padding:10px 6px}.wk-x .lg small{display:block;font-size:12px;color:var(--muted);font-weight:600}.wk-x .lg b{font-size:15.5px}
 .wk-x .lg:first-of-type{border-top:0}.wk-x .kos{margin:8px 6px 6px;color:var(--muted);font-size:14px}
@@ -252,7 +253,7 @@ html[data-mode=light] .wd i.ada{box-shadow:0 0 8px rgba(117,251,132,.9)}
 /* Jadual: Hari ini / Minggu ni / Bulan ni, rancangan khusus */
 .wk-t .t-k{background:#5b9dff}html[data-mode=light] .wk-t .t-k{background:#2f6fd6}
 .mp-l.jl{margin-top:10px}.mp-l.jl i{width:8px;height:8px;border-radius:50%;border:0}
-.mp-l.jl i.t-h{background:var(--acc)}.mp-l.jl i.t-u{background:var(--gold)}.mp-l.jl i.t-k{background:#5b9dff}html[data-mode=light] .mp-l.jl i.t-k{background:#2f6fd6}
+.mp-l.jl i.t-h{background:var(--gold)}.mp-l.jl i.t-u{background:var(--acc)}.mp-l.jl i.t-k{background:#5b9dff}html[data-mode=light] .mp-l.jl i.t-k{background:#2f6fd6}
 .bl{row-gap:2px}.bl .kh{padding:2px 0 4px}
 .bl-d{min-height:48px;padding:6px 0 4px}.bl-d b{font-size:15.5px}.bl-d.lalu b{opacity:.55}
 .bl-n{margin:0 0 6px}.bl-n b{font-size:16px}
