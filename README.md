@@ -18,6 +18,7 @@ App murajaah peribadi, disalin daripada [Shafawi](https://github.com/zulfikarair
 - Juzuk cerah (sudah dapat) diulang ikut turutan, sejuzuk sehari. Juzuk hari ini ditetapkan bila app dibuka pada hari itu; hari app tidak dibuka tidak dikira.
 - Ulangan direkod ikut muka surat dengan pengukur bar (slide hingga muka surat terakhir). Tiada penilaian lancar / belum lancar.
 - Muka surat yang belum diulang pada hari itu menjadi tunggakan esok, di samping juzuk seterusnya, termasuk bila hari itu dilangkau. Tunggakan juzuk yang sama digabung. Jika juzuk yang sama ada sebagai baki dan tugas hari ini, satu bacaan yang meliputi kedua-duanya menutup kedua-duanya.
+- Tanda kesalahan (dari helaian Rekod, selepas membaca mushaf sendiri): pilih muka surat, tekan ayat dalam senarai atau atas muka surat, simpan sekali gus. Setiap satu jadi catatan biasa; kategori asal Perkataan.
 - Hari berturut-turut: hari dikira jika ada sebarang rekod atau hari itu dilangkau ("Langkau hari ini"). Hari ini yang belum direkod tidak memutuskan kiraan. Kad kecil di Jadual, kad Konsistensi (30 hari) di Rekod.
 - Statistik (tab Kalendar): jumlah muka surat diulang minggu ini, bulan ini, dan purata sehari 30 hari lepas.
 - Juzuk yang sedang dihafal masuk giliran sebagai separuh pertama sebaik separuh itu siap.

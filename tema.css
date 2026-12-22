@@ -280,3 +280,4 @@ html:not(#s3) .tk-s{grid-template-columns:1fr 1fr;margin:0 0 12px}
 .tk-f{position:sticky;bottom:0;margin:12px -18px 0;padding:12px 18px 4px;background:var(--bg1)}
 .tk-f #tk-k>b{display:block;margin:0 0 8px;font-size:14px}.tk-f .tk-c{padding:0 0 10px}
 .tk-m span[data-g]{cursor:pointer}.tk-m .slh{color:var(--bad)!important}
+.tk-f p{margin:0 0 10px;font-size:14px;font-weight:600;color:var(--bad)}.tk-f p:empty{display:none}
