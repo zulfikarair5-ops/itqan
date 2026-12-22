@@ -99,7 +99,9 @@ function helai(tajuk,isi){tutup();dlg=document.createElement('dialog');dlg.class
   document.body.appendChild(dlg);const d=dlg;d.querySelector('.hl-x').onclick=tutup;d.onclick=e=>{if(e.target===d)tutup()};d.oncancel=e=>{e.preventDefault();tutup()};d.showModal();return d}
 // Dua catatan pada ayat yang sama dikira satu ayat lemah.
 const nAyat=L=>new Set(L.map(n=>n.surah+':'+n.ayah)).size;
-function notaHTML(L){return L.length?`<div class="sect">${t('mjLemahN',nAyat(L))}</div><div class="group">${L.slice(0,12).map(n=>`<button class="dn" data-nota="${esc(n.id)}"><span><b>${esc(c.sName(n.surah))} : ${n.ayah}</b><small class="dn-s" dir="auto">${esc(n.perkataan||c.katName(n.kategori))}</small></span><em class="chev" aria-hidden="true">›</em></button>`).join('')}</div>`:''}
+// Tiga perkataan pertama ayat, supaya ayat dikenali tanpa membuka catatan.
+const awalAyat=n=>`<span class="aw dn-a" dir="rtl" lang="ar">${c.ayHead(c.gIdx(n.surah,n.ayah),3)}</span>`;
+function notaHTML(L){return L.length?`<div class="sect">${t('mjLemahN',nAyat(L))}</div><div class="group">${L.slice(0,12).map(n=>`<button class="dn" data-nota="${esc(n.id)}"><span><b>${esc(c.sName(n.surah))} : ${n.ayah}</b>${awalAyat(n)}<small class="dn-s" dir="auto">${esc(n.perkataan||c.katName(n.kategori))}</small></span><em class="chev" aria-hidden="true">›</em></button>`).join('')}</div>`:''}
 // balik: fungsi untuk buka semula helai ini bila pengguna tekan kembali dari catatan.
 const kembali=f=>({r:'murajaah',l:t('tabMj'),f});
 function ikatNota(d,balik){d.querySelectorAll('[data-nota]').forEach(b=>b.onclick=()=>{const id=b.dataset.nota;tutup();c.bukaNota(id,balik&&kembali(balik))})}
@@ -535,7 +537,7 @@ function cerahHTML(){
 function hCerah(j,p){
   const L=lemah(j,p,p);
   const d=helai(`${t('juzN',j)} · ${t('ms',p,p)}`,`<p class="sub">${mush(j,p,p)} · ${esc(surah(j,p,p))} · ${t('mjSalahN',L.length)}</p>
-    ${L.length?`<div class="group">${L.map(n=>`<button class="dn" data-nota="${esc(n.id)}"><span><b>${esc(c.sName(n.surah))} : ${n.ayah} · ${esc(c.katName(n.kategori))}</b><small class="dn-s" dir="auto">${esc(n.perkataan||'')}</small></span><em class="chev" aria-hidden="true">›</em></button>`).join('')}</div>`:`<p class="kos">${t('mjTiadaSalah')}</p>`}
+    ${L.length?`<div class="group">${L.map(n=>`<button class="dn" data-nota="${esc(n.id)}"><span><b>${esc(c.sName(n.surah))} : ${n.ayah} · ${esc(c.katName(n.kategori))}</b>${awalAyat(n)}<small class="dn-s" dir="auto">${esc(n.perkataan||'')}</small></span><em class="chev" aria-hidden="true">›</em></button>`).join('')}</div>`:`<p class="kos">${t('mjTiadaSalah')}</p>`}
     <button class="btn ghost" id="hl-c" style="margin-top:14px">${t('mjTambahC')}</button>`);
   ikatNota(d,()=>hCerah(j,p));
   d.querySelector('#hl-c').onclick=()=>{tutup();c.tambahNota(p0(j)+p-1,kembali(()=>hCerah(j,p)))}}
