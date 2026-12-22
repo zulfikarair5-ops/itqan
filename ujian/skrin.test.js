@@ -231,6 +231,40 @@ test('skrin app', { skip: !chromium && 'Playwright tiada' }, async t => {
     await c.close();
   });
 
+  await t.test('Langkau kekal selepas app dibuka semula; hafalan tertinggal tidak hijau dalam Peta', async () => {
+    const isn = (() => { const d = new Date(); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d.toLocaleDateString('sv'); })();
+    const mj = { v: 3, sedia: true, plan: { juz: 5, n: 20, siap: 2, ms: [1, 3], minggu: [{ m: isn, a: 1, p: 5 }], ubah: {} }, gilir: [1, 2, 3], ul: null, tunggak: [], akhir: {}, log: [], lk: [] };
+    const { c, p, ralat } = await buka('light');
+    await p.evaluate(x => localStorage.setItem('itqan.mj', JSON.stringify(x)), mj);
+    const semula = async () => { await p.reload(); await p.waitForSelector('#view .loading', { state: 'detached' }); await tab(p, 'murajaah'); };
+    await semula();
+    await p.locator('.tj [data-lk]').click(); await p.waitForTimeout(300);
+    A.match(await p.locator('.tjd.lk').innerText(), /Esok jadi baki, bersama juzuk seterusnya/);
+    await semula();
+    A.equal(await p.locator('.tjd.lk').count(), 1, 'langkau hilang selepas dibuka semula');
+    await p.locator('.mjs button', { hasText: 'Peta juzuk' }).click(); await p.waitForTimeout(300);
+    A.match(await teks(p), /2 daripada 20 muka surat sudah dihafal/);
+    A.deepEqual(await p.locator('[data-mpk].ok').evaluateAll(L => L.map(x => +x.dataset.mpk)), [1, 3]);
+    A.deepEqual(ralat, []);
+    await c.close();
+  });
+
+  await t.test('Fon mushaf kekal bila versi app naik', async () => {
+    const c = await b.newContext(), p = await c.newPage();
+    await p.goto(URL0 + 'manifest.webmanifest');
+    // Cache versi lama yang mengandungi satu fon muka surat dan satu fail app.
+    const hasil = await p.evaluate(async () => {
+      const f = 'data/qcf1/QCF_P001.woff2', l = await caches.open('itqan-v0');
+      await l.add(f); await l.add('app.js');
+      const r = await navigator.serviceWorker.register('sw.js');
+      const w = r.installing || r.waiting || r.active;
+      if (w.state !== 'activated') await new Promise(ok => w.addEventListener('statechange', () => w.state === 'activated' && ok()));
+      return { lama: await caches.has('itqan-v0'), fon: (await (await caches.open('itqan-mushaf')).keys()).map(x => new URL(x.url).pathname) };
+    });
+    A.deepEqual(hasil, { lama: false, fon: ['/data/qcf1/QCF_P001.woff2'] });
+    await c.close();
+  });
+
   await t.test('Catatan: skrin dilukis', async () => {
     const { c, p, ralat } = await buka();
     await tab(p, 'library');
