@@ -621,7 +621,7 @@ function fMatch(n){
     else{if(!k)return false;const d=new Date();d.setDate(d.getDate()-(F.d==='today'?0:+F.d-1));if(k<ymd(d.toISOString()))return false}}
   return true}
 const noteCard=(n,sub)=>{const gi=gIdx(n.surah,n.ayah),uc=n.ulangan.filter(Boolean).length;
-  return `<div class="note${n.arkib?' ark':''}"><div class="nrow"><button class="open" data-open="${n.id}"><i class="star jz"><small>${t('juz')}</small>${juzOf(Q.as[gi])}</i><span class="t"><b>${esc(sName(n.surah))} : ${n.ayah}</b><span class="aw" lang="ar">${ayHead(gi)}</span><span class="kl"><em class="kat">${esc(katName(n.kategori))}</em><em class="dt">${esc(sub)}</em></span><span class="ub" aria-label="${t('revOf5',uc)}">${n.ulangan.map(u=>`<i${u?' class="on"':''}></i>`).join('')}<em>${uc}/5</em></span></span></button><label class="ck" aria-label="${n.arkib?t('unArk'):t('markDone')}"><input type="checkbox" class="rk" data-done="${n.id}"${n.arkib?' checked':''}></label></div></div>`};
+  return `<div class="note${n.arkib?' ark':''}"><div class="nrow"><button class="open" data-open="${esc(n.id)}"><i class="star jz"><small>${t('juz')}</small>${juzOf(Q.as[gi])}</i><span class="t"><b>${esc(sName(n.surah))} : ${n.ayah}</b><span class="aw" lang="ar">${ayHead(gi)}</span><span class="kl"><em class="kat">${esc(katName(n.kategori))}</em><em class="dt">${esc(sub)}</em></span><span class="ub" aria-label="${t('revOf5',uc)}">${n.ulangan.map(u=>`<i${u?' class="on"':''}></i>`).join('')}<em>${uc}/5</em></span></span></button><label class="ck" aria-label="${n.arkib?t('unArk'):t('markDone')}"><input type="checkbox" class="rk" data-done="${esc(n.id)}"${n.arkib?' checked':''}></label></div></div>`};
 function bindOpen(){V.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{openNote=b.dataset.open;editing=false;ndView=0;go('notad')})}
 
 R.library=()=>{
@@ -681,9 +681,11 @@ function impSesi(L){if(!Array.isArray(L))return;const N=(x,a,b)=>Number.isIntege
     hist.push({t:new Date(h.t).toISOString(),cfg:d,key:cfgKey(d),n:h.n,s:N(h.s,0,h.n)?h.s:0,p:N(h.p,0,h.n)?h.p:0,pts:h.pts,max:h.n*2})});
   hist.sort((a,b)=>a.t<b.t?-1:1);hist=hist.slice(-300);store.set('sesi',hist)}
 function importNotes(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();
-  r.onload=()=>{try{const j=JSON.parse(r.result);const arr=Array.isArray(j)?j:j.nota;if(!Array.isArray(arr))throw 0;let add=0;
-    arr.forEach(n=>{if(!n||!(n.surah>=1&&n.surah<=114)||!(n.ayah>=1&&n.ayah<=Q.s[n.surah-1][2]))return;const id=String(n.id||Math.random().toString(36).slice(2));
-      if(notes.some(x=>x.id===id))return;notes.push(fixKat({id,surah:+n.surah,ayah:+n.ayah,kategori:String(n.kategori||''),lain:String(n.lain||''),perkataan:String(n.perkataan||''),ulangan:(Array.isArray(n.ulangan)?n.ulangan:[]).concat([0,0,0,0,0]).slice(0,5).map(x=>x?1:0),selesai:!!n.selesai,dibuat:String(n.dibuat||''),...(n.dikemaskini?{dikemaskini:String(n.dikemaskini)}:{}),...(n.arkib?{arkib:true,diarkib:String(n.diarkib||'')}:{}),...(n.latih&&/^\d{4}-\d{2}-\d{2}$/.test(n.latih.d)?{latih:{d:n.latih.d,v:n.latih.v?1:0}}:{})}));add++});
+  r.onload=()=>{try{const j=JSON.parse(r.result);const arr=Array.isArray(j)?j:j.nota;if(!Array.isArray(arr))throw 0;let add=0;const N=(x,b)=>Number.isInteger(x)&&x>=1&&x<=b;
+    arr.forEach(n=>{if(!n)return;const su=Number(n.surah),ay=Number(n.ayah);if(!N(su,114)||!N(ay,Q.s[su-1][2]))return;
+      // Fail sandaran boleh datang daripada orang lain: id yang bukan huruf/nombor biasa diganti, supaya tiada HTML boleh masuk melaluinya.
+      const id=/^[\w-]{1,40}$/.test(String(n.id||''))?String(n.id):'i'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+      if(notes.some(x=>x.id===id))return;notes.push(fixKat({id,surah:su,ayah:ay,kategori:String(n.kategori||''),lain:String(n.lain||''),perkataan:String(n.perkataan||''),ulangan:(Array.isArray(n.ulangan)?n.ulangan:[]).concat([0,0,0,0,0]).slice(0,5).map(x=>x?1:0),selesai:!!n.selesai,dibuat:String(n.dibuat||''),...(n.dikemaskini?{dikemaskini:String(n.dikemaskini)}:{}),...(n.arkib?{arkib:true,diarkib:String(n.diarkib||'')}:{}),...(n.latih&&/^\d{4}-\d{2}-\d{2}$/.test(n.latih.d)?{latih:{d:n.latih.d,v:n.latih.v?1:0}}:{})}));add++});
     impSesi(j.sesi);if(j.murajaah)MJ.import(j.murajaah);save();toast(t('imported',add));R.library()}catch(_){toast(t('badFile'))}};r.readAsText(f)}
 
 function toast(m){let t=document.querySelector('.toast');if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,2000)}
