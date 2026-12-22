@@ -66,6 +66,7 @@ html[data-mode=light] .mode[aria-pressed=true] .star{color:#fff}html[data-mode=l
 .lr.r1{background:var(--accs);color:var(--acc)}.lr.r0{color:var(--bad)}
 .kos{margin:0;padding:16px;color:var(--muted);font-size:14px}
 .dn-s{display:block;font-size:13px;color:var(--muted)}
+.dn>span{min-width:0}.dn .dn-a{display:block;font-family:Hafs,serif;direction:rtl;text-align:left;font-size:20px;line-height:1.7;color:color-mix(in srgb,var(--ink) 82%,transparent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* grid 30 juzuk */
 .pt{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:4px 0 14px}

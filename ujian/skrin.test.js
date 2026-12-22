@@ -268,6 +268,23 @@ test('skrin app', { skip: !chromium && 'Playwright tiada' }, async t => {
     await c.close();
   });
 
+  await t.test('Senarai ayat lemah menunjukkan tiga perkataan pertama ayat', async () => {
+    const mj = { v: 3, sedia: true, plan: null, gilir: [3, 4], ul: { d: hari(), juz: 3, dari: 6, ke: 20, baca: 0 }, tunggak: [], akhir: {}, log: [], lk: [] };
+    const nota = { id: 'a', surah: 2, ayah: 275, kategori: 'Kepala muka surat', lain: '', perkataan: '', ulangan: [0, 0, 0, 0, 0], selesai: false, dibuat: new Date().toISOString() };
+    const { c, p, ralat } = await buka('dark', { 'itqan.mj': mj, 'itqan.notes': [nota] });
+    await tab(p, 'murajaah');
+    const awal = async () => (await p.locator('dialog.hl .dn-a').innerText()).normalize('NFD').replace(/[^\u0621-\u064A\u0671 ]/g, '');
+    await p.locator('.tj').getByText('Rekod', { exact: true }).click(); await p.waitForTimeout(400);
+    A.equal(await awal(), 'ٱلذين يأكلون ٱلربوا'.normalize('NFD').replace(/[^\u0621-\u064A\u0671 ]/g, ''));
+    if (process.env.GAMBAR) await p.screenshot({ path: process.env.GAMBAR });
+    await p.locator('dialog.hl .hl-x').click();
+    await p.locator('.seg button', { hasText: 'Peta juzuk' }).first().click();
+    await p.locator('[data-cp="6"]').click(); await p.waitForTimeout(300);
+    A.equal((await awal()).split(' ').length, 3);
+    A.deepEqual(ralat, []);
+    await c.close();
+  });
+
   await t.test('Tanda kesalahan: dua paparan, amaran sebelum buang, disimpan ke Catatan', async () => {
     const hari = new Date().toLocaleDateString('sv');
     const mj = { v: 3, sedia: true, plan: null, gilir: [3, 4], ul: { d: hari, juz: 3, dari: 1, ke: 20, baca: 0 }, tunggak: [], akhir: {}, log: [], lk: [] };
