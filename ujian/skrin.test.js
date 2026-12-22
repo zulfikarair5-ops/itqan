@@ -249,6 +249,23 @@ test('skrin app', { skip: !chromium && 'Playwright tiada' }, async t => {
     await c.close();
   });
 
+  await t.test('Emas = hafalan, hijau = ulangan; dua catatan pada ayat sama = satu ayat lemah; istilah Catatan sahaja', async () => {
+    const hari = new Date().toLocaleDateString('sv');
+    const mj = { v: 3, sedia: true, plan: null, gilir: [3, 4], ul: { d: hari, juz: 3, dari: 1, ke: 20, baca: 0 }, tunggak: [], akhir: {}, log: [], lk: [] };
+    const nota = (id, ayah) => ({ id, surah: 2, ayah, kategori: 'Perkataan', lain: '', perkataan: id, ulangan: [0, 0, 0, 0, 0], selesai: false, dibuat: new Date().toISOString() });
+    const { c, p } = await buka('light');
+    await p.evaluate(([m, n]) => { localStorage.setItem('itqan.mj', JSON.stringify(m)); localStorage.setItem('itqan.notes', JSON.stringify(n)); }, [mj, [nota('a', 255), nota('b', 255), nota('c', 256)]]);
+    await p.reload(); await p.waitForSelector('#view .loading', { state: 'detached' }); await tab(p, 'murajaah');
+    A.match(await p.locator('.tj').first().innerText(), /2 ayat lemah/);
+    await p.click('[data-jp=bl]'); await p.waitForTimeout(300);
+    const rgb = k => p.locator('.jleg i.' + k).evaluate(e => getComputedStyle(e).backgroundColor.match(/\d+/g).map(Number));
+    const [h, u] = [await rgb('t-h'), await rgb('t-u')];
+    A.ok(h[0] > h[1], 'hafalan patut emas'); A.ok(u[1] > u[0], 'ulangan patut hijau');
+    await tab(p, 'library');
+    A.doesNotMatch(await teks(p), /\bnota\b/i);
+    await c.close();
+  });
+
   await t.test('Fon mushaf kekal bila versi app naik', async () => {
     const c = await b.newContext(), p = await c.newPage();
     await p.goto(URL0 + 'manifest.webmanifest');

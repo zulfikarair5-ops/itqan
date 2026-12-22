@@ -6,14 +6,12 @@
 /* ---------- Token ---------- */
 .mjv{
 --j-card:#F8FAF8;--j-elev:#FFFFFF;--j-ink:#14291F;--j-mut:#586B61;--j-g:#55EC78;--j-dg:#17382B;--j-sg:#DDF3E3;--j-bd:#D7E0D9;
---j-amb:#A86412;--j-amb-bg:#FBEFD9;--j-blu:#4C86E8;--j-well:#E3EAE5;
+--j-amb:#8A5208;--j-amb-bg:#FBEFD9;--j-blu:#4C86E8;--j-well:#E3EAE5;
 --j-card-bd:rgba(255,255,255,.75);
 --j-sh:0 6px 18px rgba(25,50,35,.06),0 2px 5px rgba(25,50,35,.04);
 --j-hi:inset 0 1px 0 rgba(255,255,255,.9);
 --j-well-sh:inset 0 1.5px 3px rgba(20,41,31,.09),inset 0 -1px 0 rgba(255,255,255,.7);
---j-btn:linear-gradient(180deg,#79F88B 0%,#55EC78 100%);--j-onbtn:#102719;
---j-btn-sh:inset 0 1px 0 rgba(255,255,255,.55),0 3px 0 #32B950,0 6px 12px rgba(35,170,75,.18);
---j-btn-dn:inset 0 1px 0 rgba(255,255,255,.4),0 1px 0 #32B950;
+--j-onbtn:#102719;
 --j-chip:#17382B;--j-chip-ink:#F2FBF4;
 --j-done:#F1F6F2;
 --j-t:180ms cubic-bezier(.2,.8,.2,1)}
@@ -24,8 +22,6 @@
 --j-sh:0 1px 2px rgba(0,0,0,.45),0 10px 24px -10px rgba(0,0,0,.65);
 --j-hi:inset 0 1px 0 rgba(255,255,255,.05);
 --j-well-sh:inset 0 2px 4px rgba(0,0,0,.45),inset 0 -1px 0 rgba(255,255,255,.035);
---j-btn-sh:inset 0 1px 0 rgba(255,255,255,.5),0 3px 0 #2A9A45,0 8px 16px -4px rgba(0,0,0,.55);
---j-btn-dn:inset 0 1px 0 rgba(255,255,255,.35),0 1px 0 #2A9A45;
 --j-chip:#2B5A3D;--j-chip-ink:#EFFFF2;
 --j-done:rgba(255,255,255,.025)}
 
@@ -35,7 +31,7 @@ html:not(#s3) .mjv>h1{font-size:30px;line-height:1.1;letter-spacing:-.03em;margi
 
 /* ---------- Segmen utama: alur tenggelam, tab aktif timbul ---------- */
 html:not(#s3) .mjv .mjs{margin:0 0 16px;padding:4px;border-radius:18px;background:var(--j-well);border:0;box-shadow:var(--j-well-sh)}
-html:not(#s3) .mjv .mjs button{height:40px;border-radius:14px;font-size:14px;color:var(--j-mut)}
+html:not(#s3) .mjv .mjs button{height:44px;border-radius:14px;font-size:14px;color:var(--j-mut)}
 html:not(#s3) .mjv .mjs button[aria-pressed=true]{background:var(--j-elev);color:var(--j-ink);font-weight:650;box-shadow:var(--j-hi),0 1px 2px rgba(20,41,31,.1),0 3px 8px -3px rgba(20,41,31,.18)}
 html[data-mode=dark]:not(#s3) .mjv .mjs button[aria-pressed=true]{box-shadow:var(--j-hi),0 1px 2px rgba(0,0,0,.5),0 4px 10px -4px rgba(0,0,0,.6)}
 
@@ -64,7 +60,7 @@ html:not(#s3) .mjv .stj{display:flex;flex-direction:column;gap:10px;padding:12px
 /* ---------- Penapis: cip kecil, tiada bekas ---------- */
 .mjv .chips{display:flex;gap:8px;margin:0 0 18px;overflow-x:auto;scrollbar-width:none}
 .mjv .chips::-webkit-scrollbar{display:none}
-html:not(#s3) .mjv .chips button{flex:none;min-height:40px;padding:0 16px;border-radius:999px;font:inherit;font-size:14px;font-weight:550;cursor:pointer;
+html:not(#s3) .mjv .chips button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;font:inherit;font-size:14px;font-weight:550;cursor:pointer;
   color:var(--j-mut);background:transparent;border:1px solid var(--j-bd);box-shadow:none;transition:background-color var(--j-t),color var(--j-t),border-color var(--j-t),transform var(--j-t)}
 html:not(#s3) .mjv .chips button[aria-pressed=true]{background:var(--j-chip);color:var(--j-chip-ink);border-color:var(--j-chip);font-weight:650;box-shadow:0 2px 6px -2px rgba(15,40,25,.35)}
 html:not(#s3) .mjv .chips button:active{transform:scale(.97)}
@@ -91,7 +87,8 @@ html:not(#s3) .mjv .tj{padding:16px;display:flex;flex-direction:column}
 .mjv .tj-t{font-size:18px;font-weight:700;letter-spacing:-.015em;line-height:1.3}
 .mjv .tj-m{font-size:13.5px;color:var(--j-mut);line-height:1.4;margin-top:1px}
 .mjv .tj-n{font-size:13px;color:var(--j-ink);margin-top:6px}
-.mjv .tj-w{align-self:flex-start;margin-top:8px;padding:3px 10px;border-radius:999px;border:0;font:inherit;font-size:12.5px;font-weight:650;font-style:normal;color:var(--j-amb);background:var(--j-amb-bg);cursor:pointer}
+.mjv button.tj-w::after{content:"";position:absolute;inset:-9px -10px}
+.mjv .tj-w{position:relative;align-self:flex-start;margin-top:9px;padding:4px 11px;border-radius:999px;border:0;font:inherit;font-size:12.5px;font-weight:650;font-style:normal;color:var(--j-amb);background:var(--j-amb-bg);cursor:pointer}
 html:not(#s3) .mjv .tj .gb{margin-top:12px}
 html:not(#s3) .mjv .tj .gb-t{font-size:12.5px}
 html:not(#s3) .mjv .tj .gb-t b{font-size:15px;font-weight:700}
@@ -100,9 +97,7 @@ html:not(#s3) .mjv .tj .gb-b{height:6px;margin-top:6px;border-radius:3px;backgro
 html:not(#s3) .mjv .tj .gb-b i{border-radius:3px;background:linear-gradient(90deg,#3FD866,var(--j-g));box-shadow:none}
 html:not(#s3) .mjv .tj .gb.emas .gb-b i{background:linear-gradient(90deg,#D9952C,#F2BE5C);box-shadow:none}
 .mjv .tj-a{display:flex;gap:10px;margin-top:14px}
-html:not(#s3) .mjv .tj-a .btn{flex:1;min-height:46px;margin:0;padding:0 14px;border-radius:16px;font-size:15px;font-weight:650;width:auto}
-html:not(#s3) .mjv .tj-a .btn:not(.ghost){background:var(--j-btn);color:var(--j-onbtn);border:0;box-shadow:var(--j-btn-sh);transition:transform 120ms ease,box-shadow 120ms ease}
-html:not(#s3) .mjv .tj-a .btn:not(.ghost):active{transform:translateY(2px);box-shadow:var(--j-btn-dn)}
+html:not(#s3) .mjv .tj-a .btn{flex:1;min-height:48px;margin:0 0 2px;padding:0 14px;border-radius:16px;font-size:15px;font-weight:650;width:auto}
 html:not(#s3) .mjv .btn.ghost{background:transparent;border:1px solid var(--j-bd);box-shadow:none;color:var(--j-ink)}
 html:not(#s3) .mjv .btn.ghost:active{background:var(--j-well);transform:translateY(1px)}
 
@@ -120,7 +115,7 @@ html:not(#s3) .mjv button.tjd:active{background:var(--j-well)}
 .mjv .tjd .chev{flex:none;font-style:normal;font-size:20px;color:var(--j-mut)}
 .mjv .tjd.lk{cursor:default}
 .mjv .tjd.lk .tjd-i{background:var(--j-well);color:var(--j-mut)}
-html:not(#s3) .mjv .tjd .btn.small{flex:none;min-height:40px;padding:0 12px;font-size:13px;border-radius:14px;width:auto;margin:0}
+html:not(#s3) .mjv .tjd .btn.small{flex:none;min-height:44px;padding:0 12px;font-size:13px;border-radius:14px;width:auto;margin:0}
 
 /* ---------- Keadaan kosong ---------- */
 html:not(#s3) .mjv .jk{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:20px;margin-bottom:12px}
@@ -146,7 +141,7 @@ html:not(#s3) .mjv .addq.ak>em{width:30px;height:30px;font-size:19px;font-weight
 html:not(#s3) .mjv .jcal{padding:8px 8px 10px}
 .mjv .jnav{display:flex;align-items:center;justify-content:space-between;margin:0 0 4px}
 .mjv .jnav b{font-size:14.5px;font-weight:650}
-html:not(#s3) .mjv .jnav .iconbtn{width:40px;height:40px;margin:0;border-radius:12px;font-size:20px;background:transparent;border:0;box-shadow:none;color:var(--j-mut)}
+html:not(#s3) .mjv .jnav .iconbtn{width:44px;height:44px;margin:0;border-radius:12px;font-size:20px;background:transparent;border:0;box-shadow:none;color:var(--j-mut)}
 html:not(#s3) .mjv .jnav .iconbtn:active{background:var(--j-well)}
 .mjv .jcal .wk-r{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
 html:not(#s3) .mjv .jcal .wk-d{min-height:62px;padding:7px 0 6px;gap:3px;border-radius:14px;border:1px solid transparent;background:transparent;box-shadow:none;transition:background-color var(--j-t)}
@@ -163,10 +158,11 @@ html:not(#s3) .mjv .jcal .bl-d{min-height:44px;padding:5px 0 4px;gap:2px}
 .mjv .wk-t i{width:5px;height:5px;border-radius:50%;display:block}
 .mjv .wk-t .t-ok{width:9px;height:9px;color:var(--acc);display:flex}
 .mjv .wk-t .t-ok svg{width:9px;height:9px}
-.mjv .wk-d.lalu .wk-t i:not(.t-ok){opacity:.45}
+.mjv .wk-d.lalu .wk-t i:not(.t-ok){opacity:.6}
+html:not(#s3) .mjv .bl-d.lalu b{opacity:1}
 .mjv .wk-d[aria-pressed=true] .wk-t .t-ok{color:var(--j-g)}
-.mjv :is(.wk-t,.jleg,.jr2) .t-h{background:var(--j-g)}
-.mjv :is(.wk-t,.jleg,.jr2) .t-u{background:#E3A93F}
+.mjv :is(.wk-t,.jleg,.jr2) .t-h{background:#E3A93F}
+.mjv :is(.wk-t,.jleg,.jr2) .t-u{background:var(--j-g)}
 .mjv :is(.wk-t,.jleg,.jr2) .t-k{background:var(--j-blu)}
 .mjv .jleg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 4px 14px;font-size:12px;color:var(--j-mut)}
 .mjv .jleg span{display:flex;align-items:center;gap:5px}
