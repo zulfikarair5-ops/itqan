@@ -191,6 +191,8 @@ test('skrin app', { skip: !chromium && 'Playwright tiada' }, async t => {
     const pb = await p.locator('dialog.hl .pb').boundingBox();
     await p.mouse.click(pb.x + pb.width - 4, pb.y + 20);
     await p.click('#hl-ok'); await p.waitForTimeout(300);
+    // Kad selesai muncul selepas gerakan kad penuh tamat.
+    await p.locator('.tj.siap').waitFor({ state: 'detached' });
     A.match(await p.locator('.tjs.sm').innerText(), /Rancangan khusus/);
     await p.locator('.mjs button', { hasText: 'Rekod' }).click(); await p.waitForTimeout(300);
     A.match(await p.locator('.rkd').innerText(), /Rancangan khusus/);
@@ -293,6 +295,77 @@ test('skrin app', { skip: !chromium && 'Playwright tiada' }, async t => {
     A.equal(n.length, 2); A.deepEqual(n[0], [3, 24, 'Kepala ayat']); A.equal(n[1][2], 'Perkataan');
     await p.locator('dialog .hl-x').click(); await tab(p, 'library');
     A.equal(await p.locator('[data-open]').count(), 2);
+    A.deepEqual(ralat, []);
+    await c.close();
+  });
+
+  await t.test('Gerakan selepas rekod: kad penuh, streak bertambah, juzuk malap jadi cerah dalam Peta', async () => {
+    const log = [{ id: 'x', jenis: 'bebas', juz: 1, dari: 1, ke: 2, d: hari(-1), t: hari(-1) + 'T12:00:00.000Z' }];
+    const ms = Array.from({ length: 19 }, (_, i) => i + 1);
+    const d = new Date(), isnin = hari(-((d.getDay() + 6) % 7));
+    const mj = { v: 3, sedia: true, plan: { juz: 4, n: 20, siap: 19, ms, minggu: [{ m: isnin, a: 16, p: 5 }], ubah: { [hari()]: [20, 20] } }, gilir: [1, 2], ul: null, tunggak: [], akhir: {}, log, lk: [] };
+    const { c, p, ralat } = await buka('light', { 'itqan.mj': mj });
+    await tab(p, 'murajaah');
+    const rekod = async (k, f) => {
+      await p.locator(`.tj [data-tg=${k}]`).click();
+      const pb = await p.locator('dialog.hl .pb').boundingBox();
+      await p.mouse.click(pb.x + pb.width * f - 2, pb.y + 20); await p.click('#hl-ok');
+    };
+    await rekod('ulang', 0.5); await p.waitForTimeout(1200);
+    A.equal(await p.locator('.tj.siap').count(), 0);
+    A.match(await p.locator('.tj .gb-t').innerText(), /11 \/ 21 ms/);
+    await rekod('ulang', 1);
+    await p.locator('.tj.siap.ok').waitFor();
+    await p.locator('.tj.siap').waitFor({ state: 'detached' });
+    await p.waitForTimeout(400);
+    A.ok(await p.locator('.tjd[data-sd]').isVisible());
+    A.match(await p.locator('.stj-t').innerText(), /^2 hari/);
+    await rekod('baru', 1);
+    A.equal(await p.locator('.ptk [data-juz="4"].hafal').count(), 1);
+    await p.locator('.ptk [data-juz="4"].dapat').waitFor();
+    A.match(await p.locator('.ptk-s').innerText(), /^3 daripada 30/);
+    A.deepEqual(ralat, []);
+    await c.close();
+  });
+
+  await t.test('Reduce Motion: tiada kad gerakan, keputusan terus dipapar', async () => {
+    const mj = { v: 3, sedia: true, plan: null, gilir: [1, 2], ul: null, tunggak: [], akhir: {}, log: [], lk: [] };
+    const { c, p, ralat } = await buka('light', { 'itqan.mj': mj });
+    await p.emulateMedia({ reducedMotion: 'reduce' });
+    await tab(p, 'murajaah');
+    await p.locator('.tj [data-tg=ulang]').click();
+    const pb = await p.locator('dialog.hl .pb').boundingBox();
+    await p.mouse.click(pb.x + pb.width - 2, pb.y + 20); await p.click('#hl-ok');
+    A.equal(await p.locator('.tj.siap').count(), 0);
+    A.ok(await p.locator('.jk.ok').isVisible());
+    A.ok(await p.locator('.tjd[data-sd]').isVisible());
+    A.deepEqual(ralat, []);
+    await c.close();
+  });
+
+  await t.test('Latih ayat lemah: tiga ayat daripada bacaan hari ini, dapat menanda satu ulangan, sekali sehari', async () => {
+    const nt = (id, ayah, u) => ({ id, surah: 2, ayah, kategori: 'Perkataan', lain: '', perkataan: 'uji', ulangan: [0, 1, 2, 3, 4].map(i => i < u ? 1 : 0), selesai: false, dibuat: hari(-3) + 'T10:00:00Z' });
+    // 2:30 = ms 5, 2:200 di luar bacaan (juzuk 2); ayat 1:1 menguji ayat pertama surah.
+    const notes = [nt('a', 10, 0), nt('b', 20, 4), nt('c', 30, 3), nt('d', 40, 4), nt('x', 200, 0), { ...nt('s', 1, 0), surah: 1 }];
+    const log = [{ id: 'x', jenis: 'ulang', habis: true, juz: 1, dari: 1, ke: 20, d: hari(), t: new Date().toISOString() }];
+    const mj = { v: 3, sedia: true, plan: null, gilir: [2, 1], ul: { d: hari(), juz: 1, dari: 1, ke: 20, baca: 20 }, tunggak: [], akhir: {}, log, lk: [] };
+    const { c, p, ralat } = await buka('dark', { 'itqan.mj': mj, 'itqan.notes': notes });
+    await tab(p, 'murajaah');
+    const nota = () => p.evaluate(() => Object.fromEntries(JSON.parse(localStorage['itqan.notes']).map(n => [n.id, n])));
+    await p.click('[data-mj=latih]');
+    A.match(await p.locator('.lt-q').innerText(), /ayat pertama surah ini/);
+    for (const v of [1, 0, 1]) { A.equal(await p.locator('#lt-j').count(), 0); await p.click('#lt-b'); await p.click(`[data-v="${v}"]`); }
+    A.match(await p.locator('.lt-r').innerText(), /2 daripada 3 ayat dapat/);
+    let N = await nota();
+    A.deepEqual(['s', 'a', 'c'].map(k => N[k].ulangan.filter(Boolean).length), [1, 0, 4]);
+    A.equal(N.x.latih, undefined);
+    await p.click('#lt-ok');
+    A.match(await p.locator('.lt-k').innerText(), /3 sudah dilatih · 2 lagi/);
+    await p.click('[data-mj=latih]');
+    await p.click('#lt-b'); await p.click('[data-v="1"]');
+    N = await nota(); A.ok(N.b.arkib, 'lima ulangan lengkap masuk Arkib');
+    await p.locator('dialog.hl .hl-x').click();
+    A.match(await p.locator('.lt-k').innerText(), /4 sudah dilatih · 1 lagi/);
     A.deepEqual(ralat, []);
     await c.close();
   });

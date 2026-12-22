@@ -683,7 +683,7 @@ function impSesi(L){if(!Array.isArray(L))return;const N=(x,a,b)=>Number.isIntege
 function importNotes(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();
   r.onload=()=>{try{const j=JSON.parse(r.result);const arr=Array.isArray(j)?j:j.nota;if(!Array.isArray(arr))throw 0;let add=0;
     arr.forEach(n=>{if(!n||!(n.surah>=1&&n.surah<=114)||!(n.ayah>=1&&n.ayah<=Q.s[n.surah-1][2]))return;const id=String(n.id||Math.random().toString(36).slice(2));
-      if(notes.some(x=>x.id===id))return;notes.push(fixKat({id,surah:+n.surah,ayah:+n.ayah,kategori:String(n.kategori||''),lain:String(n.lain||''),perkataan:String(n.perkataan||''),ulangan:(Array.isArray(n.ulangan)?n.ulangan:[]).concat([0,0,0,0,0]).slice(0,5).map(x=>x?1:0),selesai:!!n.selesai,dibuat:String(n.dibuat||''),...(n.dikemaskini?{dikemaskini:String(n.dikemaskini)}:{}),...(n.arkib?{arkib:true,diarkib:String(n.diarkib||'')}:{})}));add++});
+      if(notes.some(x=>x.id===id))return;notes.push(fixKat({id,surah:+n.surah,ayah:+n.ayah,kategori:String(n.kategori||''),lain:String(n.lain||''),perkataan:String(n.perkataan||''),ulangan:(Array.isArray(n.ulangan)?n.ulangan:[]).concat([0,0,0,0,0]).slice(0,5).map(x=>x?1:0),selesai:!!n.selesai,dibuat:String(n.dibuat||''),...(n.dikemaskini?{dikemaskini:String(n.dikemaskini)}:{}),...(n.arkib?{arkib:true,diarkib:String(n.diarkib||'')}:{}),...(n.latih&&/^\d{4}-\d{2}-\d{2}$/.test(n.latih.d)?{latih:{d:n.latih.d,v:n.latih.v?1:0}}:{})}));add++});
     impSesi(j.sesi);if(j.murajaah)MJ.import(j.murajaah);save();toast(t('imported',add));R.library()}catch(_){toast(t('badFile'))}};r.readAsText(f)}
 
 function toast(m){let t=document.querySelector('.toast');if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,2000)}
@@ -700,7 +700,12 @@ document.querySelectorAll('[data-tab-go]').forEach(b=>b.onclick=()=>{const t=b.d
 const TABOF={home:'home',ringkasan:'uji',mod:'uji',soalan:'uji',surah:'uji',teka:'uji',jawapan:'uji',ayatv:'uji',nota:'library',notad:'library',library:'library',pencapaian:'uji'};
 function markTab(r){const t=dari&&(r==='nota'||r==='notad')?dari.r:TABOF[r]||'home';document.querySelectorAll('[data-tab-go]').forEach(b=>b.dataset.tabGo===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
 // Ciri murajaah (jadual.js + murajaah.js) disambung di sini sahaja.
-const MJ=window.Murajaah({ayHead,showPage,surOf,ayNo,KAT,
+// Hujung ayat (k perkataan terakhir) dengan nombor ayat, sebagai pembuka untuk menyambung ayat seterusnya.
+const ayHujung=(gi,k)=>{const [a,b]=rng(gi),m=Math.max(a,b+1-k);return (m>a?'… ':'')+esc(Q.w.slice(m,b+1).join(' '))+' <span class="am">۝'+AD(ayNo(gi))+'</span>'};
+const MJ=window.Murajaah({ayText,ayHujung,semuaNota:()=>notes,
+ // Keputusan latihan ayat lemah: "dapat" menanda satu ulangan; lima ulangan lengkap = Arkib, sama seperti di halaman catatan.
+ latihNota:(L,v)=>{const d=ymd(new Date());L.forEach(n=>{n.latih={d,v:v?1:0};if(v){const i=n.ulangan.findIndex(x=>!x);if(i>=0)n.ulangan[i]=1;if(n.ulangan.every(Boolean)&&!n.arkib)setArk(n,true)}});save()},
+ ayHead,showPage,surOf,ayNo,KAT,
  // L = [{gi,kat}]: simpan beberapa kesalahan sekali gus sebagai catatan.
  tandaNota:L=>{const d=new Date().toISOString();L.forEach(({gi,kat})=>notes.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),surah:surOf(gi),ayah:ayNo(gi),kategori:kat,lain:'',perkataan:'',ulangan:[0,0,0,0,0],selesai:false,dibuat:d}));save()},
  V,R,TX,TABOF,IC,t,go,toast,esc,store,ub,pageOf,juzOf,gIdx,sName,katName,live,bindOpen,render,eksport:()=>exportNotes(),Q:()=>Q,bukaNota:(id,b)=>{openNote=id;editing=false;ndView=0;dari=b||null;go('notad')},

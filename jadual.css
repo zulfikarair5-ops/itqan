@@ -234,3 +234,50 @@ html:not(#s3) .mjv .pt.ptk .hafal{border:2px solid var(--gold)}
 /* Helaian bawah tidak boleh tergelincir ke tepi bila jari bergerak serong */
 dialog.hl{overflow-x:hidden;overscroll-behavior:contain}
 .rd-t{font-variant-numeric:tabular-nums}
+
+/* ---------- Gerakan selepas rekod (v35) ---------- */
+html:not(#s3) .mjv .tj.siap{position:relative;transition:border-color .3s}
+.mjv .tj.siap{--ks:var(--j-g);--ks-ink:var(--j-onbtn)}
+.mjv .tj.siap.emas{--ks:#F0B654;--ks-ink:#2B1B02}
+html:not(#s3) .mjv .tj.siap.ok{border-color:color-mix(in srgb,var(--ks) 65%,transparent)}
+.mjv .tj-ck{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--ks);color:var(--ks-ink);opacity:0;transform:scale(.4)}
+.mjv .tj-ck path{stroke-dasharray:1;stroke-dashoffset:1}
+.mjv .tj.siap .tj-t,.mjv .tj.siap .tj-m{padding-right:56px}
+.mjv .tj.ok .tj-ck{opacity:1;transform:none;transition:opacity .16s,transform .32s cubic-bezier(.2,1.3,.4,1)}
+.mjv .tj.ok .tj-ck path{stroke-dashoffset:0;transition:stroke-dashoffset .3s .14s ease-out}
+.mjv .stj.nyala .stj-f{animation:apiNyala 1s cubic-bezier(.3,.7,.3,1);transform-origin:50% 85%}
+@keyframes apiNyala{0%{transform:none}
+30%{transform:scale(1.45);filter:drop-shadow(0 0 12px rgba(255,170,50,1)) brightness(1.2)}
+50%{transform:scale(1.28) rotate(-3deg);filter:drop-shadow(0 0 9px rgba(255,170,50,.85)) brightness(1.1)}
+68%{transform:scale(1.34) rotate(2deg);filter:drop-shadow(0 0 11px rgba(255,170,50,.9)) brightness(1.15)}
+100%{transform:none}}
+.mjv .stj.nyala .sj i.kini.ada{animation:titikHari .5s cubic-bezier(.2,1.3,.4,1)}
+@keyframes titikHari{40%{transform:scale(1.35)}}
+.mjv .ptk .baru{animation:kotakBaru 1s .3s ease-out}
+@keyframes kotakBaru{0%{outline:2px solid color-mix(in srgb,var(--j-g) 80%,transparent);outline-offset:0}100%{outline:2px solid transparent;outline-offset:9px}}
+
+/* ---------- Latih ayat lemah (v35) ---------- */
+html:not(#s3) .mjv .addq.ak.lt-k>em.lt-m{width:auto;height:auto;padding:0 4px;border:0;background:none;box-shadow:none;font-size:15px;font-weight:650;font-style:normal;color:var(--acc)}
+html:not(#s3) .mjv .lt-d{margin-top:12px;cursor:default}
+.lt-p{display:flex;gap:6px;margin:12px 0 18px}
+.lt-p i{flex:1;height:5px;border-radius:3px;background:var(--s3-well);box-shadow:var(--s3-well-sh);transition:background-color .2s}
+.lt-p i.kini{background:color-mix(in srgb,var(--ink) 38%,var(--s3-well));box-shadow:none}
+.lt-p i.ok{background:var(--isi);box-shadow:none}.lt-p i.no{background:var(--gold);box-shadow:none}
+.lt-s{animation:ltMasuk .24s cubic-bezier(.2,.8,.2,1) both}
+@keyframes ltMasuk{from{opacity:0;transform:translateX(18px)}}
+.lt-q{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 10px}
+.lt-q b{font-size:16px;font-weight:650}.lt-q small{flex:none;font-size:13px;color:var(--muted)}
+.lt-a{padding:14px 16px 12px;border-radius:18px;background:var(--surf);border:1px solid var(--s3-bd)}
+.lt-a>small{display:block;font-size:13px;color:var(--muted)}
+.lt-a .quran{font-size:25px;line-height:2.05}
+.lt-b{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:100%;min-height:148px;margin-top:12px;padding:16px;border-radius:18px;border:1.5px dashed color-mix(in srgb,var(--muted) 55%,transparent);background:none;color:var(--ink);font:inherit;cursor:pointer}
+.lt-b b{font-size:16px;font-weight:650}.lt-b small{font-size:14px;font-weight:600;color:var(--acc)}
+.lt-b:active{background:var(--s3-well)}
+.lt-j{margin-top:12px;outline:0;min-height:148px;animation:ltBuka .3s cubic-bezier(.2,.8,.2,1) both}
+@keyframes ltBuka{from{opacity:0;transform:translateY(8px)}}
+.lt-c{margin:8px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:15px}.lt-c small{display:block;font-size:12.5px;color:var(--muted)}
+.lt-f{position:sticky;bottom:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 -18px;padding:14px 18px calc(env(safe-area-inset-bottom,0px) + 6px);background:linear-gradient(transparent,var(--bg1) 14px)}
+.lt-r{margin:0 0 14px}.lt-r b{display:block;font-size:19px;font-weight:700;letter-spacing:-.015em}.lt-r small{font-size:14px;color:var(--muted)}
+.lt-i{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--gold2);color:var(--gold)}
+.lt-i svg{width:15px;height:15px}.lt-i.ok{background:var(--accs);color:var(--acc)}
+.lt-h .lg{justify-content:flex-start;gap:12px}.lt-h .group+.btn{margin-top:16px}
