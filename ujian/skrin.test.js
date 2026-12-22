@@ -266,6 +266,37 @@ test('skrin app', { skip: !chromium && 'Playwright tiada' }, async t => {
     await c.close();
   });
 
+  await t.test('Tanda kesalahan: dua paparan, amaran sebelum buang, disimpan ke Catatan', async () => {
+    const hari = new Date().toLocaleDateString('sv');
+    const mj = { v: 3, sedia: true, plan: null, gilir: [3, 4], ul: { d: hari, juz: 3, dari: 1, ke: 20, baca: 0 }, tunggak: [], akhir: {}, log: [], lk: [] };
+    const { c, p, ralat } = await buka('light', { 'itqan.mj': mj });
+    await tab(p, 'murajaah');
+    await p.locator('.tj [data-tg=ulang]').click();
+    await p.locator('.pb').focus(); for (let i = 0; i < 12; i++) await p.keyboard.press('ArrowRight');
+    await p.click('#hl-tk');
+    A.equal(await p.locator('dialog [data-m]').count(), 12, 'hanya muka surat yang diulang');
+    A.equal(await p.locator('#tk-ok').isDisabled(), true);
+    await p.click('[data-m="12"]');
+    await p.locator('[data-a]', { hasText: 'Imran : 24' }).click();
+    await p.locator('[data-k="Kepala ayat"]').click();
+    await p.click('[data-tc=b]'); await p.locator('.tk-m span[data-g]').first().waitFor();
+    const g = await p.locator('.tk-m span[data-g]:not(.slh)').first().getAttribute('data-g');
+    await p.locator(`.tk-m span[data-g="${g}"]`).first().click();
+    A.match(await p.locator('#tk-ok').innerText(), /Simpan 2 kesalahan/);
+    await p.locator('dialog .hl-x').click();
+    A.equal(await p.locator('#tk-ok').count(), 1, 'tutup kali pertama hanya memberi amaran');
+    A.match(await p.locator('#tk-w').innerText(), /2 kesalahan belum disimpan/);
+    await p.click('#tk-ok');
+    A.match(await p.locator('#hl-tk').innerText(), /2 kesalahan disimpan ke Catatan/);
+    A.match(await p.locator('dialog .pb-t b').innerText(), /ms 1.12/, 'kembali ke helaian rekod dengan slide kekal');
+    const n = await p.evaluate(() => JSON.parse(localStorage.getItem('itqan.notes')).map(x => [x.surah, x.ayah, x.kategori]));
+    A.equal(n.length, 2); A.deepEqual(n[0], [3, 24, 'Kepala ayat']); A.equal(n[1][2], 'Perkataan');
+    await p.locator('dialog .hl-x').click(); await tab(p, 'library');
+    A.equal(await p.locator('[data-open]').count(), 2);
+    A.deepEqual(ralat, []);
+    await c.close();
+  });
+
   await t.test('Fon mushaf kekal bila versi app naik', async () => {
     const c = await b.newContext(), p = await c.newPage();
     await p.goto(URL0 + 'manifest.webmanifest');

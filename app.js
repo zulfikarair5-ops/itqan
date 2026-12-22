@@ -220,7 +220,7 @@ function glyphHTML(p,gi){
     if(t==='h')return `<div class="sh q"><i class="band"></i><i class="ros a"></i><i class="ros b"></i><span class="cart"><span style="font-family:${f}">&#${codes[0]};</span></span></div>`;
     if(t==='b')return `<div class="bs q" style="font-family:${f}">${codes.map(c=>`&#${c};`).join('')}</div>`;
     const runs=r[arr?3:4];let h='',i=0;
-    runs.forEach(([g,n])=>{for(let k=0;k<n;k++,i++)h+=`<span${g===gi?' class="h"':''}>&#${codes[i]};</span>`});
+    runs.forEach(([g,n])=>{for(let k=0;k<n;k++,i++)h+=`<span data-g="${g}"${g===gi?' class="h"':''}>&#${codes[i]};</span>`});
     return `<div class="ln t q" style="font-family:${f}"><span class="in">${h}</span></div>`}).join('');
   return frameHTML(p,rows,P.length<15)}
 function frameHTML(p,rows,short){
@@ -289,7 +289,7 @@ function pageHTML(p,hl){
   const ln=sl.map(x=>{
     if(x.t==='h')return `<div class="sh">سُورَةُ ${esc(Q.s[x.s-1][0])}</div>`;
     if(x.t==='b')return `<div class="bs">${esc(Q.w.slice(0,4).join(' '))}</div>`;
-    let h='';for(let i=x.a;i<=x.b;i++){const on=hl&&i>=hl[0]&&i<=hl[1];h+=`<span${on?' class="h"':''}>${esc(Q.w[i])}</span>`;if(END[i])h+=`<span${on?' class="h"':''}>۝${AD(END[i])}</span>`}
+    let h='';for(let i=x.a;i<=x.b;i++){const on=hl&&i>=hl[0]&&i<=hl[1];const g=ub(Q.as,i)-1;h+=`<span data-g="${g}"${on?' class="h"':''}>${esc(Q.w[i])}</span>`;if(END[i])h+=`<span data-g="${g}"${on?' class="h"':''}>۝${AD(END[i])}</span>`}
     return `<div class="ln t">${h}</div>`}).join('');
   return frameHTML(p,ln,short)}
 function fitPage(root){
@@ -700,7 +700,10 @@ document.querySelectorAll('[data-tab-go]').forEach(b=>b.onclick=()=>{const t=b.d
 const TABOF={home:'home',ringkasan:'uji',mod:'uji',soalan:'uji',surah:'uji',teka:'uji',jawapan:'uji',ayatv:'uji',nota:'library',notad:'library',library:'library',pencapaian:'uji'};
 function markTab(r){const t=dari&&(r==='nota'||r==='notad')?dari.r:TABOF[r]||'home';document.querySelectorAll('[data-tab-go]').forEach(b=>b.dataset.tabGo===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
 // Ciri murajaah (jadual.js + murajaah.js) disambung di sini sahaja.
-const MJ=window.Murajaah({V,R,TX,TABOF,IC,t,go,toast,esc,store,ub,pageOf,juzOf,gIdx,sName,katName,live,bindOpen,render,eksport:()=>exportNotes(),Q:()=>Q,bukaNota:(id,b)=>{openNote=id;editing=false;ndView=0;dari=b||null;go('notad')},
+const MJ=window.Murajaah({ayHead,showPage,surOf,ayNo,KAT,
+ // L = [{gi,kat}]: simpan beberapa kesalahan sekali gus sebagai catatan.
+ tandaNota:L=>{const d=new Date().toISOString();L.forEach(({gi,kat})=>notes.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),surah:surOf(gi),ayah:ayNo(gi),kategori:kat,lain:'',perkataan:'',ulangan:[0,0,0,0,0],selesai:false,dibuat:d}));save()},
+ V,R,TX,TABOF,IC,t,go,toast,esc,store,ub,pageOf,juzOf,gIdx,sName,katName,live,bindOpen,render,eksport:()=>exportNotes(),Q:()=>Q,bukaNota:(id,b)=>{openNote=id;editing=false;ndView=0;dari=b||null;go('notad')},
   // Borang catatan baharu bermula pada ayat pertama muka surat p.
   tambahNota:(p,b)=>{const gi=ub(Q.as,Q.ps[p-1])-1,su=ub(FA,gi);form.surah=su;form.ayah=gi-FA[su-1]+1;form.kata='';dari=b||null;go('nota')}});
 applyLang();
