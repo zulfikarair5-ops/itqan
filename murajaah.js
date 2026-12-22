@@ -475,12 +475,13 @@ function hLatih(){
   d.querySelector('.hl-x').onclick=tutupLt;d.onclick=e=>{if(e.target===d)tutupLt()};d.oncancel=e=>{e.preventDefault();tutupLt()};
   const soal=()=>{const {gi,N}=L[i],awal=c.ayNo(gi)===1,ct=N.map(n=>n.perkataan).filter(Boolean).join(' · ');palangP();d.scrollTop=0;
     el.innerHTML=`<div class="lt-s"><p class="lt-q"><b>${t(awal?'ltQ1':'ltQ')}</b><small>${t('ltN',i+1,L.length)}</small></p>
-      <div class="lt-a"><small>${awal?esc(c.sName(c.surOf(gi))):nama(gi-1)}</small><div class="quran" lang="ar">${awal?esc(Q().s[c.surOf(gi)-1][0]):c.ayHujung(gi-1,12)}</div></div>
+      <div class="lt-a"><small>${awal?esc(c.sName(c.surOf(gi))):nama(gi-1)}</small><div class="quran" lang="ar">${awal?esc(Q().s[c.surOf(gi)-1][0]):c.ayText(gi-1)}</div></div>
       <button class="lt-b" id="lt-b"><b>${t('ltB')}</b><small>${t('ltB2')}</small></button></div>`;
     el.querySelector('#lt-b').onclick=()=>{
       el.querySelector('#lt-b').outerHTML=`<div class="lt-a lt-j" id="lt-j" tabindex="-1"><small>${nama(gi)} · ${esc(c.katName(N[0].kategori))}</small><div class="quran" lang="ar">${c.ayText(gi)}</div>${ct?`<p class="lt-c"><small>${t('ltCt')}</small><span dir="auto">${esc(ct)}</span></p>`:''}</div>
         <div class="lt-f"><button class="btn ghost" data-v="0">${t('ltBelum')}</button><button class="btn" data-v="1">${t('ltDapat')}</button></div>`;
-      el.querySelector('#lt-j').focus({preventScroll:true});
+      // Ayat sebelum boleh panjang: bawa jawapan ke atas helaian supaya tidak perlu dicari.
+      const jw=el.querySelector('#lt-j');jw.focus({preventScroll:true});d.scrollTop+=jw.getBoundingClientRect().top-d.getBoundingClientRect().top-16;
       el.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const v=+b.dataset.v;c.latihNota(N,v);R1.push(v);i++;i<L.length?soal():tamat()})}};
   const tamat=()=>{palangP();d.scrollTop=0;
     el.innerHTML=`<div class="lt-s"><p class="lt-r"><b>${t('ltSiap',R1.filter(Boolean).length,L.length)}</b><small>${t('ltNota')}</small></p>

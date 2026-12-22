@@ -387,6 +387,27 @@ test('skrin app', { skip: !chromium && 'Playwright tiada' }, async t => {
     await c.close();
   });
 
+  await t.test('Latih ayat lemah: ayat sebelum ditunjuk penuh; jawapan kelihatan walaupun ayat itu sangat panjang', async () => {
+    const notes = [81, 283].map((ayah, i) => ({ id: 'n' + i, surah: i ? 2 : 3, ayah, kategori: 'Perkataan', lain: '', perkataan: '', ulangan: [0, 0, 0, 0, 0], selesai: false, dibuat: hari(-3) + 'T10:00:00Z' }));
+    const log = [{ id: 'x', jenis: 'ulang', habis: true, juz: 3, dari: 1, ke: 20, d: hari(), t: new Date().toISOString() }];
+    const mj = { v: 3, sedia: true, plan: null, gilir: [4, 3], ul: { d: hari(), juz: 3, dari: 1, ke: 20, baca: 20 }, tunggak: [], akhir: {}, log, lk: [] };
+    const { c, p, ralat } = await buka('dark', { 'itqan.mj': mj, 'itqan.notes': notes });
+    await tab(p, 'murajaah'); await p.click('[data-mj=latih]');
+    // 2:282 (ayat terpanjang) kemudian 3:80: bilangan perkataan penuh, tanpa "…".
+    for (const [i, n] of [[0, 128], [1, 14]]) {
+      const x = await p.locator('.lt-a .quran').first().innerText();
+      A.doesNotMatch(x, /…/); A.ok(x.trim().split(/\s+/).length >= n, `${i}: ${x.trim().split(/\s+/).length} perkataan`);
+      if (process.env.GAMBAR_LATIH) { await p.waitForTimeout(400); await p.screenshot({ path: `${process.env.GAMBAR_LATIH}-${i}.png` }); }
+      await p.click('#lt-b'); await p.waitForTimeout(400);
+      const r = await p.locator('#lt-j').evaluate(e => ({ a: e.getBoundingClientRect().top, t: innerHeight }));
+      A.ok(r.a >= 0 && r.a < r.t * .75, 'jawapan kelihatan');
+      if (process.env.GAMBAR_LATIH) await p.screenshot({ path: `${process.env.GAMBAR_LATIH}-${i}j.png` });
+      await p.click('[data-v="1"]');
+    }
+    A.deepEqual(ralat, []);
+    await c.close();
+  });
+
   await t.test('Fon mushaf kekal bila versi app naik', async () => {
     const c = await b.newContext(), p = await c.newPage();
     await p.goto(URL0 + 'manifest.webmanifest');
