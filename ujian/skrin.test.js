@@ -403,6 +403,32 @@ test('skrin app', { skip: !chromium && 'Playwright tiada' }, async t => {
     await c.close();
   });
 
+  await t.test('Versi baru terus keluar bila app dibuka semula, walaupun pelayan benarkan cache 10 minit', async () => {
+    // Pelayan seperti GitHub Pages: max-age=600. Fail tema.css bertukar selepas app dibuka kali pertama.
+    let versi = 'lama';
+    const s2 = http.createServer((req, res) => {
+      const f = new URL(req.url, 'http://x').pathname.slice(1) || 'index.html', h = { 'Cache-Control': 'max-age=600', 'Content-Type': JENIS[path.extname(f)] || 'application/octet-stream' };
+      if (!fs.existsSync(path.join(ROOT, f))) { res.writeHead(404); return res.end(); }
+      let isi = fs.readFileSync(path.join(ROOT, f)); if (f === 'tema.css') isi = isi + `\n:root{--ujian:${versi}}`;
+      if (f === 'sw.js') isi = String(isi).replace(/itqan-v\d+/, 'itqan-v' + (versi === 'lama' ? 1 : 2));
+      res.writeHead(200, h); res.end(isi);
+    });
+    await new Promise(r => s2.listen(0, '127.0.0.1', r)); t.after(() => { s2.close(); s2.closeAllConnections(); });
+    const c = await b.newContext(), u = `http://127.0.0.1:${s2.address().port}/`;
+    const nilai = p => p.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--ujian'));
+    let p = await c.newPage(); await p.goto(u);
+    await p.waitForFunction(() => navigator.serviceWorker.controller);
+    A.equal(await nilai(p), 'lama'); await p.close();
+    versi = 'baru';
+    p = await c.newPage(); await p.goto(u);
+    A.equal(await nilai(p), 'baru');
+    // Simpanan luar talian versi baru pun mesti berisi fail baru.
+    const siap = () => p.evaluate(async () => !!(await caches.has('itqan-v2') && await (await caches.open('itqan-v2')).match('tema.css')));
+    for (let i = 0; i < 50 && !await siap(); i++) await p.waitForTimeout(100);
+    A.match(await p.evaluate(async () => (await (await caches.open('itqan-v2')).match('tema.css')).text()), /--ujian:baru/);
+    await c.close();
+  });
+
   await t.test('Catatan: skrin dilukis', async () => {
     const { c, p, ralat } = await buka();
     await tab(p, 'library');

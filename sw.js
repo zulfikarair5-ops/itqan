@@ -1,5 +1,5 @@
 // Itqan service worker: keeps the app and the mushaf data available offline.
-const VERSION = 'itqan-v36';
+const VERSION = 'itqan-v37';
 // Fon mushaf (setiap muka surat dan bingkai surah) disimpan berasingan supaya tidak terpadam bila VERSION naik.
 const FON = 'itqan-mushaf';
 const fonMushaf = url => url.host === 'cdn.jsdelivr.net' || url.pathname.includes('/data/qcf1/');
@@ -7,8 +7,11 @@ const SHELL = ['./', 'index.html', 'awal.js', 'pengaman.js', 'styles.css', 'tema
   'data/quran.json', 'data/mushaf.json', 'data/hafs.ttf', 'fon/amiri-700-arab.woff2', 'fon/amiri-700-latin.woff2', 'icons/icon.svg', 'icons/apple-touch-icon.png',
   'icons/icon-192.png', 'icons/icon-512.png'];
 
+// GitHub Pages membenarkan pelayar menyimpan fail 10 minit. Sentiasa semak dengan pelayan supaya versi baru terus keluar.
+const segar = f => new Request(f, { cache: 'no-cache' });
+
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL.map(segar))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
@@ -38,7 +41,7 @@ self.addEventListener('fetch', e => {
   const cacheFirst = isFont || url.pathname.includes('/data/') || url.pathname.includes('/fon/');
   e.respondWith(cacheFirst
     ? caches.match(req).then(hit => hit || fetch(req).then(res => store(req, res)))
-    : fetch(req).then(res => store(req, res)).catch(() =>
+    : fetch(req, { cache: 'no-cache' }).then(res => store(req, res)).catch(() =>
         caches.match(req, { ignoreSearch: true }).then(hit => hit || caches.match('index.html'))));
 });
 
@@ -46,7 +49,7 @@ self.addEventListener('fetch', e => {
 // Setiap kali app dibuka, isi semula fail asas yang hilang.
 async function pulih() {
   const c = await caches.open(VERSION);
-  await Promise.all(SHELL.map(async f => { if (!await c.match(f)) await c.add(f).catch(() => {}); }));
+  await Promise.all(SHELL.map(async f => { if (!await c.match(f)) await c.add(segar(f)).catch(() => {}); }));
 }
 
 function store(req, res) {
