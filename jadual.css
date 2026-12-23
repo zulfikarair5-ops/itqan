@@ -51,7 +51,7 @@ html:not(#s3) .mjv .stj{display:flex;flex-direction:column;gap:10px;padding:12px
 .mjv .sj.kini small{color:var(--j-ink);font-weight:700}
 .mjv .sj i{width:12px;height:12px;border-radius:50%;background:var(--j-well);box-shadow:var(--j-well-sh)}
 .mjv .sj i.ada{background:var(--j-g);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 1px 3px rgba(35,170,75,.35)}
-.mjv .sj i.lk{background:color-mix(in srgb,var(--j-g) 40%,var(--j-well));box-shadow:none}
+.mjv .sj i:is(.lk,.ct){background:color-mix(in srgb,var(--j-g) 40%,var(--j-well));box-shadow:none}
 .mjv .sj i.x{background:transparent;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--j-mut) 45%,transparent)}
 .mjv .sj i.kini{width:14px;height:14px;margin:-1px;background:conic-gradient(var(--j-g) var(--p,0%),color-mix(in srgb,var(--j-g) 22%,var(--j-well)) 0);box-shadow:none;
   -webkit-mask:radial-gradient(circle,transparent 4px,#000 4.5px);mask:radial-gradient(circle,transparent 4px,#000 4.5px)}
@@ -281,3 +281,14 @@ html:not(#s3) .mjv .lt-d{margin-top:12px;cursor:default}
 .lt-i{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--gold2);color:var(--gold)}
 .lt-i svg{width:15px;height:15px}.lt-i.ok{background:var(--accs);color:var(--acc)}
 .lt-h .lg{justify-content:flex-start;gap:12px}.lt-h .group+.btn{margin-top:16px}
+
+/* ---------- Susun semula baki & Mod cuti (v40) ---------- */
+html:not(#s3) .mjv .addq.ak.bk.atas{margin:0 0 12px}
+html:not(#s3) .mjv .addq.ak.bk>i{background:var(--j-amb-bg);color:var(--j-amb)}
+html:not(#s3) .mjv .tj.ct{margin-bottom:12px}
+.mjv .tj.ct .tj-k{color:var(--j-mut)}
+.mjv :is(.wk-t,.jleg,.jr2) .t-c{background:var(--j-mut);border-radius:2px}
+.hl .bk-l{display:flex;flex-direction:column;align-items:center;margin-top:8px;text-align:center}
+.hl .bk-l small{font-size:12.5px;line-height:1.4;color:var(--muted)}
+.hl .ct-s{margin-top:4px}
+.hl .ct-n{margin:4px 0 14px;font-size:14px;line-height:1.5;text-align:center;color:var(--muted)}

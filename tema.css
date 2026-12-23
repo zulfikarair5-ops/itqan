@@ -130,7 +130,7 @@ button.lg.hd{width:100%;background:none;border:0;border-top:1px solid var(--line
 .lg.hd .tg-ok{flex:none}.lg.hd .chev{font-style:normal;color:var(--muted);font-size:20px}
 .sect .link{font-size:13px;letter-spacing:0;text-transform:none}
 .sj .row{margin-top:4px}.sj .sect{margin-top:18px}.sjp .lt{font-size:12.5px;text-align:right}
-.sj .tp button{height:auto;min-height:52px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}.sj .tp small{font-size:12px;font-weight:500;color:var(--muted)}
+:is(.sj,.hl) .tp button{height:auto;min-height:52px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}:is(.sj,.hl) .tp small{font-size:12px;font-weight:500;color:var(--muted)}
 .sj .row{flex-direction:column;gap:0}
 .sj .sjh .row{flex:1 1 100%;flex-direction:row;gap:10px;margin:6px 0 0}.sjh .f{margin-top:0}
 /* Pengukur muka surat ulangan */
@@ -249,7 +249,7 @@ html[data-mode=light] .wd i.ada{box-shadow:0 0 8px rgba(117,251,132,.9)}
 .kon h3{margin:0 0 12px;font-size:16px}.kon .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
 .kon .two div{padding:12px;border-radius:14px;background:var(--surf);border:1px solid var(--line)}.kon .two b{display:block;font-size:24px;color:var(--ink)}.kon .two span{font-size:12.5px;color:var(--muted)}
 .kon .cal{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}.kon .cal i{aspect-ratio:1;border-radius:5px;background:var(--line)}
-.kon .cal i.ada{background:var(--acc)}.kon .cal i.lk{background:color-mix(in srgb,var(--acc) 35%,transparent)}
+.kon .cal i.ada{background:var(--acc)}.kon .cal i:is(.lk,.ct){background:color-mix(in srgb,var(--acc) 35%,transparent)}
 .kon p{margin:10px 0 0;font-size:12.5px;color:var(--muted)}
 /* Jadual: Hari ini / Minggu ni / Bulan ni, rancangan khusus */
 .wk-t .t-k{background:#5b9dff}html[data-mode=light] .wk-t .t-k{background:#2f6fd6}

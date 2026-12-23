@@ -192,3 +192,54 @@ test('juzuk sama sebagai baki dan tugas hari ini: rekod penuh menutup kedua-duan
   s=mk();J.rekodBaca(s,'baki',1,20,D(4));A.deepEqual(j1(s).map(x=>[x[0],x[3]]),[['hari',true]]);A.deepEqual(J.ulangJuz(s,D(4),D(4)),{1:1});
   s=mk();J.rekodBaca(s,'hari',1,12,D(4));A.deepEqual(j1(s),[['baki',13,20,false],['hari',13,20,false]]);
   s=mk();J.rekodBebas(s,1,1,20,D(4));A.deepEqual(j1(s).map(x=>[x[0],x[3]]),[['hari',true]])});
+
+/* ---- susun semula baki ---- */
+const BK=(s,d)=>J.ulangan(s,d).filter(x=>x.k==='baki').map(x=>[x.juz,x.dari,x.ke]);
+const timbun=()=>{const s=S([1,2,3,4,5,6]);for(let i=0;i<4;i++)J.gulung(s,D(i));return s};   // hari D(3): baki juzuk 1, 2, 3
+test('agih baki: 10 ms sehari, paling lama dahulu, juzuk harian tidak berubah, tamat sendiri',()=>{
+  const s=timbun();A.equal(J.jumBaki(s),60);A.equal(BK(s,D(3)).length,3);
+  A.ok(J.agihBaki(s,10,D(3)));A.deepEqual(BK(s,D(3)),[[1,1,10]]);A.equal(T(s,3).juz,4);
+  // Rekod sebahagian, kemudian habis: tiada tugas baki tambahan hari itu.
+  J.rekodBaca(s,'baki',1,4,D(3));A.deepEqual(BK(s,D(3)),[[1,5,10]]);J.rekodBaca(s,'baki',1,10,D(3));A.deepEqual(BK(s,D(3)),[]);
+  U(s,3);A.equal(J.hariIni(s,D(3)).tinggal,0);A.equal(J.jumBaki(s),50);
+  for(let i=4;i<9;i++){const L=BK(s,D(i));A.equal(L.reduce((t,x)=>t+x[2]-x[1]+1,0),10);L.forEach(x=>J.rekodBaca(s,'baki',x[0],x[2],D(i)));U(s,i)}
+  J.gulung(s,D(9));A.deepEqual([s.tunggak,s.agih],[[],null]);A.equal(J.ulangJuz(s,D(3),D(9))[1],2)});   // baki + giliran juzuk 1
+test('agih baki: kuota merentas juzuk, hari terlepas tidak menambah kuota, baki baru masuk agihan',()=>{
+  const s=timbun();J.rekodBaca(s,'baki',1,17,D(3));J.agihBaki(s,7,D(3));A.deepEqual(BK(s,D(3)),[[1,18,20],[2,1,4]]);
+  A.deepEqual(BK(s,D(4)),[[1,18,20],[2,1,4]]);A.equal(J.jumBaki(s),63);
+  J.agihBaki(s,0,D(4));A.equal(BK(s,D(4)).length,4)});
+test('agih baki: batal rekod terakhir memulihkan baki dan agihan; simpanan kekal',()=>{
+  const s=S([1,2,3]);J.gulung(s,H);J.gulung(s,D(1));J.agihBaki(s,20,D(1));J.rekodBaca(s,'baki',1,20,D(1));J.gulung(s,D(1));A.equal(s.agih,null);
+  J.batal(s);A.deepEqual(BK(s,D(1)),[[1,1,20]]);A.equal(s.agih.n,20);
+  const k=J.bersih(JSON.parse(JSON.stringify(s)));A.deepEqual(k.agih,s.agih);A.equal(J.bersih({...s,agih:{n:'<b>',d:'x',L:3}}).agih,null)});
+test('gugurkan baki: baki kosong, giliran kekal',()=>{
+  const s=timbun(),g=s.gilir.slice();A.ok(J.gugurBaki(s,D(3)));A.deepEqual(BK(s,D(3)),[]);A.deepEqual(s.gilir,g);A.equal(T(s,3).juz,4);A.equal(J.gugurBaki(s,D(3)),false)});
+/* ---- mod cuti ---- */
+test('cuti mulai hari ini: juzuk yang belum dibaca keluar semula selepas cuti, tiada baki baru',()=>{
+  const s=S();U(s,0);A.equal(T(s,1).juz,2);J.langkau(s,D(1),true);A.ok(J.setCuti(s,D(1),D(4),D(1)));
+  for(let i=1;i<5;i++){const x=J.hariIni(s,D(i));A.deepEqual([x.tinggal,x.ulang,!!x.cuti],[0,[],true])}
+  A.deepEqual([s.tunggak,s.lk],[[],[]]);A.deepEqual(J.seterusnya(s,D(1),2).map(x=>[x.juz,x.d]),[[2,D(5)],[3,D(6)]]);
+  A.deepEqual([J.ulangPada(s,D(1),D(4)),J.ulangPada(s,D(1),D(5)),J.ulangPada(s,D(1),D(6))],[[],[2],[3]]);
+  A.equal(T(s,5).juz,2)});
+test('cuti: bacaan separuh jadi baki selepas cuti; baki lama ditahan; juzuk siap kekal dipapar',()=>{
+  let s=S();U(s,0,12);J.setCuti(s,H,D(2),H);A.deepEqual(J.ulangan(s,D(1)),[]);A.deepEqual(J.ulangan(s,D(3)).map(x=>[x.k,x.juz,x.dari]),[['baki',1,13],['hari',2,1]]);
+  s=S();U(s,0);J.setCuti(s,H,D(2),H);A.equal(J.ulangan(s,H)[0].siap,true)});
+test('cuti: tamat awal, batal sebelum mula, tarikh tidak sah',()=>{
+  const s=S();U(s,0);J.setCuti(s,D(1),D(9),D(1));A.ok(J.tamatCuti(s,D(3)));A.deepEqual(s.cuti,[{dari:D(1),ke:D(2)}]);A.equal(T(s,3).juz,2);
+  J.setCuti(s,D(5),D(6),D(3));A.equal(T(s,3).juz,2);J.setCuti(s,D(7),D(8),D(3));A.equal(s.cuti.length,2);J.tamatCuti(s,D(3));A.equal(s.cuti.length,1);
+  A.equal(J.setCuti(s,D(5),D(4),D(3)),null);A.equal(J.setCuti(s,D(1),D(2),D(3)),null)});
+test('cuti: streak tidak putus dan tidak bertambah',()=>{
+  const s=S();U(s,0);U(s,1);J.setCuti(s,D(2),D(5),D(2));A.deepEqual(J.berturut(s,D(4)),{kini:2,terpanjang:2,hariIni:true});
+  A.deepEqual(J.jejak(s,D(3),4).map(x=>x.v),['ada','ada','ct','ct']);U(s,6);A.deepEqual([J.berturut(s,D(6)).kini,J.berturut(s,D(6)).terpanjang],[3,3])});
+test('cuti: hafalan Rabu hingga Selasa bersambung pada blok yang sama, anggaran siap bergerak seminggu',()=>{
+  const s=J.rancang(S(),5,20,IS,1,10),a0=J.anggarSiap(s.plan,s.cuti);J.rekodHafal(s,IS);J.rekodHafal(s,E(1));
+  J.setCuti(s,E(2),E(8),E(2));const h=i=>{const x=J.hafal(s,E(i));return x.rehat?!!x.cuti:[x.dari,x.ke]};
+  A.deepEqual([2,3,4,5,6,7,8].map(h),Array(7).fill(true));A.deepEqual([9,10,11,12,14].map(h),[[6,10],[6,10],[1,10],[1,10],[11,15]]);
+  A.equal(J.anggarSiap(s.plan,s.cuti),J.tambah(a0,7));A.equal(J.sasaran(s,E(8)),5)});
+test('cuti: dua hari sahaja tidak menggerakkan minggu; seminggu penuh dan sebulan bergerak ikut minggu',()=>{
+  const s=J.rancang(S(),5,20,IS,1,5),w=i=>J.minggu(s.plan,E(i),s.cuti).a;
+  J.setCuti(s,E(0),E(1),IS);A.equal(w(7),6);J.setCuti(s,E(0),E(4),IS);A.deepEqual([w(7),w(14)],[1,6]);
+  J.setCuti(s,E(0),E(27),IS);A.deepEqual([w(28),w(35)],[1,6]);A.equal(J.anggarSiap(s.plan,s.cuti),E(28+21+4))});
+test('import cuti: tarikh rosak dan julat melampau dibuang',()=>{
+  const s=S();A.deepEqual(J.bersih({...s,cuti:[{dari:D(1),ke:D(2)},{dari:D(2),ke:D(1)},{dari:'<b>',ke:D(1)},{dari:'0001-01-01',ke:'9999-01-01'},null]}).cuti,[{dari:D(1),ke:D(2)}]);
+  A.deepEqual(J.bersih({...s,cuti:'x'}).cuti,[])});
