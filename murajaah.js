@@ -101,7 +101,7 @@ function helai(tajuk,isi){tutup();dlg=document.createElement('dialog');dlg.class
 const nAyat=L=>new Set(L.map(n=>n.surah+':'+n.ayah)).size;
 // Tiga perkataan pertama ayat, supaya ayat dikenali tanpa membuka catatan.
 const awalAyat=n=>`<span class="aw dn-a" dir="rtl" lang="ar">${c.ayHead(c.gIdx(n.surah,n.ayah),3)}</span>`;
-function notaHTML(L){return L.length?`<div class="sect">${t('mjLemahN',nAyat(L))}</div><div class="group">${L.slice(0,12).map(n=>`<button class="dn" data-nota="${esc(n.id)}"><span><b>${esc(c.sName(n.surah))} : ${n.ayah}</b>${awalAyat(n)}<small class="dn-s" dir="auto">${esc(n.perkataan||c.katName(n.kategori))}</small></span><em class="chev" aria-hidden="true">›</em></button>`).join('')}</div>`:''}
+function notaHTML(L){return L.length?`<div class="sect">${t('mjLemahN',nAyat(L))}</div><div class="group">${L.slice(0,12).map(n=>`<button class="dn" data-nota="${esc(n.id)}"><span><b>${esc(c.sName(n.surah))} : ${n.ayah}${c.kaliHTML(n)}</b>${awalAyat(n)}<small class="dn-s" dir="auto">${esc(n.perkataan||c.katName(n.kategori))}</small></span><em class="chev" aria-hidden="true">›</em></button>`).join('')}</div>`:''}
 // balik: fungsi untuk buka semula helai ini bila pengguna tekan kembali dari catatan.
 const kembali=f=>({r:'murajaah',l:t('tabMj'),f});
 function ikatNota(d,balik){d.querySelectorAll('[data-nota]').forEach(b=>b.onclick=()=>{const id=b.dataset.nota;tutup();c.bukaNota(id,balik&&kembali(balik))})}
@@ -149,13 +149,14 @@ function hTanda(j,dari,ke,balik){
   d.classList.add('tk');const g=i=>d.querySelector('#'+i),ps=x=>p0(j)+x-1;
   const ayat=x=>{const A=Q().as,a=Q().ps[ps(x)-1],b=ps(x)<604?Q().ps[ps(x)]:Infinity;return A.map((_,i)=>i).filter(i=>A[i]<b&&(i+1<A.length?A[i+1]:Infinity)>a)};
   const nama=i=>`${c.sName(c.surOf(i))} : ${c.ayNo(i)}`;
-  const kat=i=>`<div class="tk-c" role="group">${c.KAT.map(k=>`<button data-k="${esc(k)}" data-g="${i}" aria-pressed="${T.get(i)===k}">${esc(c.katName(k))}</button>`).join('')}</div>`;
+  // Ayat yang sudah bercatatan: tunjuk catatan itu; jenis dan teksnya kekal, jadi tiada pilihan jenis.
+  const kat=i=>{const n=c.adaNota(i);return n?`<div class="ada-n"><span dir="auto">${esc([c.katName(n.kategori),n.perkataan].filter(Boolean).join(' · '))}</span><small>${t('adaS',c.kaliN(n)+1)}</small></div>`:katBaru(i)};
+  const katBaru=i=>`<div class="tk-c" role="group">${c.KAT.map(k=>`<button data-k="${esc(k)}" data-g="${i}" aria-pressed="${T.get(i)===k}">${esc(c.katName(k))}</button>`).join('')}</div>`;
   const tekan=i=>{if(T.has(i)&&(tkCara==='a'||kini===i)){T.delete(i);kini=null}else{if(!T.has(i))T.set(i,'Perkataan');kini=i}segar()};
   function segar(){
     d.querySelectorAll('[data-tc]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tc===tkCara));
     d.querySelectorAll('[data-m]').forEach(b=>{const x=+b.dataset.m;b.setAttribute('aria-pressed',x===m);b.classList.toggle('ada',ayat(x).some(i=>T.has(i)))});
-    const lama=new Set(lemah(j,m,m).map(n=>c.gIdx(n.surah,n.ayah)));
-    if(tkCara==='a'){g('tk-i').innerHTML=`<div class="tk-l">${ayat(m).map(i=>`<div class="tk-r${T.has(i)?' on':''}"><button data-a="${i}" aria-pressed="${T.has(i)}"><b>${c.ayNo(i)}</b><span><small>${esc(nama(i))}${lama.has(i)?` · ${t('mjTkAda')}`:''}</small><em dir="rtl" lang="ar">${c.ayHead(i,5)}</em></span></button>${T.has(i)?kat(i):''}</div>`).join('')}</div>`;g('tk-k').innerHTML=''}
+    if(tkCara==='a'){g('tk-i').innerHTML=`<div class="tk-l">${ayat(m).map(i=>`<div class="tk-r${T.has(i)?' on':''}"><button data-a="${i}" aria-pressed="${T.has(i)}"><b>${c.ayNo(i)}</b><span><small>${esc(nama(i))}${c.adaNota(i)?` · ${t('mjTkAda')}`:''}</small><em dir="rtl" lang="ar">${c.ayHead(i,5)}</em></span></button>${T.has(i)?kat(i):''}</div>`).join('')}</div>`;g('tk-k').innerHTML=''}
     else{g('tk-i').querySelectorAll('span[data-g]').forEach(e=>e.classList.toggle('slh',T.has(+e.dataset.g)));
       g('tk-k').innerHTML=kini!==null&&T.has(kini)?`<b>${esc(nama(kini))}</b>${kat(kini)}`:''}
     g('tk-w').textContent='';amaran=0;g('tk-ok').disabled=!T.size;g('tk-ok').textContent=t('mjTkSimpan',T.size)}
@@ -538,7 +539,7 @@ function cerahHTML(){
 function hCerah(j,p){
   const L=lemah(j,p,p);
   const d=helai(`${t('juzN',j)} · ${t('ms',p,p)}`,`<p class="sub">${mush(j,p,p)} · ${esc(surah(j,p,p))} · ${t('mjSalahN',L.length)}</p>
-    ${L.length?`<div class="group">${L.map(n=>`<button class="dn" data-nota="${esc(n.id)}"><span><b>${esc(c.sName(n.surah))} : ${n.ayah} · ${esc(c.katName(n.kategori))}</b>${awalAyat(n)}<small class="dn-s" dir="auto">${esc(n.perkataan||'')}</small></span><em class="chev" aria-hidden="true">›</em></button>`).join('')}</div>`:`<p class="kos">${t('mjTiadaSalah')}</p>`}
+    ${L.length?`<div class="group">${L.map(n=>`<button class="dn" data-nota="${esc(n.id)}"><span><b>${esc(c.sName(n.surah))} : ${n.ayah} · ${esc(c.katName(n.kategori))}${c.kaliHTML(n)}</b>${awalAyat(n)}<small class="dn-s" dir="auto">${esc(n.perkataan||'')}</small></span><em class="chev" aria-hidden="true">›</em></button>`).join('')}</div>`:`<p class="kos">${t('mjTiadaSalah')}</p>`}
     <button class="btn ghost" id="hl-c" style="margin-top:14px">${t('mjTambahC')}</button>`);
   ikatNota(d,()=>hCerah(j,p));
   d.querySelector('#hl-c').onclick=()=>{tutup();c.tambahNota(p0(j)+p-1,kembali(()=>hCerah(j,p)))}}

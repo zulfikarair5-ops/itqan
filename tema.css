@@ -282,3 +282,8 @@ html:not(#s3) .tk-s{grid-template-columns:1fr 1fr;margin:0 0 12px}
 .tk-f #tk-k>b{display:block;margin:0 0 8px;font-size:14px}.tk-f .tk-c{padding:0 0 10px}
 .tk-m span[data-g]{cursor:pointer}.tk-m .slh{color:var(--bad)!important}
 .tk-f p{margin:0 0 10px;font-size:14px;font-weight:600;color:var(--bad)}.tk-f p:empty{display:none}
+/* Catatan berulang pada ayat yang sama */
+.kali{display:inline-block;padding:2px 8px;border-radius:99px;font-style:normal;font-size:11.5px;font-weight:650;line-height:1.4;letter-spacing:0;text-transform:none;white-space:nowrap;vertical-align:middle;color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.ada-n{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--soft)}
+.ada-n b,.ada-n span,.ada-n small{display:block}.ada-n span{font-size:16px;white-space:pre-line;overflow-wrap:anywhere}.ada-n small{margin-top:4px;font-size:13px;color:var(--muted)}
+.tk-r .ada-n{margin:0 10px 10px}.tk-f .ada-n{margin:0 0 10px}

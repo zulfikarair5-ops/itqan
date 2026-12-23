@@ -473,6 +473,54 @@ test('skrin app', { skip: !chromium && 'Playwright tiada' }, async t => {
     A.deepEqual(ralat, []); await c.close();
   });
 
+  await t.test('Satu catatan aktif bagi setiap ayat: Tanda kesalahan dan borang menaikkan kiraan, teks dan jenis kekal', async () => {
+    const mj = { v: 3, sedia: true, plan: null, gilir: [4, 5], ul: { d: hari(), juz: 4, dari: 1, ke: 20, baca: 0 }, tunggak: [], akhir: {}, log: [], lk: [] };
+    const nota = (id, ayah, o) => ({ id, surah: 3, ayah, kategori: 'Perkataan', lain: '', perkataan: '', ulangan: [1, 0, 0, 0, 0], selesai: false, dibuat: '2026-12-01T00:00:00.000Z', ...o });
+    const { c, p, ralat } = await buka(process.env.GELAP ? 'dark' : 'light', { 'itqan.mj': mj, 'itqan.notes': [
+      nota('asal', 112, { perkataan: 'الذلة أين ما' }),
+      nota('kosong', 116, { kategori: 'Ayat Mutasyabihat' }), nota('teks', 116, { perkataan: 'teks saya' }),
+      nota('arkib', 113, { arkib: true, selesai: true })] });
+    const semua = () => p.evaluate(() => JSON.parse(localStorage.getItem('itqan.notes')));
+    const gambar = async n => { if (process.env.GAMBAR_DIR) await p.screenshot({ path: `${process.env.GAMBAR_DIR}/${n}.png` }); };
+    await tab(p, 'murajaah');
+    await p.locator('.tj [data-tg=ulang]').click(); await p.click('#hl-tk'); await p.click('[data-m="3"]');
+    await p.locator('[data-a]', { hasText: 'Imran : 112' }).click();
+    A.match(await p.locator('.tk-r.on').innerText(), /pernah dicatat[\s\S]*الذلة أين ما[\s\S]*dikira 2 kali salah/);
+    A.equal(await p.locator('.tk-r.on [data-k]').count(), 0, 'jenis lama kekal, jadi tiada pilihan jenis');
+    await p.locator('.tk-r.on').evaluate(e => e.scrollIntoView({ block: 'center' })); await gambar('1-tanda');
+    await p.locator('[data-a]', { hasText: 'Imran : 113' }).click();
+    await p.locator('[data-a]', { hasText: 'Imran : 114' }).click();
+    await p.click('[data-m="4"]'); await p.locator('[data-a]', { hasText: 'Imran : 116' }).click();
+    await p.click('#tk-ok');
+    let n = await semua(); const cari = i => n.find(x => x.id === i);
+    A.equal(n.length, 6, 'hanya 113 (dalam Arkib) dan 114 mendapat catatan baru');
+    A.equal(cari('asal').kali, 2); A.equal(cari('asal').perkataan, 'الذلة أين ما'); A.equal(cari('asal').kategori, 'Perkataan');
+    A.deepEqual(cari('asal').ulangan, [1, 0, 0, 0, 0]);
+    A.equal(cari('teks').kali, 2, 'catatan berteks didahulukan'); A.equal(cari('kosong').kali, undefined);
+    A.equal(cari('arkib').arkib, true);
+    await p.locator('dialog .hl-x').click();
+    await p.locator('.seg button', { hasText: 'Peta juzuk' }).first().click(); await p.locator('[data-cp="3"]').click(); await p.waitForTimeout(400);
+    A.equal(await p.locator('dialog .dn', { hasText: 'Imran : 112' }).count(), 1);
+    A.match(await p.locator('dialog .dn', { hasText: 'Imran : 112' }).innerText(), /2 kali salah/);
+    await gambar('2-peta');
+    // Borang Tambah catatan: ayat pertama muka surat, kemudian pilih 112.
+    await p.click('#hl-c'); await p.waitForSelector('#nf'); await p.selectOption('#fa', '112');
+    A.match(await p.locator('#f-ada').innerText(), /sudah ada catatan[\s\S]*3 kali salah/); A.equal(await p.locator('#fk').count(), 0);
+    await p.waitForTimeout(300); await p.locator('#f-ada').scrollIntoViewIfNeeded(); await gambar('3-borang');
+    await p.fill('#fw', 'tambahan'); await p.click('#nf [type=submit]'); await p.waitForTimeout(400);
+    n = await semua(); A.equal(n.length, 6); A.equal(cari('asal').kali, 3); A.equal(cari('asal').perkataan, 'الذلة أين ما\ntambahan');
+    await p.locator('dialog .dn', { hasText: 'Imran : 112' }).click(); await p.waitForTimeout(400);
+    A.match(await p.locator('.dhead').innerText(), /3 kali salah[\s\S]*salah lagi/); await gambar('4-catatan');
+    // Sandaran membawa kiraan bersama.
+    await tab(p, 'library'); await gambar('5-senarai');
+    await p.locator('.datab summary').click();
+    await p.setInputFiles('#im', { name: 's.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ nota: [{ ...cari('asal'), id: 'salinan' }, { ...n[0], id: 'jahat', kali: '<b>x', salahLagi: '<b>x' }] })) });
+    await p.waitForTimeout(400);
+    n = await semua(); A.equal(cari('salinan').kali, 3); A.ok(cari('salinan').salahLagi); A.equal(cari('jahat').kali, undefined); A.equal(cari('jahat').salahLagi, undefined);
+    A.deepEqual(ralat, []);
+    await c.close();
+  });
+
   await t.test('Catatan: skrin dilukis', async () => {
     const { c, p, ralat } = await buka();
     await tab(p, 'library');
