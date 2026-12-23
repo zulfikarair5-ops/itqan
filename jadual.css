@@ -51,7 +51,6 @@ html:not(#s3) .mjv .stj{display:flex;flex-direction:column;gap:10px;padding:12px
 .mjv .sj.kini small{color:var(--j-ink);font-weight:700}
 .mjv .sj i{width:12px;height:12px;border-radius:50%;background:var(--j-well);box-shadow:var(--j-well-sh)}
 .mjv .sj i.ada{background:var(--j-g);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 1px 3px rgba(35,170,75,.35)}
-.mjv .sj i.lk{background:color-mix(in srgb,var(--j-g) 40%,var(--j-well));box-shadow:none}
 .mjv .sj i.x{background:transparent;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--j-mut) 45%,transparent)}
 .mjv .sj i.kini{width:14px;height:14px;margin:-1px;background:conic-gradient(var(--j-g) var(--p,0%),color-mix(in srgb,var(--j-g) 22%,var(--j-well)) 0);box-shadow:none;
   -webkit-mask:radial-gradient(circle,transparent 4px,#000 4.5px);mask:radial-gradient(circle,transparent 4px,#000 4.5px)}

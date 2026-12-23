@@ -23,7 +23,7 @@ App murajaah peribadi, disalin daripada [Shafawi](https://github.com/zulfikarair
 - Satu catatan aktif bagi setiap ayat: mencatat ayat yang sudah bercatatan (borang Catatan atau Tambah Catatan dalam Rekod) menaikkan kiraan "N kali salah" pada catatan itu; jenis dan teksnya kekal. Catatan berganda daripada versi lama tidak digabung sendiri; butang Gabung pada halaman catatan menyatukannya dan mengarkibkan yang lain. Catatan dalam Arkib tidak disentuh; ayat itu mendapat catatan baru.
 - Latih ayat lemah (kad dalam Hari ini, selepas ada rekod): sehingga tiga ayat bercatatan daripada muka surat yang dibaca hari itu, ulangan paling sedikit dahulu. Pengguna menyambung dari ingatan, semak, kemudian tanda. "Dapat" menanda satu ulangan pada catatan; setiap ayat ditanya sekali sehari.
 - Gerakan selepas rekod penuh (bar, tanda siap, api streak, kotak juzuk) hanya paparan; ia tidak dimainkan jika Reduce Motion dihidupkan.
-- Hari berturut-turut: hari dikira jika ada sebarang rekod atau hari itu dilangkau ("Langkau hari ini"). Hari ini yang belum direkod tidak memutuskan kiraan. Kad kecil di Jadual, kad Konsistensi (30 hari) di Rekod.
+- Hari berturut-turut: hari dikira jika ada sebarang rekod. Langkau hari ini tanpa membaca apa-apa memutuskan kiraan. Hari ini yang belum direkod tidak memutuskan kiraan. Kad kecil di Jadual, kad Konsistensi (30 hari) di Rekod.
 - Statistik (tab Kalendar): jumlah muka surat diulang minggu ini, bulan ini, dan purata sehari 30 hari lepas.
 - Juzuk yang sedang dihafal masuk giliran sebagai separuh pertama sebaik separuh itu siap.
 - Hafalan baru ikut templat mingguan (minggu bermula Isnin), dua pilihan:

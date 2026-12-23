@@ -16,7 +16,7 @@ const RENTAK=[10,5];                // muka surat baru seminggu: 10 = siap 2 min
 // ul: tugas ulangan hari ini {d, juz, dari, ke, baca}; baca = muka surat terakhir yang sudah diulang.
 // tunggak: baki muka surat hari-hari lepas [{juz, dari, ke}], dibawa ke hari berikutnya tanpa menahan giliran.
 // akhir: tarikh terakhir setiap juzuk diulang {d}.
-// lk: tarikh hari yang dilangkau ("Langkau hari ni"), supaya kiraan hari berturut-turut tidak putus.
+// lk: tarikh hari yang dilangkau ("Langkau hari ini"). Disimpan sahaja; tidak dikira dalam streak (v40).
 // rc: rancangan khusus, ulangan tambahan di luar giliran pada tarikh tertentu [{id, d, juz, dari, ke}].
 //   Kemajuan dikira daripada rekod 'bebas' yang membawa rc = id, jadi batal rekod turut membatalkan kemajuannya.
 // agih: agihan baki {n, d, L}; n = muka surat baki sehari, L = bahagian baki untuk hari d [{juz, dari, ke}]. null = semua baki keluar sekali gus.
@@ -90,7 +90,7 @@ function rekodBaca(s,k,juz,ke,hi,iso){
   else{const x=s.tunggak.find(y=>y.juz===juz);if(!x||ke<x.dari||ke>x.ke)return null;dari=x.dari;habis=!!tutupBaki(s,juz,dari,ke).habis;if(tutupHari(s,juz,dari,ke,hi).habis)habis=true}
   s.akhir[juz]={d:hi};
   return tolak(s,{jenis:'ulang',juz,dari,ke,lama,...(habis?{habis:true}:{})},hi,iso)}
-// Langkau ulangan juzuk hari ini (ya=false untuk batal). Muka surat yang belum dibaca jadi baki esok, bersama juzuk seterusnya; hari berturut-turut tidak putus.
+// Langkau ulangan juzuk hari ini (ya=false untuk batal). Muka surat yang belum dibaca jadi baki esok, bersama juzuk seterusnya. Hari tanpa sebarang rekod memutuskan streak, dilangkau atau tidak.
 function langkau(s,hi,ya){gulung(s,hi);const u=s.ul;if(!u||u.d!==hi||u.baca>=u.ke)return false;s.lk=(s.lk||[]).filter(x=>x!==hi);if(ya){u.langkau=true;s.lk.push(hi)}else delete u.langkau;return true}
 // Juzuk cerah yang habis diulang (termasuk yang dihabiskan melalui baki) dari tarikh a hingga b.
 const kiraUlang=(s,a,b)=>s.log.filter(l=>l.jenis==='ulang'&&l.habis&&l.d>=a&&l.d<=b).length;
@@ -108,14 +108,14 @@ function ulangPada(s,hi,d){gulung(s,hi);if(d===hi)return s.ul?[s.ul.juz]:[];
 const jumlahMs=(s,a,b)=>s.log.filter(l=>(l.jenis==='ulang'||l.jenis==='bebas')&&l.d>=a&&l.d<=b).reduce((t,l)=>t+l.ke-l.dari+1,0);
 
 /* ---- hari berturut-turut ----
-   Hari dijaga = ada sebarang rekod (ulangan, hafalan, bacaan lain) atau hari itu dilangkau.
+   Hari dijaga = ada sebarang rekod (ulangan, hafalan, bacaan lain). Langkau tanpa membaca apa-apa memutuskan kiraan.
    Hari ini yang belum direkod tidak memutuskan kiraan sehingga hari itu berlalu. */
-function hariJaga(s){const o={};(s.lk||[]).forEach(d=>{o[d]='lk'});s.log.forEach(l=>{o[l.d]='ada'});return o}
+function hariJaga(s){const o={};s.log.forEach(l=>{o[l.d]='ada'});return o}
 function berturut(s,hi){
   const o=hariJaga(s);let d=o[hi]?hi:tambah(hi,-1),kini=0;while(o[d]){kini++;d=tambah(d,-1)}
   let lama=0,run=0,sblm=null;Object.keys(o).filter(x=>x<=hi).sort().forEach(x=>{run=sblm&&beza(sblm,x)===1?run+1:1;sblm=x;if(run>lama)lama=run});
   return {kini,terpanjang:Math.max(lama,kini),hariIni:!!o[hi]}}
-// Status n hari terakhir hingga hi (lama ke baru): 'ada' | 'lk' | ''.
+// Status n hari terakhir hingga hi (lama ke baru): 'ada' | ''.
 const jejak=(s,hi,n)=>{const o=hariJaga(s);return Array.from({length:n},(_,i)=>{const d=tambah(hi,i-n+1);return {d,v:o[d]||''}})};
 
 /* ---- hafalan baru: templat mingguan ikut blok 5 muka surat ----
