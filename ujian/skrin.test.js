@@ -614,6 +614,52 @@ test('skrin app', { skip: !chromium && 'Playwright tiada' }, async t => {
     await c.close();
   });
 
+  await t.test('Susun dengan AI: salin, tampal jawapan, tiada apa berubah sebelum setuju, kemudian hari tebuk berjalan', async () => {
+    const nt = (id, ayah) => ({ id, surah: 28, ayah, kategori: 'Perkataan', lain: '', perkataan: 'rahsia', ulangan: [0, 0, 0, 0, 0], selesai: false, dibuat: hari(-3) + 'T10:00:00Z' });
+    const mj = { v: 3, sedia: true, plan: null, gilir: [1, 2, 3], ul: null, tunggak: [], akhir: {}, log: [], lk: [] };
+    const hf = [[1, 4], [5, 8], [9, 12], [1, 6], [7, 12], [13, 16], [17, 20]].map(([dari, ke], i) => ({ tarikh: hari(i), dari, ke }));
+    const jawapan = { jawapan: 'Boleh. <img src=x onerror=alert(1)> Saya mula hari ini.', hafalan: { juz: 20, sudah: 0, hari: hf }, ulangan: [], tebuk: [0, 3, 6].map(i => ({ tarikh: hari(i), juz: 20, bil: 5 })) };
+    for (const mod of ['light', 'dark']) {
+      const { c, p, ralat, luar } = await buka(mod, { 'itqan.mj': mj, 'itqan.notes': [nt('a', 20), nt('b', 30)] });
+      const gambar = async n => { if (process.env.GAMBAR_DIR) await p.screenshot({ path: `${process.env.GAMBAR_DIR}/${n}-${mod}.png` }); };
+      // Papan klip palsu: simpan teks yang disalin.
+      await p.evaluate(() => Object.defineProperty(navigator, 'clipboard', { value: { writeText: async x => { window.klip = x; } } }));
+      const simpan = () => p.evaluate(() => localStorage['itqan.mj']);
+      await tab(p, 'murajaah');
+      await p.click('[data-mj=ai]'); A.ok(await p.locator('#hl-ok').isDisabled());
+      await p.fill('#ai-t', 'Nak hafal juzuk 20 dalam seminggu. Sabtu dan Ahad ulang. Setiap tiga hari ada tebuk ayat salah.'); await p.waitForTimeout(300); await gambar('ai-1-minta');
+      await p.click('#hl-ok'); await p.waitForSelector('#ai-p');
+      const klip = await p.evaluate(() => window.klip); A.match(klip, /juzuk 20 dalam seminggu/); A.ok(!klip.includes('rahsia'));
+      A.equal(await p.getAttribute('#ai-b', 'href'), 'https://claude.ai/new');
+      await p.waitForTimeout(2300); await gambar('ai-2-langkah');
+      // App ditutup semasa pengguna dalam Claude: buka semula terus ke langkah menampal.
+      await p.reload(); await p.waitForSelector('#view .loading', { state: 'detached' }); await tab(p, 'murajaah'); await p.click('[data-mj=ai]');
+      const lama = await simpan();
+      await p.fill('#ai-p', 'Maaf'); await p.click('#hl-ok'); A.match(await p.locator('.ai-e').innerText(), /tidak dijumpai/);
+      await p.fill('#ai-p', '```json\n' + JSON.stringify(jawapan) + '\n```'); await p.waitForSelector('.ai-c'); await p.waitForTimeout(300); await gambar('ai-3-cadangan');
+      A.equal(await simpan(), lama, 'belum disimpan sebelum setuju');
+      A.equal(await p.evaluate(() => JSON.parse(localStorage['itqan.ai']).sembang.length), 1);
+      A.equal(await p.locator('.ai-c .lg').count(), 7); A.equal(await p.locator('.ai-j img').count(), 0);
+      A.ok(await p.evaluate(() => { const d = document.querySelector('dialog.hl'); return d.scrollWidth <= d.clientWidth; }), 'limpahan mendatar');
+      await p.locator('#hl-ok').scrollIntoViewIfNeeded(); await gambar('ai-4-setuju');
+      // Tutup dan buka semula: draf masih ada.
+      await p.locator('dialog.hl .hl-x').click(); await p.click('[data-mj=ai]'); A.equal(await p.locator('.ai-c').count(), 1);
+      await p.click('#hl-ok'); await p.waitForTimeout(300);
+      const s = JSON.parse(await simpan()); A.equal(s.plan.juz, 20); A.equal(s.tb.length, 3);
+      A.match(await teks(p), /Tebuk/); await gambar('ai-5-minggu');
+      await p.click('[data-jp=hari]'); await p.waitForTimeout(300);
+      A.match(await teks(p), /Juzuk 20 · 2 soalan/);
+      await p.locator('[data-tg=tebuk]').scrollIntoViewIfNeeded(); await gambar('ai-6-hari');
+      await p.click('[data-tg=tebuk]');
+      for (let i = 0; i < 2; i++) { await p.click('#lt-b'); if (!i) await gambar('ai-7-tebuk'); await p.click('[data-v="1"]'); }
+      await p.click('#lt-ok');
+      A.equal(await p.locator('[data-tg=tebuk]').count(), 0);
+      A.equal(JSON.parse(await simpan()).tb.filter(e => e.siap).length, 1);
+      A.deepEqual(ralat, []); A.deepEqual(luar, []);
+      await c.close();
+    }
+  });
+
   await t.test('Catatan: skrin dilukis', async () => {
     const { c, p, ralat } = await buka();
     await tab(p, 'library');

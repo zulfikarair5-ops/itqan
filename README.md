@@ -7,9 +7,10 @@ App murajaah peribadi, disalin daripada [Shafawi](https://github.com/zulfikarair
 | Fail | Isi |
 |---|---|
 | `jadual.js` | Logik jadual sahaja, tiada skrin |
+| `ai.js` | Teks permintaan jadual untuk app Claude dan bacaan jawapannya, tiada skrin |
 | `murajaah.js` | Tab Murajaah, kad "Hari ini", teks BM dan EN |
 | `tema.css` | Palet hijau Shafawi, rata dengan sedikit unsur kaca; gaya skrin murajaah |
-| `ujian/jadual.test.js` | Ujian logik jadual |
+| `ujian/jadual.test.js`, `ujian/ai.test.js` | Ujian logik jadual dan penyusun AI |
 
 `app.js` menyambung ciri ini di satu tempat (`window.Murajaah`), selain kad Utama, sandaran dan kunci storan. Untuk menyalin pembaikan daripada Shafawi, ubah `app.js` dan `styles.css` dan kekalkan bahagian tersebut.
 
@@ -32,6 +33,9 @@ App murajaah peribadi, disalin daripada [Shafawi](https://github.com/zulfikarair
 - Setiap hari boleh diubah sendiri (muka surat lain atau tiada hafalan). Jadual boleh disusun semula mulai minggu ini atau minggu depan; muka surat sebelum titik mula dianggap sudah dihafal.
 - Hanya muka surat yang direkod dikira dihafal. Yang tertinggal kekal belum; ia diulang dalam jadual minggu itu, dan jika masih belum direkod selepas jadual habis, ia jadi tugas sehingga juzuk lengkap.
 - Rekod: muka surat yang belum pernah dihafal direkod sebagai hafalan baru, selainnya sebagai ulangan juzuk semasa.
+- Susun dengan AI: pengguna menulis sasaran, menampal teks yang disediakan dalam app Claude, dan menampal jawapannya semula. App tidak menghubungi mana-mana pelayan. `semakAI` membuang tarikh, juzuk atau muka surat yang tidak sah; tiada apa-apa berubah sehingga "Setuju dan pasang" ditekan (`gunaAI`). Isi catatan tidak disertakan, hanya bilangannya.
+- Jadual hafalan daripada AI menetapkan setiap hari (`plan.ai` = anggaran siap); templat mingguan tidak digunakan sehingga jadual disusun semula sendiri.
+- Hari tebuk: soalan sambung ayat daripada catatan juzuk itu, sebagai tugas pada tarikhnya. Yang terlepas dibawa ke hari berikutnya sebagai satu kad. Tanpa catatan, ia dipapar tetapi tidak dikira sebagai tugas.
 
 ## Jalankan
 
