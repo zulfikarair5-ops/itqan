@@ -583,6 +583,37 @@ test('skrin app', { skip: !chromium && 'Playwright tiada' }, async t => {
     await c.close();
   });
 
+  for (const mod of ['light', 'dark']) await t.test(`Catatan: bulatan arkib jelas dan bertindak balas bila ditekan (${mod})`, async () => {
+    const nota = (id, ayah, o) => ({ id, surah: 2, ayah, kategori: 'Perkataan', lain: '', perkataan: '', ulangan: [1, 0, 0, 0, 0], selesai: false, dibuat: '2026-12-01T00:00:00.000Z', ...o });
+    const { c, p, ralat } = await buka(mod, { 'itqan.notes': [nota('a', 253), nota('b', 254), nota('c', 255), nota('d', 256, { arkib: true, selesai: true, diarkib: '2026-12-20T04:00:00.000Z' })] });
+    const gambar = async n => { if (process.env.GAMBAR_DIR) await p.screenshot({ path: `${process.env.GAMBAR_DIR}/${n}-${mod}.png` }); };
+    const tabs = () => p.locator('[data-tab]').allInnerTexts();
+    await tab(p, 'library'); await gambar('arkib-1');
+    const tekan = id => p.locator(`.ck:has([data-done=${id}])`).click();
+    // Tekan: tanda dan bilangan berubah serta-merta, kad masih ada.
+    await tekan('a'); await p.waitForTimeout(350); await gambar('arkib-2');
+    A.deepEqual(await tabs(), ['Semua 2', 'Arkib 2']);
+    A.ok(await p.locator('.note.pindah [data-done=a]').isChecked());
+    // Tekan semula sebelum kad hilang: batal.
+    await tekan('a'); await p.waitForTimeout(1500);
+    A.deepEqual(await tabs(), ['Semua 3', 'Arkib 1']);
+    A.equal(await p.locator('.note').count(), 3);
+    // Dua kad berturut-turut: kedua-duanya keluar.
+    await tekan('a'); await p.waitForTimeout(400); await tekan('b'); await p.waitForTimeout(1900);
+    A.deepEqual(await p.locator('[data-done]').evaluateAll(L => L.map(x => x.dataset.done)), ['c']);
+    // Tukar skrin sebelum kad hilang: skrin baru tidak ditimpa.
+    await tekan('c'); await tab(p, 'murajaah'); await p.waitForTimeout(1400);
+    A.equal(await p.locator('.nrow').count(), 0);
+    A.match(await teks(p), /Susun jadual anda/);
+    await tab(p, 'library'); await p.click('[data-tab=arkib]'); await p.waitForTimeout(250); await gambar('arkib-3');
+    A.equal(await p.locator('.note.ark').count(), 4);
+    A.match(await teks(p), /Diarkib 20 Dis 2026/);
+    await tekan('d'); await p.waitForTimeout(1500);
+    A.deepEqual(await tabs(), ['Semua 1', 'Arkib 3']);
+    A.deepEqual(ralat, []);
+    await c.close();
+  });
+
   await t.test('Catatan: skrin dilukis', async () => {
     const { c, p, ralat } = await buka();
     await tab(p, 'library');

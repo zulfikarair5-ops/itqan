@@ -31,7 +31,7 @@ const TX={
   noteHint:'Catat ayat yang perlu diulang.',ayah:'Ayat',katLbl:'Kategori catatan',catatan:'Catatan',writeNote:'Tulis catatan',saveNote:'Simpan catatan',saved:r=>`Catatan ${r} disimpan`,
   kat:{'Salah teka surah':'Salah teka surah','Salah kedudukan':'Salah kedudukan','Ayat Mutasyabihat':'Ayat','Perkataan':'Perkataan','Kepala ayat':'Kepala ayat','Kepala muka surat':'Kepala muka surat'},
   pageN:n=>'Muka surat '+n,revN:n=>'Ulangan '+n,doneT:'Selesai',tapDel:'Tekan lagi untuk padam',delNote:'Padam catatan',
-  fiveDone:'5 ulangan lengkap. Catatan dipindah ke Arkib.',markedDone:'Catatan dipindah ke Arkib',backActive:'Catatan dikembalikan ke Semua',deleted:'Catatan dipadam',
+  fiveDone:'5 ulangan lengkap. Catatan dipindah ke Arkib.',markedDone:'Catatan dipindah ke Arkib',arkPada:d=>'Diarkib '+d,backActive:'Catatan dikembalikan ke Semua',deleted:'Catatan dipadam',
   libSub:'Ayat lemah, ikut turutan mushaf',addNoteAria:'Tambah catatan',addNote:'＋ Catatan',filterAria:'Tapis catatan',fAktif:'Aktif',fSelesai:'Selesai',fSemua:'Semua',
   emptyList:'Tiada catatan dalam senarai ini.',noNotes:'Belum ada catatan',noNotesSub:'Catat ayat yang selalu tersangkut, kemudian tanda setiap kali anda ulang.',firstNote:'Tulis catatan pertama',demo:'Isi 3 catatan contoh untuk cuba',
   markDone:'Pindah ke Arkib',unArk:'Kembalikan ke Semua',revOf5:n=>`${n} daripada 5 ulangan`,dataBackup:'Data &amp; sandaran',exp:'Eksport sandaran',expSub:'Catatan, jadual murajaah dan skor',imp:'Import sandaran',impSub:'Pulihkan daripada fail sandaran',
@@ -71,7 +71,7 @@ const TX={
   noteHint:'Note down ayahs that need revising.',ayah:'Ayah',katLbl:'Note category',catatan:'Note',writeNote:'Write a note',saveNote:'Save note',saved:r=>`Note ${r} saved`,
   kat:{'Salah teka surah':'Wrong surah','Salah kedudukan':'Wrong position','Ayat Mutasyabihat':'Ayah','Perkataan':'Word','Kepala ayat':'Start of ayah','Kepala muka surat':'Start of page'},
   pageN:n=>'Page '+n,revN:n=>'Revision '+n,doneT:'Done',tapDel:'Tap again to delete',delNote:'Delete note',
-  fiveDone:'5 revisions complete. Note moved to Archive.',markedDone:'Note moved to Archive',backActive:'Note moved back to All',deleted:'Note deleted',
+  fiveDone:'5 revisions complete. Note moved to Archive.',markedDone:'Note moved to Archive',arkPada:d=>'Archived '+d,backActive:'Note moved back to All',deleted:'Note deleted',
   libSub:'Weak ayahs, in mushaf order',addNoteAria:'Add note',addNote:'＋ Note',filterAria:'Filter notes',fAktif:'Active',fSelesai:'Done',fSemua:'All',
   emptyList:'No notes in this list.',noNotes:'No notes yet',noNotesSub:'Note down ayahs you often get stuck on, then tick them each time you revise.',firstNote:'Write your first note',demo:'Add 3 sample notes to try',
   markDone:'Move to Archive',unArk:'Move back to All',revOf5:n=>`${n} of 5 revisions`,dataBackup:'Data &amp; backup',exp:'Export backup',expSub:'Notes, revision schedule and scores',imp:'Import backup',impSub:'Restore from a backup file',
@@ -643,6 +643,22 @@ const noteCard=(n,sub)=>{const gi=gIdx(n.surah,n.ayah),uc=n.ulangan.filter(Boole
   return `<div class="note${n.arkib?' ark':''}"><div class="nrow"><button class="open" data-open="${esc(n.id)}"><i class="star jz"><small>${t('juz')}</small>${juzOf(Q.as[gi])}</i><span class="t"><b>${esc(sName(n.surah))} : ${n.ayah}${kaliHTML(n)}</b><span class="aw" lang="ar">${ayHead(gi)}</span><span class="kl"><em class="kat">${esc(katName(n.kategori))}</em><em class="dt">${esc(sub)}</em></span><span class="ub" aria-label="${t('revOf5',uc)}">${n.ulangan.map(u=>`<i${u?' class="on"':''}></i>`).join('')}<em>${uc}/5</em></span></span></button><label class="ck" aria-label="${n.arkib?t('unArk'):t('markDone')}"><input type="checkbox" class="rk" data-done="${esc(n.id)}"${n.arkib?' checked':''}></label></div></div>`};
 function bindOpen(){V.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{openNote=b.dataset.open;editing=false;ndView=0;go('notad')})}
 
+// Bulatan arkib: tanda ✓ dan bilangan tab berubah serta-merta, kad kekal sekejap supaya kesannya nampak, kemudian mengecil keluar.
+// Tekan sekali lagi sebelum kad hilang membatalkannya.
+function arkibKad(c){
+  const n=notes.find(x=>x.id===c.dataset.done),card=c.closest('.note'),pindah=c.checked!==(tab==='arkib');
+  setArk(n,c.checked);save();toast(c.checked?t('markedDone'):t('backActive'));
+  const FL=notes.filter(fMatch),ark=FL.filter(x=>x.arkib).length;
+  V.querySelector('[data-tab=semua]').textContent=`${t('fSemua')} ${FL.length-ark}`;V.querySelector('[data-tab=arkib]').textContent=`${t('arkib')} ${ark}`;
+  clearTimeout(card.tm);card.classList.toggle('pindah',pindah);if(!pindah)return;
+  card.tm=setTimeout(()=>{
+    if(!card.isConnected)return;
+    // Kad lain masih menunggu: buang kad ini sahaja supaya gerakannya tidak terputus.
+    const habis=()=>{if(!card.isConnected)return;card.remove();if(!V.querySelector('.note.pindah'))R.library()};
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return habis();
+    card.style.pointerEvents='none';
+    card.animate([{height:card.offsetHeight+'px',opacity:1,transform:'none'},{height:card.offsetHeight+'px',opacity:0,transform:'translateX(28px)',offset:.5},{height:0,opacity:0,transform:'translateX(28px)'}],{duration:420,easing:'ease-out',fill:'forwards'}).onfinish=habis},800)}
+
 R.library=()=>{
   if(tab!=='arkib')tab='semua';
   const LV=notes,FL=LV.filter(fMatch),fc=fCount();
@@ -659,7 +675,7 @@ R.library=()=>{
   V.innerHTML=`<div class="top"><div><h1>${t('tabLib')}</h1></div><button class="btn small addn" data-go="nota" aria-label="${t('addNoteAria')}">${t('addNote')}</button></div>
   ${LV.length?`<div class="segrow"><div class="seg" role="group" aria-label="${t('filterAria')}">${[['semua',t('fSemua'),nAll],['arkib',t('arkib'),nArk]].map(t=>`<button data-tab="${t[0]}" aria-pressed="${tab===t[0]}">${t[1]} ${t[2]}</button>`).join('')}</div>
   <button class="fbtn" id="fbtn" aria-expanded="${fopen}" aria-label="${t('filter')}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>${fc?`<b>${fc}</b>`:''}</button></div>${fopen?fp:''}`:''}
-  <div class="list">${L.length?L.map(n=>noteCard(n,ndate(n.dibuat)||t('noDate'))).join(''):LV.length?`<div class="empty">${fc?`${t('noMatch')}${fopen?'':`<div><button class="link" id="fclr2">${t('clearF')}</button></div>`}`:tab==='arkib'?t('emptyArkib'):t('emptyAll')}</div>`:`<div class="empty">${star(IC.pen,'gold')}<b>${t('noNotes')}</b><div style="margin-top:14px;display:grid;gap:6px"><button class="btn" data-go="nota">${t('firstNote')}</button>${notes.length?'':`<button class="link" id="demo">${t('demo')}</button>`}</div></div>`}</div>
+  <div class="list">${L.length?L.map(n=>noteCard(n,n.arkib&&ndate(n.diarkib)?t('arkPada',ndate(n.diarkib)):ndate(n.dibuat)||t('noDate'))).join(''):LV.length?`<div class="empty">${fc?`${t('noMatch')}${fopen?'':`<div><button class="link" id="fclr2">${t('clearF')}</button></div>`}`:tab==='arkib'?t('emptyArkib'):t('emptyAll')}</div>`:`<div class="empty">${star(IC.pen,'gold')}<b>${t('noNotes')}</b><div style="margin-top:14px;display:grid;gap:6px"><button class="btn" data-go="nota">${t('firstNote')}</button>${notes.length?'':`<button class="link" id="demo">${t('demo')}</button>`}</div></div>`}</div>
   <details class="datab"><summary class="sect">${t('dataBackup')}</summary>
   <div class="group">
     <button class="grow" id="ex"><i><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M5 21h14"/></svg></i><span><b>${t('exp')}</b><small>${t('expSub')}</small></span><em>›</em></button>
@@ -670,7 +686,7 @@ R.library=()=>{
   const g=id=>document.getElementById(id);
   V.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;R.library()});
   bindOpen();
-  V.querySelectorAll('[data-done]').forEach(c=>c.onchange=()=>{const n=notes.find(x=>x.id===c.dataset.done);setArk(n,c.checked);save();toast(c.checked?t('markedDone'):t('backActive'));const card=c.closest('.note');card.classList.add('going');setTimeout(()=>R.library(),260)});
+  V.querySelectorAll('[data-done]').forEach(c=>c.onchange=()=>arkibKad(c));
   g('fbtn')&&(g('fbtn').onclick=()=>{fopen=!fopen;R.library()});
   if(fopen&&g('fj')){
     g('fj').onchange=e=>{F.juz=+e.target.value;if(F.surah&&F.juz&&!LV.some(n=>n.surah===F.surah&&nJuz(n)===F.juz))F.surah=0;R.library()};

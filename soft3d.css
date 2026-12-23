@@ -202,3 +202,18 @@ html:not(#s3) .ulrow .box{height:44px}
 html:not(#s3) .sw2{min-height:44px}
 html:not(#s3) .ndfoot .del{min-height:44px;padding:0 0 0 12px}
 html:not(#s3) .datab summary{min-height:44px;align-items:center}
+
+/* ---------- Bulatan arkib dalam Catatan ---------- */
+html:not(#s3) input.rk{border-color:color-mix(in srgb,var(--muted) 85%,transparent);transition:background-color var(--s3-tekan),border-color var(--s3-tekan)}
+html:not(#s3) input.rk:checked{background:var(--acc);border-color:var(--acc)}
+html[data-mode=light]:not(#s3) input.rk:checked::after{color:#fff}
+/* Baru ditekan: kad bertukar warna sebelum ia keluar dari senarai */
+.note{transition:background-color var(--s3-t)}
+html:not(#s3) .list .note.pindah{background:var(--accs);overflow:hidden}
+.note.pindah input.rk{animation:rkTanda .32s cubic-bezier(.2,1.6,.4,1)}
+@keyframes rkTanda{from{transform:scale(.7)}}
+/* Dalam tab Arkib: lencana juzuk dan titik jenis tidak berwarna, supaya berbeza daripada catatan aktif */
+html:not(#s3) .note.ark .star.jz{--c:var(--s3-well);color:var(--muted)}
+.note.ark .t b{color:var(--muted)}
+.note.ark .kat::before{background:var(--muted)}
+@media(prefers-reduced-motion:reduce){.note.pindah input.rk{animation:none}}
