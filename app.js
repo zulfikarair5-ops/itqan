@@ -45,7 +45,7 @@ const TX={
   days:['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'],dayS:['Ahd','Isn','Sel','Rab','Kha','Jum','Sab'],mon:['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis'],today:'Hari ini',nSess:n=>`${n} sesi`,qs:n=>`${n} soalan`,
   shareTitle:'Sandaran Itqan',
   editNote:'Edit',editTitle:'Edit catatan',saveEdit:'Simpan',cancel:'Batal',edited:'Catatan dikemas kini',
-  dCat:d=>'Dicatat '+d,dEdit:d=>'dikemas kini '+d,dArk:d=>'Diarkibkan '+d,noDate:'Tiada tarikh',
+  gbT:n=>`Ayat ini ada ${n} catatan aktif`,gbS:'Semua teks disatukan dalam satu catatan. Yang lain masuk Arkib, tidak dipadam.',gbB:'Gabung',gbOK:'Catatan digabung',kaliS:n=>`${n} kali salah`,dLagi:d=>'salah lagi '+d,adaT:'Ayat ini sudah ada catatan',adaS:n=>`Catatan ini dikekalkan dan dikira ${n} kali salah.`,adaTeks:'Tambah teks (pilihan)',adaBtn:'Catat salah lagi',savedLagi:(r,n)=>`${r} · ${n} kali salah`,dCat:d=>'Dicatat '+d,dEdit:d=>'dikemas kini '+d,dArk:d=>'Diarkibkan '+d,noDate:'Tiada tarikh',
   archive:'Arkibkan catatan',archived:'Catatan dipindah ke Arkib',inArkib:'Catatan ini dalam Arkib. Pulihkan untuk ulang kaji semula.',arkib:'Arkib',arkibN:n=>`Arkib · ${n} catatan`,arkibSub:'Catatan yang diarkibkan. Buka untuk pulihkan.',
   restore:'Pulihkan ke Catatan',restored:'Catatan dipulihkan',delForever:'Padam kekal',tapDelForever:'Tekan lagi untuk padam kekal',deleted2:'Catatan dipadam kekal',emptyArkib:'Tiada catatan dalam Arkib.',emptyAll:'Semua catatan sudah diarkibkan.',
   filter:'Tapis',fJuz:'Juzuk',fSurah:'Surah',fDate:'Tarikh dicatat',fAll:'Semua',dToday:'Hari ini',d7:'7 hari lepas',d30:'30 hari lepas',dPick:'Pilih tarikh…',clearF:'Kosongkan tapisan',noMatch:'Tiada catatan sepadan dengan tapisan.',imported:n=>`${n} catatan diimport`,badFile:'Fail ini bukan sandaran Itqan atau Shafawi',hMon:['Muharam','Safar','Rabiulawal','Rabiulakhir','Jamadilawal','Jamadilakhir','Rejab','Syaaban','Ramadan','Syawal','Zulkaedah','Zulhijah']},
@@ -85,7 +85,7 @@ const TX={
   days:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],dayS:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],mon:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],today:'Today',nSess:n=>`${n} sessions`,qs:n=>`${n} questions`,
   shareTitle:'Itqan backup',
   editNote:'Edit',editTitle:'Edit note',saveEdit:'Save',cancel:'Cancel',edited:'Note updated',
-  dCat:d=>'Noted '+d,dEdit:d=>'edited '+d,dArk:d=>'Archived '+d,noDate:'No date',
+  gbT:n=>`This ayah has ${n} active notes`,gbS:'All text goes into one note. The others move to the Archive, not deleted.',gbB:'Merge',gbOK:'Notes merged',kaliS:n=>`${n} mistakes`,dLagi:d=>'again '+d,adaT:'This ayah already has a note',adaS:n=>`This note is kept and counted as ${n} mistakes.`,adaTeks:'Add text (optional)',adaBtn:'Record again',savedLagi:(r,n)=>`${r} · ${n} mistakes`,dCat:d=>'Noted '+d,dEdit:d=>'edited '+d,dArk:d=>'Archived '+d,noDate:'No date',
   archive:'Archive note',archived:'Note moved to Archive',inArkib:'This note is in the Archive. Restore it to revise it again.',arkib:'Archive',arkibN:n=>`Archive · ${n} notes`,arkibSub:'Archived notes. Open one to restore it.',
   restore:'Restore to Notes',restored:'Note restored',delForever:'Delete forever',tapDelForever:'Tap again to delete forever',deleted2:'Note deleted forever',emptyArkib:'No notes in the Archive.',emptyAll:'All notes are archived.',
   filter:'Filter',fJuz:'Juz',fSurah:'Surah',fDate:'Date noted',fAll:'All',dToday:'Today',d7:'Last 7 days',d30:'Last 30 days',dPick:'Pick a date…',clearF:'Clear filters',noMatch:'No notes match these filters.',imported:n=>`${n} notes imported`,badFile:'This file is not an Itqan or Shafawi backup',}};
@@ -117,6 +117,22 @@ function fixArk(n){if(n.selesai&&!n.arkib)n.arkib=true;n.selesai=!!n.arkib;retur
 function setArk(n,on){n.arkib=on;n.selesai=on;if(on)n.diarkib=new Date().toISOString();else delete n.diarkib}
 // Nota diarkib (ganti padam) disimpan tetapi tidak dikira di mana-mana selain halaman Arkib.
 const live=()=>notes.filter(n=>!n.arkib);
+// Satu catatan aktif bagi setiap ayat: kesalahan berulang menaikkan kiraan (kali) pada catatan sedia ada; jenis dan teksnya kekal.
+// Data lama mungkin ada beberapa catatan pada ayat yang sama: yang berteks didahulukan, yang lain tidak disentuh.
+const kaliN=n=>n.kali||1;
+function adaNota(gi){const L=live().filter(n=>gIdx(n.surah,n.ayah)===gi);return L.find(n=>n.perkataan)||L[0]||null}
+function catat(gi,kat,kata=''){
+  const d=new Date().toISOString(),a=adaNota(gi);
+  if(a){a.kali=kaliN(a)+1;a.salahLagi=d;if(kata)a.perkataan=[a.perkataan,kata].filter(Boolean).join('\n');return a}
+  const n={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),surah:surOf(gi),ayah:ayNo(gi),kategori:kat,lain:'',perkataan:kata,ulangan:[0,0,0,0,0],selesai:false,dibuat:d};
+  notes.push(n);return n}
+// Gabung catatan aktif pada ayat yang sama ke dalam n: semua teks dan kiraan disatukan, yang lain masuk Arkib (tidak dipadam).
+const kembar=n=>n.arkib?[]:live().filter(x=>x!==n&&x.surah===n.surah&&x.ayah===n.ayah);
+function gabung(n){const L=kembar(n);if(!L.length)return n;const a=adaNota(gIdx(n.surah,n.ayah)),B=[n,...L].filter(x=>x!==a);
+  B.forEach(b=>{if(b.perkataan&&b.perkataan!==a.perkataan)a.perkataan=[a.perkataan,b.perkataan].filter(Boolean).join('\n');
+    a.kali=kaliN(a)+kaliN(b);const d=[a.salahLagi,b.dibuat,b.salahLagi].filter(Boolean).sort().pop();if(d)a.salahLagi=d;setArk(b,true)});
+  return a}
+const kaliHTML=n=>kaliN(n)>1?` <i class="kali">${t('kaliS',kaliN(n))}</i>`:'';
 // Tarikh tempatan: "30 Nov 2026". Nota lama tanpa tarikh dapat ''.
 const ymd=iso=>{const d=new Date(iso);return isNaN(d)?'':`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 const ndate=iso=>{const k=ymd(iso);if(!k)return '';const [y,m,d]=k.split('-');return `${+d} ${t('mon')[m-1]} ${y}`};
@@ -552,32 +568,33 @@ R.jawapan=()=>{
 
 let form={surah:1,ayah:1,kat:KAT[0],lain:'',kata:''};
 R.nota=()=>{
-  const n=Q.s[form.surah-1][2];if(form.ayah>n)form.ayah=n;
+  const n=Q.s[form.surah-1][2];if(form.ayah>n)form.ayah=n;const gi=gIdx(form.surah,form.ayah),ada=adaNota(gi);
   V.innerHTML=`<div class="top"><h1>${t('hNota')}</h1>${dari?`<button class="btn ghost small" id="nb-back">${esc(dari.l)}</button>`:`<button class="btn ghost small" data-go="library">${t('tabLib')}</button>`}</div>
   ${ORN}
   <form id="nf" autocomplete="off" class="panel">
   <div class="row"><div style="flex:1.6"><label class="f" for="fs">${t('surah')}</label><select id="fs">${Q.s.map((x,i)=>`<option value="${i+1}"${form.surah==i+1?' selected':''}>${i+1}. ${esc(sName(i+1))}</option>`).join('')}</select></div>
   <div><label class="f" for="fa">${t('ayah')}</label><select id="fa">${Array.from({length:n},(_,i)=>`<option${form.ayah==i+1?' selected':''}>${i+1}</option>`).join('')}</select></div></div>
-  <div class="preview"><div class="quran">${ayText(gIdx(form.surah,form.ayah))}</div></div>
-  <label class="f" for="fk">${t('katLbl')}</label><select id="fk">${KAT.map(k=>`<option value="${esc(k)}"${form.kat===k?' selected':''}>${esc(katName(k))}</option>`).join('')}</select>
-  <label class="f" for="fw">${t('catatan')}</label><textarea id="fw" class="nta" dir="auto" rows="3" placeholder="${t('writeNote')}">${esc(form.kata)}</textarea>
-  <div style="margin-top:20px"><button class="btn" type="submit">${t('saveNote')}</button></div></form>`;
+  ${ada?`<div class="ada-n" id="f-ada" role="status"><b>${t('adaT')}</b><span dir="auto">${esc([katName(ada.kategori),ada.perkataan].filter(Boolean).join(' · '))}</span><small>${t('adaS',kaliN(ada)+1)}</small></div>`:''}
+  <div class="preview"><div class="quran">${ayText(gi)}</div></div>
+  ${ada?'':`<label class="f" for="fk">${t('katLbl')}</label><select id="fk">${KAT.map(k=>`<option value="${esc(k)}"${form.kat===k?' selected':''}>${esc(katName(k))}</option>`).join('')}</select>`}
+  <label class="f" for="fw">${t(ada?'adaTeks':'catatan')}</label><textarea id="fw" class="nta" dir="auto" rows="3" placeholder="${t('writeNote')}">${esc(form.kata)}</textarea>
+  <div style="margin-top:20px"><button class="btn" type="submit">${t(ada?'adaBtn':'saveNote')}</button></div></form>`;
   const g=id=>document.getElementById(id);
   g('fs').onchange=e=>{form.surah=+e.target.value;form.ayah=1;R.nota()};
   g('fa').onchange=e=>{form.ayah=+e.target.value;R.nota()};
-  g('fk').onchange=e=>{form.kat=e.target.value;R.nota()};
+  g('fk')&&(g('fk').onchange=e=>{form.kat=e.target.value;R.nota()});
   g('fw').oninput=e=>{form.kata=e.target.value;grow(e.target)};grow(g('fw'));
   g('nb-back')&&(g('nb-back').onclick=balikDari);
   g('nf').onsubmit=e=>{e.preventDefault();
-    notes.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),surah:form.surah,ayah:form.ayah,kategori:form.kat,lain:'',perkataan:form.kata.trim(),ulangan:[0,0,0,0,0],selesai:false,dibuat:new Date().toISOString()});
-    save();toast(t('saved',`${sName(form.surah)} ${form.surah}:${form.ayah}`));form.kata='';if(dari)return balikDari();tab='semua';go('library')}};
+    const x=catat(gi,form.kat,form.kata.trim()),r=`${sName(form.surah)} ${form.surah}:${form.ayah}`;
+    save();toast(kaliN(x)>1?t('savedLagi',r,kaliN(x)):t('saved',r));form.kata='';if(dari)return balikDari();tab='semua';go('library')}};
 
 function save(){store.set('notes',notes)}
 // Kotak catatan membesar ikut bilangan baris (Enter = baris baru).
 function grow(el){el.style.height='auto';el.style.height=el.scrollHeight+2+'px'}
 function sorted(L=live()){return L.slice().sort((a,b)=>(gIdx(a.surah,a.ayah)-gIdx(b.surah,b.ayah)))}
 const nJuz=n=>juzOf(Q.as[gIdx(n.surah,n.ayah)]);
-const dline=n=>{const c=ndate(n.dibuat),e=ndate(n.dikemaskini);return (c?t('dCat',c):t('noDate'))+(e&&e!==c?' · '+t('dEdit',e):'')};
+const dline=n=>{const c=ndate(n.dibuat),e=ndate(n.dikemaskini);return (c?t('dCat',c):t('noDate'))+(n.salahLagi?' · '+t('dLagi',ndate(n.salahLagi)):'')+(e&&e!==c?' · '+t('dEdit',e):'')};
 let editing=false,ndView=0; // ndView: muka surat yang sedang dilihat di halaman nota (0 = muka surat ayat)
 // Detail satu nota: mushaf penuh dengan ayat berwarna, ulangan, selesai, edit, arkib.
 R.notad=()=>{
@@ -586,12 +603,13 @@ R.notad=()=>{
   if(!ndView)ndView=p;const v=ndView;
   const uc=n.ulangan.filter(Boolean).length,ks=KAT.includes(kat)?KAT:KAT.concat(kat);
   V.innerHTML=`<button class="back" id="nd-back">‹ ${dari?esc(dari.l):t('tabLib')}</button>
-  <div class="dhead"><i class="star jz"><small>${t('juz')}</small>${juzOf(Q.as[gi])}</i><div class="dht"><h1>${esc(sName(n.surah))} : ${n.ayah}</h1><p class="sub" style="margin:0">${t('pageN',p)} · <span class="katx">${esc(katName(kat))}</span></p><p class="ndate">${esc(dline(n))}</p></div>${editing?'':`<button class="btn ghost small edb" id="nd-edit">${t('editNote')}</button>`}</div>
+  <div class="dhead"><i class="star jz"><small>${t('juz')}</small>${juzOf(Q.as[gi])}</i><div class="dht"><h1>${esc(sName(n.surah))} : ${n.ayah}</h1><p class="sub" style="margin:0">${t('pageN',p)} · <span class="katx">${esc(katName(kat))}</span>${kaliHTML(n)}</p><p class="ndate">${esc(dline(n))}</p></div>${editing?'':`<button class="btn ghost small edb" id="nd-edit">${t('editNote')}</button>`}</div>
   ${editing?`<form id="ef" class="panel edf" autocomplete="off"><b class="edt">${t('editTitle')}</b>
    <label class="f" for="ek">${t('katLbl')}</label><select id="ek">${ks.map(k=>`<option value="${esc(k)}"${kat===k?' selected':''}>${esc(katName(k))}</option>`).join('')}</select>
    <label class="f" for="ew">${t('catatan')}</label><textarea id="ew" class="nta" dir="auto" rows="3" placeholder="${t('writeNote')}">${esc(n.perkataan)}</textarea>
    <div class="edbtn"><button class="btn ghost" type="button" id="ec">${t('cancel')}</button><button class="btn" type="submit">${t('saveEdit')}</button></div></form>`
   :n.perkataan?`<div class="ncat"><small>${t('catatan')}</small><span dir="auto">${esc(n.perkataan)}</span></div>`:''}
+  ${!editing&&kembar(n).length?`<div class="ada-n gb"><div><b>${t('gbT',kembar(n).length+1)}</b><small>${t('gbS')}</small></div><button class="btn ghost small" id="nd-gb">${t('gbB')}</button></div>`:''}
   <div id="pg"><div class="pgload">${t('loadingPage',v)}</div></div>
   <div class="jnav"><button class="btn ghost pgb" id="pn"${v>=604?' disabled':''} aria-label="${t('nextPage')}">‹</button>${v===p?`<span class="pgnow">${t('pageN',v)}</span>`:`<button class="btn ghost" id="nd-pg">${t('backTo',p)}</button>`}<button class="btn ghost pgb" id="pp"${v<=1?' disabled':''} aria-label="${t('prevPage')}">›</button></div>
   <div class="ulrow"><div class="boxes">${n.ulangan.map((u,i)=>`<button class="box" data-i="${i}" aria-pressed="${!!u}" aria-label="${t('revN',i+1)}">${u?'✓':i+1}</button>`).join('')}</div><span id="ucn">${uc}/5</span></div>
@@ -601,6 +619,7 @@ R.notad=()=>{
   g('nd-pg')&&(g('nd-pg').onclick=()=>{ndView=p;R.notad()});
   showPage(g('pg'),v,gi);
   g('nd-back').onclick=()=>{editing=false;if(dari)return balikDari();tab=n.arkib?'arkib':'semua';go('library')};
+  g('nd-gb')&&(g('nd-gb').onclick=()=>{openNote=gabung(n).id;save();toast(t('gbOK'));R.notad()});
   g('nd-edit')&&(g('nd-edit').onclick=()=>{editing=true;R.notad();const w=g('ew');w&&w.focus()});
   g('ew')&&(grow(g('ew')),g('ew').oninput=e=>grow(e.target));
   if(editing){g('ec').onclick=()=>{editing=false;R.notad()};
@@ -621,7 +640,7 @@ function fMatch(n){
     else{if(!k)return false;const d=new Date();d.setDate(d.getDate()-(F.d==='today'?0:+F.d-1));if(k<ymd(d.toISOString()))return false}}
   return true}
 const noteCard=(n,sub)=>{const gi=gIdx(n.surah,n.ayah),uc=n.ulangan.filter(Boolean).length;
-  return `<div class="note${n.arkib?' ark':''}"><div class="nrow"><button class="open" data-open="${esc(n.id)}"><i class="star jz"><small>${t('juz')}</small>${juzOf(Q.as[gi])}</i><span class="t"><b>${esc(sName(n.surah))} : ${n.ayah}</b><span class="aw" lang="ar">${ayHead(gi)}</span><span class="kl"><em class="kat">${esc(katName(n.kategori))}</em><em class="dt">${esc(sub)}</em></span><span class="ub" aria-label="${t('revOf5',uc)}">${n.ulangan.map(u=>`<i${u?' class="on"':''}></i>`).join('')}<em>${uc}/5</em></span></span></button><label class="ck" aria-label="${n.arkib?t('unArk'):t('markDone')}"><input type="checkbox" class="rk" data-done="${esc(n.id)}"${n.arkib?' checked':''}></label></div></div>`};
+  return `<div class="note${n.arkib?' ark':''}"><div class="nrow"><button class="open" data-open="${esc(n.id)}"><i class="star jz"><small>${t('juz')}</small>${juzOf(Q.as[gi])}</i><span class="t"><b>${esc(sName(n.surah))} : ${n.ayah}${kaliHTML(n)}</b><span class="aw" lang="ar">${ayHead(gi)}</span><span class="kl"><em class="kat">${esc(katName(n.kategori))}</em><em class="dt">${esc(sub)}</em></span><span class="ub" aria-label="${t('revOf5',uc)}">${n.ulangan.map(u=>`<i${u?' class="on"':''}></i>`).join('')}<em>${uc}/5</em></span></span></button><label class="ck" aria-label="${n.arkib?t('unArk'):t('markDone')}"><input type="checkbox" class="rk" data-done="${esc(n.id)}"${n.arkib?' checked':''}></label></div></div>`};
 function bindOpen(){V.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{openNote=b.dataset.open;editing=false;ndView=0;go('notad')})}
 
 R.library=()=>{
@@ -685,7 +704,7 @@ function importNotes(e){const f=e.target.files[0];if(!f)return;const r=new FileR
     arr.forEach(n=>{if(!n)return;const su=Number(n.surah),ay=Number(n.ayah);if(!N(su,114)||!N(ay,Q.s[su-1][2]))return;
       // Fail sandaran boleh datang daripada orang lain: id yang bukan huruf/nombor biasa diganti, supaya tiada HTML boleh masuk melaluinya.
       const id=/^[\w-]{1,40}$/.test(String(n.id||''))?String(n.id):'i'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
-      if(notes.some(x=>x.id===id))return;notes.push(fixKat({id,surah:su,ayah:ay,kategori:String(n.kategori||''),lain:String(n.lain||''),perkataan:String(n.perkataan||''),ulangan:(Array.isArray(n.ulangan)?n.ulangan:[]).concat([0,0,0,0,0]).slice(0,5).map(x=>x?1:0),selesai:!!n.selesai,dibuat:String(n.dibuat||''),...(n.dikemaskini?{dikemaskini:String(n.dikemaskini)}:{}),...(n.arkib?{arkib:true,diarkib:String(n.diarkib||'')}:{}),...(n.latih&&/^\d{4}-\d{2}-\d{2}$/.test(n.latih.d)?{latih:{d:n.latih.d,v:n.latih.v?1:0}}:{})}));add++});
+      if(notes.some(x=>x.id===id))return;notes.push(fixKat({id,surah:su,ayah:ay,kategori:String(n.kategori||''),lain:String(n.lain||''),perkataan:String(n.perkataan||''),ulangan:(Array.isArray(n.ulangan)?n.ulangan:[]).concat([0,0,0,0,0]).slice(0,5).map(x=>x?1:0),selesai:!!n.selesai,dibuat:String(n.dibuat||''),...(n.dikemaskini?{dikemaskini:String(n.dikemaskini)}:{}),...(Number.isInteger(n.kali)&&n.kali>1&&n.kali<1000?{kali:n.kali}:{}),...(n.salahLagi&&!isNaN(new Date(n.salahLagi))?{salahLagi:new Date(n.salahLagi).toISOString()}:{}),...(n.arkib?{arkib:true,diarkib:String(n.diarkib||'')}:{}),...(n.latih&&/^\d{4}-\d{2}-\d{2}$/.test(n.latih.d)?{latih:{d:n.latih.d,v:n.latih.v?1:0}}:{})}));add++});
     impSesi(j.sesi);if(j.murajaah)MJ.import(j.murajaah);save();toast(t('imported',add));R.library()}catch(_){toast(t('badFile'))}};r.readAsText(f)}
 
 function toast(m){let t=document.querySelector('.toast');if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,2000)}
@@ -707,11 +726,10 @@ const MJ=window.Murajaah({ayText,semuaNota:()=>notes,
  // Keputusan latihan ayat lemah: "dapat" menanda satu ulangan; lima ulangan lengkap = Arkib, sama seperti di halaman catatan.
  latihNota:(L,v)=>{const d=ymd(new Date());L.forEach(n=>{n.latih={d,v:v?1:0};if(v){const i=n.ulangan.findIndex(x=>!x);if(i>=0)n.ulangan[i]=1;if(n.ulangan.every(Boolean)&&!n.arkib)setArk(n,true)}});save()},
  ayHead,showPage,surOf,ayNo,KAT,
- // L = [{gi,kat}]: simpan beberapa kesalahan sekali gus sebagai catatan.
- tandaNota:L=>{const d=new Date().toISOString();L.forEach(({gi,kat})=>notes.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),surah:surOf(gi),ayah:ayNo(gi),kategori:kat,lain:'',perkataan:'',ulangan:[0,0,0,0,0],selesai:false,dibuat:d}));save()},
- V,R,TX,TABOF,IC,t,go,toast,esc,store,ub,pageOf,juzOf,gIdx,sName,katName,live,bindOpen,render,eksport:()=>exportNotes(),Q:()=>Q,bukaNota:(id,b)=>{openNote=id;editing=false;ndView=0;dari=b||null;go('notad')},
-  // Borang catatan baharu bermula pada ayat pertama muka surat p.
-  tambahNota:(p,b)=>{const gi=ub(Q.as,Q.ps[p-1])-1,su=ub(FA,gi);form.surah=su;form.ayah=gi-FA[su-1]+1;form.kata='';dari=b||null;go('nota')}});
+ // L = [{gi,kat,kata}]: simpan beberapa kesalahan sekali gus; ayat yang sudah bercatatan hanya bertambah kiraannya.
+ tandaNota:L=>{L.forEach(({gi,kat,kata})=>catat(gi,kat,kata));save()},
+ adaNota,kaliN,kaliHTML,grow,
+ V,R,TX,TABOF,IC,t,go,toast,esc,store,ub,pageOf,juzOf,gIdx,sName,katName,live,bindOpen,render,eksport:()=>exportNotes(),Q:()=>Q,bukaNota:(id,b)=>{openNote=id;editing=false;ndView=0;dari=b||null;go('notad')}});
 applyLang();
 document.getElementById('brand').onclick=()=>go('home');
 addEventListener('hashchange',render);
