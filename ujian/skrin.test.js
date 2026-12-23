@@ -285,31 +285,34 @@ test('skrin app', { skip: !chromium && 'Playwright tiada' }, async t => {
     await c.close();
   });
 
-  await t.test('Tanda kesalahan: dua paparan, amaran sebelum buang, disimpan ke Catatan', async () => {
+  await t.test('Tambah Catatan dalam Rekod: satu butang, tekan ayat pada mushaf, catatan lain, amaran sebelum buang, disimpan ke Catatan', async () => {
     const hari = new Date().toLocaleDateString('sv');
     const mj = { v: 3, sedia: true, plan: null, gilir: [3, 4], ul: { d: hari, juz: 3, dari: 1, ke: 20, baca: 0 }, tunggak: [], akhir: {}, log: [], lk: [] };
     const { c, p, ralat } = await buka('light', { 'itqan.mj': mj });
     await tab(p, 'murajaah');
     await p.locator('.tj [data-tg=ulang]').click();
     await p.locator('.pb').focus(); for (let i = 0; i < 12; i++) await p.keyboard.press('ArrowRight');
+    A.equal(await p.locator('dialog button', { hasText: /catatan|kesalahan/i }).count(), 1, 'satu butang sahaja');
+    A.equal(await p.locator('#hl-tk').innerText(), 'Tambah Catatan');
     await p.click('#hl-tk');
     A.equal(await p.locator('dialog [data-m]').count(), 12, 'hanya muka surat yang diulang');
     A.equal(await p.locator('#tk-ok').isDisabled(), true);
     await p.click('[data-m="12"]');
-    await p.locator('[data-a]', { hasText: 'Imran : 24' }).click();
-    await p.locator('[data-k="Kepala ayat"]').click();
-    await p.click('[data-tc=b]'); await p.locator('.tk-m span[data-g]').first().waitFor();
-    const g = await p.locator('.tk-m span[data-g]:not(.slh)').first().getAttribute('data-g');
-    await p.locator(`.tk-m span[data-g="${g}"]`).first().click();
-    A.match(await p.locator('#tk-ok').innerText(), /Simpan 2 kesalahan/);
+    // Indeks ayat global: 293 ayat sebelum Ali 'Imran.
+    const tk = async ay => { const g = 293 + ay - 1; await p.locator(`.tk-m span[data-g="${g}"]`).first().click(); };
+    await p.locator('.tk-m span[data-g]').first().waitFor();
+    await tk(24); await p.locator('[data-k="Kepala ayat"]').click(); await p.fill('#tk-t', 'catatan saya');
+    await tk(25); A.equal(await p.inputValue('#tk-t'), '');
+    await tk(24); A.equal(await p.inputValue('#tk-t'), 'catatan saya', 'teks kekal bila bertukar ayat');
+    A.match(await p.locator('#tk-ok').innerText(), /Simpan 2 catatan/);
     await p.locator('dialog .hl-x').click();
     A.equal(await p.locator('#tk-ok').count(), 1, 'tutup kali pertama hanya memberi amaran');
-    A.match(await p.locator('#tk-w').innerText(), /2 kesalahan belum disimpan/);
+    A.match(await p.locator('#tk-w').innerText(), /2 catatan belum disimpan/);
     await p.click('#tk-ok');
-    A.match(await p.locator('#hl-tk').innerText(), /2 kesalahan disimpan ke Catatan/);
+    A.match(await p.locator('#hl-tk').innerText(), /2 ayat disimpan ke Catatan/);
     A.match(await p.locator('dialog .pb-t b').innerText(), /ms 1.12/, 'kembali ke helaian rekod dengan slide kekal');
-    const n = await p.evaluate(() => JSON.parse(localStorage.getItem('itqan.notes')).map(x => [x.surah, x.ayah, x.kategori]));
-    A.equal(n.length, 2); A.deepEqual(n[0], [3, 24, 'Kepala ayat']); A.equal(n[1][2], 'Perkataan');
+    const n = await p.evaluate(() => JSON.parse(localStorage.getItem('itqan.notes')).map(x => [x.surah, x.ayah, x.kategori, x.perkataan]));
+    A.deepEqual(n, [[3, 24, 'Kepala ayat', 'catatan saya'], [3, 25, 'Perkataan', '']]);
     await p.locator('dialog .hl-x').click(); await tab(p, 'library');
     A.equal(await p.locator('[data-open]').count(), 2);
     A.deepEqual(ralat, []);
@@ -473,7 +476,7 @@ test('skrin app', { skip: !chromium && 'Playwright tiada' }, async t => {
     A.deepEqual(ralat, []); await c.close();
   });
 
-  await t.test('Satu catatan aktif bagi setiap ayat: Tanda kesalahan dan borang menaikkan kiraan, teks dan jenis kekal', async () => {
+  await t.test('Satu catatan aktif bagi setiap ayat: Tambah Catatan dan borang menaikkan kiraan, teks dan jenis kekal', async () => {
     const mj = { v: 3, sedia: true, plan: null, gilir: [4, 5], ul: { d: hari(), juz: 4, dari: 1, ke: 20, baca: 0 }, tunggak: [], akhir: {}, log: [], lk: [] };
     const nota = (id, ayah, o) => ({ id, surah: 3, ayah, kategori: 'Perkataan', lain: '', perkataan: '', ulangan: [1, 0, 0, 0, 0], selesai: false, dibuat: '2026-12-01T00:00:00.000Z', ...o });
     const { c, p, ralat } = await buka(process.env.GELAP ? 'dark' : 'light', { 'itqan.mj': mj, 'itqan.notes': [
@@ -483,14 +486,18 @@ test('skrin app', { skip: !chromium && 'Playwright tiada' }, async t => {
     const semua = () => p.evaluate(() => JSON.parse(localStorage.getItem('itqan.notes')));
     const gambar = async n => { if (process.env.GAMBAR_DIR) await p.screenshot({ path: `${process.env.GAMBAR_DIR}/${n}.png` }); };
     await tab(p, 'murajaah');
-    await p.locator('.tj [data-tg=ulang]').click(); await p.click('#hl-tk'); await p.click('[data-m="3"]');
-    await p.locator('[data-a]', { hasText: 'Imran : 112' }).click();
-    A.match(await p.locator('.tk-r.on').innerText(), /pernah dicatat[\s\S]*الذلة أين ما[\s\S]*dikira 2 kali salah/);
-    A.equal(await p.locator('.tk-r.on [data-k]').count(), 0, 'jenis lama kekal, jadi tiada pilihan jenis');
-    await p.locator('.tk-r.on').evaluate(e => e.scrollIntoView({ block: 'center' })); await gambar('1-tanda');
-    await p.locator('[data-a]', { hasText: 'Imran : 113' }).click();
-    await p.locator('[data-a]', { hasText: 'Imran : 114' }).click();
-    await p.click('[data-m="4"]'); await p.locator('[data-a]', { hasText: 'Imran : 116' }).click();
+    await p.locator('.tj [data-tg=ulang]').click(); await p.waitForTimeout(300); await gambar('0-rekod');
+    await p.click('#hl-tk'); await p.click('[data-m="3"]');
+    // Indeks ayat global: 293 ayat sebelum Ali 'Imran.
+    const tk = async ay => { const g = 293 + ay - 1; await p.locator(`.tk-m span[data-g="${g}"]`).first().click(); };
+    await tk(112);
+    A.match(await p.locator('#tk-k').innerText(), /Imran : 112[\s\S]*الذلة أين ما[\s\S]*dikira 2 kali salah/);
+    A.equal(await p.locator('#tk-k [data-k]').count(), 0, 'jenis lama kekal, jadi tiada pilihan jenis');
+    const terlindung = () => p.evaluate(() => Math.max(...[...document.querySelectorAll('.tk-m .kini')].map(e => e.getBoundingClientRect().bottom)) > document.querySelector('.tk-f').getBoundingClientRect().top);
+    A.equal(await terlindung(), false, 'ayat dipilih tidak terlindung di belakang panel');
+    await p.waitForTimeout(300); await gambar('1-ada');
+    await tk(113); await tk(114); await p.fill('#tk-t', 'tertukar dengan ayat lain'); await p.waitForTimeout(300); await gambar('1-tanda');
+    await p.click('[data-m="4"]'); await tk(116);
     await p.click('#tk-ok');
     let n = await semua(); const cari = i => n.find(x => x.id === i);
     A.equal(n.length, 6, 'hanya 113 (dalam Arkib) dan 114 mendapat catatan baru');
@@ -511,6 +518,11 @@ test('skrin app', { skip: !chromium && 'Playwright tiada' }, async t => {
     n = await semua(); A.equal(n.length, 6); A.equal(cari('asal').kali, 3); A.equal(cari('asal').perkataan, 'الذلة أين ما\ntambahan');
     await p.locator('dialog .dn', { hasText: 'Imran : 112' }).click(); await p.waitForTimeout(400);
     A.match(await p.locator('.dhead').innerText(), /3 kali salah[\s\S]*salah lagi/); await gambar('4-catatan');
+    // Gabung catatan berganda lama: teks kekal, kiraan dicampur, yang lain ke Arkib.
+    await tab(p, 'library'); await p.locator('[data-open="kosong"]').click(); await p.waitForTimeout(400); await gambar('6-gabung');
+    await p.click('#nd-gb'); n = await semua();
+    A.equal(n.length, 6); A.equal(cari('kosong').arkib, true); A.ok(!cari('teks').arkib); A.equal(cari('teks').kali, 3); A.equal(cari('teks').perkataan, 'teks saya');
+    A.equal(await p.locator('#nd-gb').count(), 0); A.match(await p.locator('.ncat').innerText(), /teks saya/);
     // Sandaran membawa kiraan bersama.
     await tab(p, 'library'); await gambar('5-senarai');
     await p.locator('.datab summary').click();

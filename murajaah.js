@@ -5,7 +5,7 @@ ms:{stkN:n=>`${n} hari berturut-turut`,stkPanjang:n=>`Rekod terpanjang ${n} hari
  mjSetT:'Susun jadual anda',mjSetS:'Tandakan juzuk cerah. Ulang sejuzuk sehari ikut turutan.',mjBelum:'belum',mjDapat:'cerah',
  mjSedang:'Juzuk yang sedang dihafal',mjTiada:'Tiada buat masa ini',mjTempoh:'Siapkan dalam',mjMinggu:n=>n+' minggu',mjHariN:n=>n+' hari',mjKurangH:'Kurang sehari',mjTambahH:'Tambah sehari',
  mjKadar:(a,b,r)=>`${a===b?a:a+'–'+b} muka surat sehari${r?`, ${r} hari tanpa hafalan baru`:''}`,mjKetat:'Ketat: kalau tertinggal sehari, tarikh siap akan terlajak.',mjSimpanT:'Simpan tempoh',mjTempohOK:'Tempoh ditukar',
- mjSlide:'Slide hingga muka surat terakhir yang anda ulang',mjBilMs:n=>`${n} muka surat`,mjTk:'Tanda kesalahan',mjTkS:'Pilih muka surat, kemudian tekan ayat yang tersangkut.',mjTkA:'Senarai ayat',mjTkB:'Muka surat',mjTkSimpan:n=>n?`Simpan ${n} kesalahan`:'Belum ada yang ditanda',mjTkOK:n=>`${n} kesalahan disimpan ke Catatan`,mjTkAda:'pernah dicatat',mjTkBuang:n=>`${n} kesalahan belum disimpan. Tutup sekali lagi untuk buang.`,mjTambahC:'Tambah catatan murajaah',mjBakiT:'Baki ulangan',mjMalapT:j=>`Peta juzuk malap · Juzuk ${j}`,mjMalapS:(a,n)=>`${a} daripada ${n} muka surat sudah dihafal`,mjMalapK:['Dihafal','Hari ini','Belum'],mjCerahT:j=>`Peta juzuk cerah · Juzuk ${j}`,mjCerahS:(k,m,n)=>k?`${k} kesalahan dalam ${m} daripada ${n} muka surat`:`Tiada kesalahan dicatat dalam ${n} muka surat`,mjCerahK:['1 titik = 1 kesalahan'],mjCerahPil:'Pilih juzuk cerah',mjCerahHI:'hari ini',mjSalahN:n=>n?`${n} kesalahan`:'Tiada kesalahan',mjTiadaSalah:'Tiada kesalahan dicatat untuk muka surat ini.',mjLk:'Langkau hari ini',mjLkT:'Dilangkau',mjLkN:'Esok jadi baki, bersama juzuk seterusnya',mjLkB:'Batal langkau',mjStatT:'Statistik keseluruhan',mjStatMg:'Minggu ini',mjStatBl:'Bulan ini',mjStatPr:'Purata sehari',mjStatS:'Dalam muka surat. Purata dikira daripada 30 hari lepas.',mjBacaS:'Rekod bacaan',
+ mjSlide:'Slide hingga muka surat terakhir yang anda ulang',mjBilMs:n=>`${n} muka surat`,mjTk:'Tambah Catatan',mjTkS:'Pilih muka surat, kemudian tekan ayat pada mushaf.',mjTkLain:'Catatan lain (pilihan)',mjTkLainP:'Tulis catatan sendiri',mjTkSimpan:n=>n?`Simpan ${n} catatan`:'Belum ada ayat dipilih',mjTkOK:n=>`${n} ayat disimpan ke Catatan`,mjTkBuang:n=>`${n} catatan belum disimpan. Tutup sekali lagi untuk buang.`,mjTambahC:'Tambah catatan murajaah',mjBakiT:'Baki ulangan',mjMalapT:j=>`Peta juzuk malap · Juzuk ${j}`,mjMalapS:(a,n)=>`${a} daripada ${n} muka surat sudah dihafal`,mjMalapK:['Dihafal','Hari ini','Belum'],mjCerahT:j=>`Peta juzuk cerah · Juzuk ${j}`,mjCerahS:(k,m,n)=>k?`${k} kesalahan dalam ${m} daripada ${n} muka surat`:`Tiada kesalahan dicatat dalam ${n} muka surat`,mjCerahK:['1 titik = 1 kesalahan'],mjCerahPil:'Pilih juzuk cerah',mjCerahHI:'hari ini',mjSalahN:n=>n?`${n} kesalahan`:'Tiada kesalahan',mjTiadaSalah:'Tiada kesalahan dicatat untuk muka surat ini.',mjLk:'Langkau hari ini',mjLkT:'Dilangkau',mjLkN:'Esok jadi baki, bersama juzuk seterusnya',mjLkB:'Batal langkau',mjStatT:'Statistik keseluruhan',mjStatMg:'Minggu ini',mjStatBl:'Bulan ini',mjStatPr:'Purata sehari',mjStatS:'Dalam muka surat. Purata dikira daripada 30 hari lepas.',mjBacaS:'Rekod bacaan',
  mjRentak:'Siapkan juzuk dalam',mjRentakN:n=>n===10?'2 minggu':'4 minggu',mjRentakS:n=>n===10?'10 ms seminggu':'5 ms seminggu',mjMgMula:'Mula pada',mjMgIni:d=>`Minggu ini · ${d}`,mjMgDepan:d=>`Minggu depan · ${d}`,mjDariMs:'Mula dari muka surat',
  mjSusun:'Susun jadual hafalan',mjSusunS:'Belum ada jadual mingguan untuk juzuk ini.',mjSusunB:'Susun',mjSimpanJ:'Simpan jadual',mjJadualOK:'Jadual disimpan',mjUbahJ:'Ubah jadual',mjMgT:'Hafalan minggu ini',mjMgDT:'Hafalan minggu depan',mjPratonton:'Jadual minggu pertama',
  mjJn:{baru:'Hari pertama untuk blok ini',ulang:k=>k>1?`Hari ${['','pertama','kedua','ketiga','keempat','kelima'][k]||'ke-'+k} untuk blok ini`:'Ulang blok ini',gabung:'Gabung muka surat minggu ini',satu:'Muka surat baru hari ini',hujung:'Ulang hujung minggu',ubah:'Diubah sendiri',tinggal:'Muka surat yang belum direkod'},
@@ -39,7 +39,7 @@ en:{tabMj:'Revision',mjHari:'Schedule',mjPeta:'Juz map',mjKal:'Records',mjJHT:'T
  mjSetT:'Set up your schedule',mjSetS:'Mark your clear juz. Revise one juz a day, in order.',mjBelum:'not yet',mjDapat:'clear',
  mjSedang:'Juz being memorised',mjTiada:'None for now',mjTempoh:'Finish within',mjMinggu:n=>n+(n===1?' week':' weeks'),mjHariN:n=>n+(n===1?' day':' days'),mjKurangH:'One day less',mjTambahH:'One day more',
  mjKadar:(a,b,r)=>`${a===b?a:a+'–'+b} page${b>1?'s':''} a day${r?`, ${r} day${r>1?'s':''} with nothing new`:''}`,mjKetat:'Tight: miss one day and the finish date will slip.',mjSimpanT:'Save duration',mjTempohOK:'Duration changed',
- mjSlide:'Slide to the last page you revised',mjBilMs:n=>`${n} page${n>1?'s':''}`,mjTk:'Mark mistakes',mjTkS:'Pick a page, then tap the ayah you got stuck on.',mjTkA:'Ayah list',mjTkB:'Page',mjTkSimpan:n=>n?`Save ${n}`:'Nothing marked yet',mjTkOK:n=>`${n} saved to Notes`,mjTkAda:'noted before',mjTkBuang:n=>`${n} not saved yet. Close again to discard.`,mjTambahC:'Add revision note',mjBakiT:'Carried over',mjMalapT:j=>`Juz in progress · Juz ${j}`,mjMalapS:(a,n)=>`${a} of ${n} pages memorised`,mjMalapK:['Memorised','Today','Not yet'],mjCerahT:j=>`Clear juz map · Juz ${j}`,mjCerahS:(k,m,n)=>k?`${k} mistake${k>1?'s':''} on ${m} of ${n} pages`:`No mistakes noted on ${n} pages`,mjCerahK:['1 dot = 1 mistake'],mjCerahPil:'Choose a clear juz',mjCerahHI:'today',mjSalahN:n=>n?`${n} mistake${n>1?'s':''}`:'No mistakes',mjTiadaSalah:'No mistakes noted on this page.',mjLk:'Skip today',mjLkT:'Skipped',mjLkN:'Carried over to tomorrow, along with the next juz',mjLkB:'Undo skip',mjStatT:'Revision stats',mjStatMg:'This week',mjStatBl:'This month',mjStatPr:'Daily average',mjStatS:'In pages. The average covers the last 30 days.',mjBacaS:'Record reading',
+ mjSlide:'Slide to the last page you revised',mjBilMs:n=>`${n} page${n>1?'s':''}`,mjTk:'Add Note',mjTkS:'Pick a page, then tap an ayah on the mushaf.',mjTkLain:'Other note (optional)',mjTkLainP:'Write your own note',mjTkSimpan:n=>n?`Save ${n}`:'No ayah selected',mjTkOK:n=>`${n} saved to Notes`,mjTkBuang:n=>`${n} not saved yet. Close again to discard.`,mjTambahC:'Add revision note',mjBakiT:'Carried over',mjMalapT:j=>`Juz in progress · Juz ${j}`,mjMalapS:(a,n)=>`${a} of ${n} pages memorised`,mjMalapK:['Memorised','Today','Not yet'],mjCerahT:j=>`Clear juz map · Juz ${j}`,mjCerahS:(k,m,n)=>k?`${k} mistake${k>1?'s':''} on ${m} of ${n} pages`:`No mistakes noted on ${n} pages`,mjCerahK:['1 dot = 1 mistake'],mjCerahPil:'Choose a clear juz',mjCerahHI:'today',mjSalahN:n=>n?`${n} mistake${n>1?'s':''}`:'No mistakes',mjTiadaSalah:'No mistakes noted on this page.',mjLk:'Skip today',mjLkT:'Skipped',mjLkN:'Carried over to tomorrow, along with the next juz',mjLkB:'Undo skip',mjStatT:'Revision stats',mjStatMg:'This week',mjStatBl:'This month',mjStatPr:'Daily average',mjStatS:'In pages. The average covers the last 30 days.',mjBacaS:'Record reading',
  mjRentak:'Finish the juz in',mjRentakN:n=>n===10?'2 weeks':'4 weeks',mjRentakS:n=>n===10?'10 pp. a week':'5 pp. a week',mjMgMula:'Start',mjMgIni:d=>`This week · ${d}`,mjMgDepan:d=>`Next week · ${d}`,mjDariMs:'Start from page',
  mjSusun:'Set up memorisation plan',mjSusunS:'This juz has no weekly plan yet.',mjSusunB:'Set up',mjSimpanJ:'Save plan',mjJadualOK:'Plan saved',mjUbahJ:'Edit plan',mjMgT:'This week',mjMgDT:'Next week',mjPratonton:'First week',
  mjJn:{baru:'First day for this block',ulang:k=>k>1?`Day ${k} for this block`:'Repeat this block',gabung:'Combine this week\'s pages',satu:'New page today',hujung:'Weekend review',ubah:'Changed by you',tinggal:'Pages not recorded yet'},
@@ -128,7 +128,7 @@ const palangHTML=(dari,ke)=>`<div class="pb" role="slider" tabindex="0" aria-lab
 function hBaca(x,v0){
   const j=x.juz;let v=x.dari-1;
   const d=helai(`${t(x.k==='baru'?'mjBaru':x.k==='baki'?'mjBakiT':x.k==='khas'?'mjKhasL':'mjUl')} · ${t('juzN',j)}`,`<p class="pb-t" aria-live="polite"><b></b><small></small></p>${palangHTML(x.dari,x.ke)}
-    <button class="btn" id="hl-ok" disabled>${t('mjSimpan')}</button><button class="btn ghost" id="hl-tk" style="margin-top:10px">${t('mjTk')}</button><button class="btn ghost" id="hl-c" style="margin-top:10px">${t('mjTambahC')}</button><div id="hl-n"></div>`);
+    <button class="btn" id="hl-ok" disabled>${t('mjSimpan')}</button><button class="btn ghost" id="hl-tk" style="margin-top:10px">${t('mjTk')}</button><div id="hl-n"></div>`);
   const g=i=>d.querySelector('#'+i);
   palang(d,j,x.dari,x.ke,y=>{v=y;const ada=v>=x.dari;g('hl-ok').disabled=!ada;
     d.querySelector('.pb-t b').textContent=ada?t('ms',x.dari,v):t('ms',x.dari,x.ke);
@@ -136,34 +136,31 @@ function hBaca(x,v0){
     g('hl-n').innerHTML=notaHTML(lemah(j,x.dari,ada?v:x.ke));ikatNota(d,()=>hBaca(x,v))},v0);
   g('hl-ok').onclick=()=>{const ks=kesanRekod(x,v);if(x.k==='khas'){if(J.rekodKhas(s,x.id,v,hi()))lepas('',ks);return}if(x.k!=='baru'){if(J.rekodBaca(s,x.k,j,v,hi()))lepas('',ks);return}
     const r=J.rekodHafal(s,hi(),undefined,v);if(r)lepas(r.tamat?t('mjTamat',j):r.separuh?t('mjMasuk'):'',r.tamat?{peta:j,asal:'hafal'}:ks)};
-  g('hl-tk').onclick=()=>{const v1=v;hTanda(j,x.dari,v>=x.dari?v:x.ke,()=>hBaca(x,v1))};
-  g('hl-c').onclick=()=>{const v1=v;tutup();c.tambahNota(p0(j)+Math.max(v,x.dari)-1,kembali(()=>hBaca(x,v1)))}}
-// Tanda kesalahan selepas membaca mushaf sendiri: pilih muka surat, tekan ayat, simpan sekali gus.
-// Dua paparan: senarai ayat (nombor + awal ayat) atau muka surat mushaf. balik() membuka semula helaian rekod.
-let tkCara='a';
+  g('hl-tk').onclick=()=>{const v1=v;hTanda(j,x.dari,v>=x.dari?v:x.ke,()=>hBaca(x,v1))}}
+// Tambah Catatan selepas membaca mushaf sendiri: pilih muka surat, tekan ayat pada mushaf, pilih jenis atau tulis catatan sendiri,
+// kemudian simpan sekali gus. balik() membuka semula helaian rekod.
 function hTanda(j,dari,ke,balik){
-  const T=new Map();let m=dari,kini=null,amaran=0;
+  const T=new Map(),teks=new Map();let m=dari,kini=null,amaran=0; // T: ayat ditanda → jenis; teks: ayat → catatan lain
   const d=helai(`${t('mjTk')} · ${t('juzN',j)}`,`<p class="sub">${t('mjTkS')}</p><div class="tk-p" role="group">${Array.from({length:ke-dari+1},(_,i)=>`<button data-m="${dari+i}">${dari+i}<i></i></button>`).join('')}</div>
-    <div class="seg tk-s"><button data-tc="a">${t('mjTkA')}</button><button data-tc="b">${t('mjTkB')}</button></div>
     <div id="tk-i"></div><div class="tk-f"><p id="tk-w" role="alert"></p><div id="tk-k"></div><button class="btn" id="tk-ok"></button></div>`);
   d.classList.add('tk');const g=i=>d.querySelector('#'+i),ps=x=>p0(j)+x-1;
   const ayat=x=>{const A=Q().as,a=Q().ps[ps(x)-1],b=ps(x)<604?Q().ps[ps(x)]:Infinity;return A.map((_,i)=>i).filter(i=>A[i]<b&&(i+1<A.length?A[i+1]:Infinity)>a)};
-  const nama=i=>`${c.sName(c.surOf(i))} : ${c.ayNo(i)}`;
   // Ayat yang sudah bercatatan: tunjuk catatan itu; jenis dan teksnya kekal, jadi tiada pilihan jenis.
-  const kat=i=>{const n=c.adaNota(i);return n?`<div class="ada-n"><span dir="auto">${esc([c.katName(n.kategori),n.perkataan].filter(Boolean).join(' · '))}</span><small>${t('adaS',c.kaliN(n)+1)}</small></div>`:katBaru(i)};
-  const katBaru=i=>`<div class="tk-c" role="group">${c.KAT.map(k=>`<button data-k="${esc(k)}" data-g="${i}" aria-pressed="${T.get(i)===k}">${esc(c.katName(k))}</button>`).join('')}</div>`;
-  const tekan=i=>{if(T.has(i)&&(tkCara==='a'||kini===i)){T.delete(i);kini=null}else{if(!T.has(i))T.set(i,'Perkataan');kini=i}segar()};
+  const jenis=i=>{const n=c.adaNota(i);return n?`<div class="ada-n"><span dir="auto">${esc([c.katName(n.kategori),n.perkataan].filter(Boolean).join(' · '))}</span><small>${t('adaS',c.kaliN(n)+1)}</small></div>`
+    :`<div class="tk-c" role="group">${c.KAT.map(k=>`<button data-k="${esc(k)}" data-g="${i}" aria-pressed="${T.get(i)===k}">${esc(c.katName(k))}</button>`).join('')}</div>`};
+  const tekan=i=>{if(T.has(i)&&kini===i){T.delete(i);kini=null}else{if(!T.has(i))T.set(i,'Perkataan');kini=i}segar();
+    // Panel bawah membesar bila ayat dipilih: pastikan ayat itu tidak terlindung di belakangnya.
+    const L=[...d.querySelectorAll('.tk-m .kini')].map(e=>e.getBoundingClientRect()),f=d.querySelector('.tk-f').getBoundingClientRect().top,y=L.length?Math.max(...L.map(r=>r.bottom)):0;if(y>f-8)d.scrollTop+=y-f+8};
   function segar(){
-    d.querySelectorAll('[data-tc]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tc===tkCara));
     d.querySelectorAll('[data-m]').forEach(b=>{const x=+b.dataset.m;b.setAttribute('aria-pressed',x===m);b.classList.toggle('ada',ayat(x).some(i=>T.has(i)))});
-    if(tkCara==='a'){g('tk-i').innerHTML=`<div class="tk-l">${ayat(m).map(i=>`<div class="tk-r${T.has(i)?' on':''}"><button data-a="${i}" aria-pressed="${T.has(i)}"><b>${c.ayNo(i)}</b><span><small>${esc(nama(i))}${c.adaNota(i)?` · ${t('mjTkAda')}`:''}</small><em dir="rtl" lang="ar">${c.ayHead(i,5)}</em></span></button>${T.has(i)?kat(i):''}</div>`).join('')}</div>`;g('tk-k').innerHTML=''}
-    else{g('tk-i').querySelectorAll('span[data-g]').forEach(e=>e.classList.toggle('slh',T.has(+e.dataset.g)));
-      g('tk-k').innerHTML=kini!==null&&T.has(kini)?`<b>${esc(nama(kini))}</b>${kat(kini)}`:''}
+    g('tk-i').querySelectorAll('span[data-g]').forEach(e=>{const i=+e.dataset.g;e.classList.toggle('slh',T.has(i));e.classList.toggle('kini',i===kini);e.classList.toggle('pnh',!!c.adaNota(i))});
+    g('tk-k').innerHTML=kini!==null&&T.has(kini)?`<b>${esc(c.sName(c.surOf(kini)))} : ${c.ayNo(kini)}</b>${jenis(kini)}<label class="f" for="tk-t">${t('mjTkLain')}</label><textarea id="tk-t" class="nta" dir="auto" rows="1" placeholder="${t('mjTkLainP')}">${esc(teks.get(kini)||'')}</textarea>`:'';
+    const w=g('tk-t');if(w){const i=kini;w.oninput=()=>{teks.set(i,w.value);c.grow(w)};if(w.value)c.grow(w)}
     g('tk-w').textContent='';amaran=0;g('tk-ok').disabled=!T.size;g('tk-ok').textContent=t('mjTkSimpan',T.size)}
-  async function buka(){kini=null;d.scrollTop=0;if(tkCara==='b'){g('tk-i').innerHTML='<div class="tk-m"></div>';await c.showPage(g('tk-i').firstChild,ps(m),-1)}segar()}
+  async function buka(){kini=null;d.scrollTop=0;g('tk-i').innerHTML='<div class="tk-m"></div>';segar();await c.showPage(g('tk-i').firstChild,ps(m),-1);segar()}
   d.addEventListener('click',e=>{const b=e.target.closest('button,span[data-g]');if(!b||!d.contains(b))return;const w=b.dataset;
-    if(w.m){m=+w.m;buka()}else if(w.tc){tkCara=w.tc;buka()}else if(w.k){T.set(+w.g,w.k);segar()}else if(w.a)tekan(+w.a);else if(w.g)tekan(+w.g)});
-  g('tk-ok').onclick=()=>{const n=T.size;c.tandaNota([...T].map(([gi,kat])=>({gi,kat})));balik();
+    if(w.m){m=+w.m;buka()}else if(w.k){T.set(+w.g,w.k);segar()}else if(w.g)tekan(+w.g)});
+  g('tk-ok').onclick=()=>{const n=T.size;c.tandaNota([...T].map(([gi,kat])=>({gi,kat,kata:(teks.get(gi)||'').trim()})));balik();
     // Toast tersorok di belakang helaian, jadi pengesahan ditulis pada butang.
     const b=dlg&&dlg.querySelector('#hl-tk');b&&(b.textContent='✓ '+t('mjTkOK',n))};
   // Tutup = kembali ke helaian rekod. Tanda yang belum disimpan tidak dibuang tanpa amaran.
