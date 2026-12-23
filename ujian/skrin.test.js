@@ -86,6 +86,12 @@ test('skrin app', { skip: !chromium && 'Playwright tiada' }, async t => {
     A.equal(await p.locator('.tj [data-tg=ulang]').count(), 1);
     A.equal(await p.locator('.tj [data-lk]').count(), 1);
     A.match(await p.locator('.jh p').first().innerText(), /, \d+ \w+ · 1 tugasan belum siap/);
+    // Langkau tanpa bacaan: streak belum putus sehingga hari berlalu.
+    await p.locator('.tj [data-lk]').click(); await p.waitForTimeout(300);
+    A.doesNotMatch(await p.locator('.tjd.lk').innerText(), /streak/i);
+    A.match(await k.innerText(), /^2 hari berturut-turut/);
+    if (process.env.GAMBAR_DIR) await p.screenshot({ path: `${process.env.GAMBAR_DIR}/langkau.png` });
+    await p.locator('.tjd.lk [data-tg=lk]').click(); await p.waitForTimeout(300);
     // Kandungan tab lain tidak muncul dalam Jadual.
     const x = await teks(p);
     A.doesNotMatch(x, /Sejarah bacaan|Konsistensi|Rekod ulangan yang dah buat|Rancang jadual/i);
@@ -241,7 +247,7 @@ test('skrin app', { skip: !chromium && 'Playwright tiada' }, async t => {
     const semula = async () => { await p.reload(); await p.waitForSelector('#view .loading', { state: 'detached' }); await tab(p, 'murajaah'); };
     await semula();
     await p.locator('.tj [data-lk]').click(); await p.waitForTimeout(300);
-    A.match(await p.locator('.tjd.lk').innerText(), /Esok jadi baki, bersama juzuk seterusnya/);
+    A.match(await p.locator('.tjd.lk').innerText(), /Dilangkau\s+Batal langkau/);
     await semula();
     A.equal(await p.locator('.tjd.lk').count(), 1, 'langkau hilang selepas dibuka semula');
     await p.locator('.mjs button', { hasText: 'Peta juzuk' }).click(); await p.waitForTimeout(300);
@@ -536,6 +542,43 @@ test('skrin app', { skip: !chromium && 'Playwright tiada' }, async t => {
     await p.setInputFiles('#im', { name: 's.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ nota: [{ ...cari('asal'), id: 'salinan' }, { ...n[0], id: 'jahat', kali: '<b>x', salahLagi: '<b>x' }] })) });
     await p.waitForTimeout(400);
     n = await semua(); A.equal(cari('salinan').kali, 3); A.ok(cari('salinan').salahLagi); A.equal(cari('jahat').kali, undefined); A.equal(cari('jahat').salahLagi, undefined);
+    A.deepEqual(ralat, []);
+    await c.close();
+  });
+
+  const simpanGambar = async (p, n) => { if (process.env.GAMBAR_DIR) { await p.waitForTimeout(400); await p.screenshot({ path: `${process.env.GAMBAR_DIR}/${n}.png` }); } };
+  for (const mod of ['light', 'dark']) await t.test(`Susun semula baki (${mod}): agih, rekod bahagian hari ini, henti, gugurkan`, async () => {
+    const mj = { v: 3, sedia: true, plan: null, gilir: [5, 6, 1, 2, 3, 4], ul: { d: hari(), juz: 4, dari: 1, ke: 20, baca: 0 }, tunggak: [1, 2, 3].map(juz => ({ juz, dari: 1, ke: 20 })), akhir: {}, log: [], lk: [] };
+    const { c, p, ralat } = await buka(mod, { 'itqan.mj': mj });
+    const data = () => p.evaluate(() => JSON.parse(localStorage.getItem('itqan.mj')));
+    await tab(p, 'murajaah');
+    A.equal(await p.locator('.tj').count(), 4);
+    A.match(await p.locator('.bk').innerText(), /Baki bertimbun\s+60 ms daripada 3 juzuk/);
+    await simpanGambar(p, `baki-1-${mod}`);
+    await p.click('[data-mj=baki]');
+    await p.click('[data-ag="7"]'); A.match(await p.locator('#bk-m').innerText(), /Juzuk 1 ms 1.7\./);
+    await p.click('[data-ag="10"]'); A.match(await p.locator('#bk-m').innerText(), /Juzuk 1 ms 1.10\./);
+    await simpanGambar(p, `baki-2-${mod}`);
+    A.ok(await p.evaluate(() => { const d = document.querySelector('dialog.hl'); return d.scrollWidth <= d.clientWidth; }), 'helaian melimpah');
+    await p.click('#hl-ok'); await p.waitForTimeout(300);
+    A.equal(await p.locator('.tj').count(), 2);
+    A.match(await p.locator('.tj').first().innerText(), /ms 1.10/);
+    A.match(await p.locator('.bk').innerText(), /Baki diagih 10 ms sehari\s+60 ms lagi/);
+    await simpanGambar(p, `baki-3-${mod}`);
+    await p.locator('.tj [data-kk=baki]').click();
+    const pb = await p.locator('dialog.hl .pb').boundingBox();
+    await p.mouse.click(pb.x + pb.width - 2, pb.y + 20); await p.click('#hl-ok');
+    await p.locator('.tj.siap').waitFor(); await p.locator('.tj.siap').waitFor({ state: 'detached' });
+    A.equal(await p.locator('.tj').count(), 1);
+    A.match(await p.locator('.bk').innerText(), /50 ms lagi/);
+    A.deepEqual((await data()).agih.L, [{ juz: 1, dari: 1, ke: 10 }]);
+    await p.click('[data-mj=baki]'); await p.click('#bk-h'); await p.waitForTimeout(300);
+    A.equal(await p.locator('.tj').count(), 4);
+    await p.click('[data-mj=baki]'); await p.click('#bk-x');
+    A.equal((await data()).tunggak.length, 3, 'tekan sekali belum menggugurkan');
+    A.match(await p.locator('#bk-x').innerText(), /Tekan lagi untuk gugurkan 50 ms/);
+    await p.click('#bk-x'); await p.waitForTimeout(300);
+    A.equal((await data()).tunggak.length, 0); A.equal(await p.locator('.tj').count(), 1); A.equal(await p.locator('.bk').count(), 0);
     A.deepEqual(ralat, []);
     await c.close();
   });
