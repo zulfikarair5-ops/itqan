@@ -86,9 +86,9 @@ test('skrin app', { skip: !chromium && 'Playwright tiada' }, async t => {
     A.equal(await p.locator('.tj [data-tg=ulang]').count(), 1);
     A.equal(await p.locator('.tj [data-lk]').count(), 1);
     A.match(await p.locator('.jh p').first().innerText(), /, \d+ \w+ · 1 tugasan belum siap/);
-    // Langkau tanpa bacaan: amaran streak; streak belum putus sehingga hari berlalu.
+    // Langkau tanpa bacaan: streak belum putus sehingga hari berlalu.
     await p.locator('.tj [data-lk]').click(); await p.waitForTimeout(300);
-    A.match(await p.locator('.tjd.lk').innerText(), /Streak putus kalau tiada bacaan direkod hari ini/);
+    A.doesNotMatch(await p.locator('.tjd.lk').innerText(), /streak/i);
     A.match(await k.innerText(), /^2 hari berturut-turut/);
     if (process.env.GAMBAR_DIR) await p.screenshot({ path: `${process.env.GAMBAR_DIR}/langkau.png` });
     await p.locator('.tjd.lk [data-tg=lk]').click(); await p.waitForTimeout(300);
