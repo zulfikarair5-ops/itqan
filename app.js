@@ -356,7 +356,7 @@ function fdate(iso){const d=new Date(iso),td=new Date();const y=new Date(td);y.s
   return dkey(d)===dkey(td)?t('today'):`${t('days')[d.getDay()]} ${d.getDate()} ${t('mon')[d.getMonth()]}`}
 const ftime=iso=>{const d=new Date(iso);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
 function histHTML(){
-  if(!hist.length)return `<div class="empty">${star(IC.book,'gold')}<b>${t('noHist')}</b><div style="margin-top:14px"><button class="btn" data-go="mod">${t('hTebuk')}</button></div></div>`;
+  if(!hist.length)return `<div class="empty">${star(IC.book,'gold')}<b>${t('noHist')}</b><div style="margin-top:var(--space-2)"><button class="btn" data-go="mod">${t('hTebuk')}</button></div></div>`;
   const td=new Date(),days=[];
   for(let i=6;i>=0;i--){const d=new Date(td);d.setDate(td.getDate()-i);const k=dkey(d),L=hist.filter(h=>dkey(new Date(h.t))===k);
     const P=L.reduce((a,h)=>a+h.pts,0),X=L.reduce((a,h)=>a+h.max,0);days.push({d,v:X?Math.round(P*100/X):null,k:L.length,today:i===0})}
@@ -392,8 +392,8 @@ R.ringkasan=()=>{
   <figure class="quote">${ORN}<blockquote>${t('quote')}</blockquote></figure>
   ${L.wrong.length?`<div class="sect">${t('wrongT')}<span>${L.wrong.length}</span></div>
   <div class="group">${L.wrong.map((w,i)=>`<button class="grow wr" data-wi="${i}"><span><b>${esc(ref(w.gi))}</b><span class="aw" lang="ar">${ayHead(w.gi)}</span></span><span class="wt">${!w.s?`<em class="mk no">${t('wrongS')}</em>`:''}${!w.p?`<em class="mk no">${t('wrongP')}</em>`:''}</span><em class="chev" aria-hidden="true">›</em></button>`).join('')}</div>
-  <button class="btn" id="svw" style="margin-top:14px"${W.length?'':' disabled'}>${W.length?t('saveWrong',W.length):t('allSavedW')}</button>`:''}
-  <div style="display:grid;gap:4px;margin-top:10px"><button class="btn ${L.wrong.length?'ghost':''}" data-go="mod">${t('newSess')}</button><button class="link" data-go="home" style="justify-self:center">${t('toHome')}</button></div>`;
+  <button class="btn" id="svw" style="margin-top:var(--space-2)"${W.length?'':' disabled'}>${W.length?t('saveWrong',W.length):t('allSavedW')}</button>`:''}
+  <div style="display:grid;gap:var(--space-1);margin-top:var(--space-1)"><button class="btn ${L.wrong.length?'ghost':''}" data-go="mod">${t('newSess')}</button><button class="link" data-go="home" style="justify-self:center">${t('toHome')}</button></div>`;
   V.querySelectorAll('[data-wi]').forEach(b=>b.onclick=()=>{sumY=scrollY;wrView={gi:L.wrong[+b.dataset.wi].gi,v:0};go('ayatv')});
   if(sumY){const y=sumY;sumY=0;requestAnimationFrame(()=>scrollTo(0,y))}
   const sv=document.getElementById('svw');sv&&(sv.onclick=()=>{const now=new Date().toISOString();
@@ -423,7 +423,7 @@ R.mod=()=>{
   if(sel.mode==='juz')o=`<label class="f" for="juz">${t('juz')}</label><select id="juz">${Array.from({length:30},(_,i)=>`<option value="${i+1}"${sel.juz==i+1?' selected':''}>${t('juzN',i+1)}</option>`).join('')}</select>`;
   if(sel.mode==='surah')o=`<label class="f" for="surah">${t('surah')}</label><select id="surah">${Q.s.map((x,i)=>`<option value="${i+1}"${sel.surah==i+1?' selected':''}>${i+1}. ${esc(sName(i+1))}</option>`).join('')}</select>`;
   if(sel.mode==='julat')o=`<div class="row"><div><label class="f" for="from">${t('fromPage')}</label><input type="number" id="from" min="1" max="604" inputmode="numeric" value="${sel.from}"></div><div><label class="f" for="to">${t('to')}</label><input type="number" id="to" min="1" max="604" inputmode="numeric" value="${sel.to}"></div></div>`;
-  if(sel.mode==='maqra'||sel.mode==='awalsurah')o=`<label class="f" for="skop">${t('scope')}</label><select id="skop"><option value="0">${t('all30')}</option>${Array.from({length:30},(_,i)=>`<option value="${i+1}"${sel.skop==i+1?' selected':''}>${t('juzN',i+1)}</option>`).join('')}</select><p class="sub" style="margin:8px 2px 0;font-size:13px">${t('inSel',pool().length)}</p>`;
+  if(sel.mode==='maqra'||sel.mode==='awalsurah')o=`<label class="f" for="skop">${t('scope')}</label><select id="skop"><option value="0">${t('all30')}</option>${Array.from({length:30},(_,i)=>`<option value="${i+1}"${sel.skop==i+1?' selected':''}>${t('juzN',i+1)}</option>`).join('')}</select><p class="sub" style="margin:var(--space-1) 0 0;font-size:13px">${t('inSel',pool().length)}</p>`;
   let nAct=act;
   if(sel.mode==='nota'){
     // Tapis nota ikut juzuk / surah (sama seperti penapis Catatan). Pilihan hanya senaraikan juzuk/surah yang ada nota aktif.
@@ -434,12 +434,12 @@ R.mod=()=>{
     nAct=notaPick().length;
     o=act?`<div class="row"><div><label class="f" for="nj">${t('fJuz')}</label><select id="nj"><option value="0">${t('fAll')}</option>${juzs.map(j=>`<option value="${j}"${sel.nj===j?' selected':''}>${t('juzN',j)}</option>`).join('')}</select></div>
    <div style="flex:1.4"><label class="f" for="ns">${t('fSurah')}</label><select id="ns"><option value="0">${t('fAll')}</option>${surs.map(x=>`<option value="${x}"${sel.ns===x?' selected':''}>${x}. ${esc(sName(x))}</option>`).join('')}</select></div></div>
-   <p class="sub" style="margin:10px 2px 0">${nAct?t('notaMode',nAct,notaWhere()):t('noInScope')}</p>`:`<p class="sub" style="margin:12px 0 0">${t('noActive')}</p>`}
+   <p class="sub" style="margin:var(--space-1) 0 0">${nAct?t('notaMode',nAct,notaWhere()):t('noInScope')}</p>`:`<p class="sub" style="margin:var(--space-2) 0 0">${t('noActive')}</p>`}
   V.innerHTML=`<div class="top"><h1>${t('modTitle')}</h1><button class="link" data-go="home">${t('back')}</button></div>
   ${ORN}
   <div class="modes">${MODES.map((m,i)=>`<button class="mode" data-mode="${m}" aria-pressed="${sel.mode===m}">${star(i+1)}<div><b>${t('modes')[m][0]}</b><span>${t('modes')[m][1]}</span></div><i class="tick"></i></button>`).join('')}</div>
   <div class="opts">${o}</div>
-  <div style="margin-top:14px"><button class="btn" id="mula"${(sel.mode==='nota'&&!nAct)||((sel.mode==='maqra'||sel.mode==='awalsurah')&&!pool().length)?' disabled':''}>${t('start')}</button></div>
+  <div style="margin-top:var(--space-2)"><button class="btn" id="mula"${(sel.mode==='nota'&&!nAct)||((sel.mode==='maqra'||sel.mode==='awalsurah')&&!pool().length)?' disabled':''}>${t('start')}</button></div>
   ${hist.length?histHTML():''}<p class="credit">${t('credit')}</p>`;
   V.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{sel.mode=b.dataset.mode;R.mod()});
   const g=id=>document.getElementById(id);
@@ -484,7 +484,7 @@ R.soalan=()=>{
   <div class="qtools"><button class="btn ghost small" id="bf"${S.before||gi===0?' disabled':''}>${t('prevAyah')}</button><button class="btn ghost small" id="af"${gi+S.after+1>=A?' disabled':''}>${t('nextAyah')}</button></div>
   <button class="hintbtn" id="hint"${!hn||hk>=hn?' disabled':''}><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>${hk?t('hintMore'):t('hintAsk')}</button>
   <button class="hintbtn savebtn${inNotes(gi+1)?' on':''}" id="qsv" aria-pressed="${inNotes(gi+1)}"${gi+1>=A?' disabled':''}>${inNotes(gi+1)?IC.bmOk:IC.bm}${inNotes(gi+1)?t('qSaved'):t('qSave')}</button>
-  <div style="display:grid;gap:4px;margin-top:22px"><button class="btn" data-go="surah">${t('idBoth')}</button><button class="link" id="tamat" style="justify-self:center">${t('endSess')}</button></div>`;
+  <div style="display:grid;gap:var(--space-1);margin-top:var(--space-3)"><button class="btn" data-go="surah">${t('idBoth')}</button><button class="link" id="tamat" style="justify-self:center">${t('endSess')}</button></div>`;
   document.getElementById('af').onclick=()=>{S.after++;S.hint=0;R.soalan();[...V.querySelectorAll('.extra')].pop()?.scrollIntoView({block:'nearest',behavior:'smooth'})};
   document.getElementById('bf').onclick=()=>{S.before=true;R.soalan()};
   document.getElementById('hint').onclick=()=>{S.hint=(S.hint||0)+1;R.soalan();V.querySelector('.extra.hint')?.scrollIntoView({block:'nearest',behavior:'smooth'})};
@@ -520,9 +520,9 @@ R.surah=()=>{
   const head=U.done?`<div class="verdict sv ${ok?'ok':'no'}${fx?' fx':''}">${star(ok?IC.ok:IC.no)}<div>${vtx(ok?t('surOk'):t('surNo'))}<p>${ok?'Surah '+esc(ref(S.gi)):t('surAns',esc(sName(s)))}</p></div><span class="pts${ok?'':' z'}">${t('ptsM',ok?1:0)}</span></div>`
     :`<h1>${t('idSurah')}</h1><p class="sub">${t('whichSurah')}</p>`;
   V.innerHTML=`${head}
-  <div class="qcard" style="padding:10px 14px;margin:0 0 14px"><div class="quran" style="font-size:21px;line-height:1.9;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${ayText(S.gi)}</div></div>
+  <div class="qcard" style="padding:var(--space-2);margin:0 0 var(--space-2)"><div class="quran" style="font-size:21px;line-height:1.9;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${ayText(S.gi)}</div></div>
   <div class="sopts">${U.opts.map(o=>`<button class="sopt${cls(o)}" data-s="${o}"${U.done?' disabled':''}><i>${o}</i><span><b>${esc(sName(o))}</b><span class="ar" lang="ar">${esc(Q.s[o-1][0])}</span></span></button>`).join('')}</div>
-  <button class="btn" id="sk" style="margin-top:22px"${!U.done&&!U.pick?' disabled':''}>${U.done?t('idPos'):t('checkSurah')}</button>`;
+  <button class="btn" id="sk" style="margin-top:var(--space-3)"${!U.done&&!U.pick?' disabled':''}>${U.done?t('idPos'):t('checkSurah')}</button>`;
   // Letak butang di tengah antara kandungan di atasnya dan butang Home.
   const sk=document.getElementById('sk'),hm=document.getElementById('tabs');
   const place=()=>{if(!sk.isConnected)return;sk.style.marginTop='22px';const above=sk.previousElementSibling.getBoundingClientRect().bottom,top=hm.getBoundingClientRect().top;
@@ -536,7 +536,7 @@ R.teka=()=>{
   if(!S)return go('mod');
   const z=(side,half,txt)=>`<button class="zone" data-z="${side}${half}" aria-pressed="${S.pick===side+half}"><i class="rules"></i><span>${txt}</span></button>`;
   V.innerHTML=`<h1>${t('idPos')}</h1>
-  <div class="qcard" style="padding:10px 14px;margin:0"><div class="quran" style="font-size:21px;line-height:1.9;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${ayText(S.gi)}</div></div>
+  <div class="qcard" style="padding:var(--space-2);margin:0"><div class="quran" style="font-size:21px;line-height:1.9;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${ayText(S.gi)}</div></div>
   <div class="book"><div class="pg l">${z('L','T',t('top'))}${z('L','B',t('bottom'))}</div><div class="pg r">${z('R','T',t('top'))}${z('R','B',t('bottom'))}</div></div>
   <div class="side"><span>${t('pageLeft')}</span><span>${t('pageRight')}</span></div>
   <div class="postip"><b>${t('posTipQ')}</b><p>${t('posTipA')}</p></div>
@@ -578,7 +578,7 @@ R.nota=()=>{
   <div class="preview"><div class="quran">${ayText(gi)}</div></div>
   ${ada?'':`<label class="f" for="fk">${t('katLbl')}</label><select id="fk">${KAT.map(k=>`<option value="${esc(k)}"${form.kat===k?' selected':''}>${esc(katName(k))}</option>`).join('')}</select>`}
   <label class="f" for="fw">${t(ada?'adaTeks':'catatan')}</label><textarea id="fw" class="nta" dir="auto" rows="3" placeholder="${t('writeNote')}">${esc(form.kata)}</textarea>
-  <div style="margin-top:20px"><button class="btn" type="submit">${t(ada?'adaBtn':'saveNote')}</button></div></form>`;
+  <div style="margin-top:var(--space-3)"><button class="btn" type="submit">${t(ada?'adaBtn':'saveNote')}</button></div></form>`;
   const g=id=>document.getElementById(id);
   g('fs').onchange=e=>{form.surah=+e.target.value;form.ayah=1;R.nota()};
   g('fa').onchange=e=>{form.ayah=+e.target.value;R.nota()};
@@ -609,7 +609,7 @@ R.notad=()=>{
    <label class="f" for="ew">${t('catatan')}</label><textarea id="ew" class="nta" dir="auto" rows="3" placeholder="${t('writeNote')}">${esc(n.perkataan)}</textarea>
    <div class="edbtn"><button class="btn ghost" type="button" id="ec">${t('cancel')}</button><button class="btn" type="submit">${t('saveEdit')}</button></div></form>`
   :n.perkataan?`<div class="ncat"><small>${t('catatan')}</small><span dir="auto">${esc(n.perkataan)}</span></div>`:''}
-  ${!editing&&kembar(n).length?`<div class="ada-n gb"><div><b>${t('gbT',kembar(n).length+1)}</b><small>${t('gbS')}</small></div><button class="btn ghost small" id="nd-gb">${t('gbB')}</button></div>`:''}
+  ${!editing&&kembar(n).length?`<div class="ada-n gbg"><div><b>${t('gbT',kembar(n).length+1)}</b><small>${t('gbS')}</small></div><button class="btn ghost small" id="nd-gb">${t('gbB')}</button></div>`:''}
   <div id="pg"><div class="pgload">${t('loadingPage',v)}</div></div>
   <div class="jnav"><button class="btn ghost pgb" id="pn"${v>=604?' disabled':''} aria-label="${t('nextPage')}">‹</button>${v===p?`<span class="pgnow">${t('pageN',v)}</span>`:`<button class="btn ghost" id="nd-pg">${t('backTo',p)}</button>`}<button class="btn ghost pgb" id="pp"${v<=1?' disabled':''} aria-label="${t('prevPage')}">›</button></div>
   <div class="ulrow"><div class="boxes">${n.ulangan.map((u,i)=>`<button class="box" data-i="${i}" aria-pressed="${!!u}" aria-label="${t('revN',i+1)}">${u?'✓':i+1}</button>`).join('')}</div><span id="ucn">${uc}/5</span></div>
@@ -675,7 +675,7 @@ R.library=()=>{
   V.innerHTML=`<div class="top"><div><h1>${t('tabLib')}</h1></div><button class="btn small addn" data-go="nota" aria-label="${t('addNoteAria')}">${t('addNote')}</button></div>
   ${LV.length?`<div class="segrow"><div class="seg" role="group" aria-label="${t('filterAria')}">${[['semua',t('fSemua'),nAll],['arkib',t('arkib'),nArk]].map(t=>`<button data-tab="${t[0]}" aria-pressed="${tab===t[0]}">${t[1]} ${t[2]}</button>`).join('')}</div>
   <button class="fbtn" id="fbtn" aria-expanded="${fopen}" aria-label="${t('filter')}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>${fc?`<b>${fc}</b>`:''}</button></div>${fopen?fp:''}`:''}
-  <div class="list">${L.length?L.map(n=>noteCard(n,n.arkib&&ndate(n.diarkib)?t('arkPada',ndate(n.diarkib)):ndate(n.dibuat)||t('noDate'))).join(''):LV.length?`<div class="empty">${fc?`${t('noMatch')}${fopen?'':`<div><button class="link" id="fclr2">${t('clearF')}</button></div>`}`:tab==='arkib'?t('emptyArkib'):t('emptyAll')}</div>`:`<div class="empty">${star(IC.pen,'gold')}<b>${t('noNotes')}</b><div style="margin-top:14px;display:grid;gap:6px"><button class="btn" data-go="nota">${t('firstNote')}</button>${notes.length?'':`<button class="link" id="demo">${t('demo')}</button>`}</div></div>`}</div>
+  <div class="list">${L.length?L.map(n=>noteCard(n,n.arkib&&ndate(n.diarkib)?t('arkPada',ndate(n.diarkib)):ndate(n.dibuat)||t('noDate'))).join(''):LV.length?`<div class="empty">${fc?`${t('noMatch')}${fopen?'':`<div><button class="link" id="fclr2">${t('clearF')}</button></div>`}`:tab==='arkib'?t('emptyArkib'):t('emptyAll')}</div>`:`<div class="empty">${star(IC.pen,'gold')}<b>${t('noNotes')}</b><div style="margin-top:var(--space-2);display:grid;gap:var(--space-1)"><button class="btn" data-go="nota">${t('firstNote')}</button>${notes.length?'':`<button class="link" id="demo">${t('demo')}</button>`}</div></div>`}</div>
   <details class="datab"><summary class="sect">${t('dataBackup')}</summary>
   <div class="group">
     <button class="grow" id="ex"><i><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M5 21h14"/></svg></i><span><b>${t('exp')}</b><small>${t('expSub')}</small></span><em>›</em></button>

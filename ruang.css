@@ -1,0 +1,201 @@
+/* Itqan: jarak seragam (v42, 23 Dis 2026). Dimuat paling akhir; hanya margin, padding, gap dan tinggi sentuh. Tiada warna, fon atau bayang di sini.
+   Skala: 8 dalam kumpulan, 16 untuk tepi skrin dan padding kad, 24 antara kumpulan. 4 hanya untuk jarak halus (label dengan teks, ikon kecil).
+   Semua kandungan bermula pada garis tepi yang sama (16). Butang sekurang-kurangnya 48 tinggi.
+   Tidak disentuh: baris dan saiz dalam halaman mushaf, line-height teks Arab, dan langkah 40px roda tarikh (dikira dalam murajaah.js). */
+:root{--space-h:4px;--space-1:8px;--space-2:16px;--space-3:24px;--tap:48px}
+
+/* ---------- 1. Tepi skrin dan tajuk ---------- */
+.app{padding-inline:max(var(--space-2),env(safe-area-inset-left,0px)) max(var(--space-2),env(safe-area-inset-right,0px))}
+footer{padding-inline:max(var(--space-2),env(safe-area-inset-left,0px)) max(var(--space-2),env(safe-area-inset-right,0px))}
+header{gap:var(--space-1);padding:calc(env(safe-area-inset-top,0px) + var(--space-2)) 0 var(--space-1)}
+main{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 96px)}
+h1{margin:0 0 var(--space-h)}
+html:not(#s3) .mjv>h1{margin:0 0 var(--space-2)}
+.sub{margin:0 0 var(--space-2)}
+.top{gap:var(--space-1);margin:0 0 var(--space-2)}
+.top:has(>.btn){margin-bottom:var(--space-2)}
+.top h1{margin:0}
+.hm-head{margin:0 0 var(--space-2)}.hm-day{margin:0 0 var(--space-h)}
+
+/* ---------- 2. Kumpulan: tajuk rapat dengan isinya, jauh daripada kumpulan sebelumnya ---------- */
+.sect,html:not(#s3) .mjv .sect{margin:var(--space-3) 0 var(--space-1)}
+.hl .sect,.sj .sect,.hl .btn+.sect{margin-top:var(--space-3)}
+.hm-s{margin:0}.hm-s>h2.sect{margin:var(--space-3) 0 var(--space-1)}.hm-s:first-of-type>h2.sect{margin-top:0}
+.mjv .jh{margin:0 0 var(--space-1)}.mjv .jh p{margin:var(--space-h) 0 0}.mjv .jh.row{gap:var(--space-1)}
+.fine,.hl .fine,.pt+.fine{margin:0 0 var(--space-2)}
+.credit{margin:var(--space-3) 0 0}
+label.f{margin:var(--space-2) 0 var(--space-1)}
+p.f{margin:var(--space-2) 0 var(--space-1)}
+.row{gap:var(--space-1)}
+.sj .row,.sjh .f{margin-top:0}
+.sj .sjh .row{gap:var(--space-1);margin:var(--space-1) 0 0}
+.kos,.wk-x .kos,.rkd .kos{margin:0;padding:var(--space-2)}
+.group.pad .kos{padding:var(--space-1) 0 0}
+
+/* ---------- 3. Kad: padding 16 di semua sisi; kad dalam senarai yang sama berjarak 8 ---------- */
+.panel,.fpanel.panel,.focus,.group.pad,.kon,.empty,.habis,.jr,.tile,.stat,.ada-n,.ncat,.extra,.qcard{padding:var(--space-2)}
+.panel>label.f:first-child,.panel>.row:first-child label.f{margin-top:0}
+.fpanel{margin:0 0 var(--space-2)}
+.lg,.dn,.grow,.nrow,.note .nrow,.addq,.sopt,.mode,html:not(#s3) .mjv .addq.ak{padding:var(--space-2);gap:var(--space-2)}
+.lg{gap:var(--space-1) var(--space-2)}
+.nrow .open{gap:var(--space-2)}
+.addq,html:not(#s3) .mjv .addq.ak{margin:var(--space-1) 0 0}
+html:not(#s3) .mjv .addq.ak.bk.atas{margin:0 0 var(--space-1)}
+.hm-s .addq{margin:0}
+html:not(#s3) .mjv .addq.ak{gap:var(--space-1)}html:not(#s3) .mjv .addq.ak.lt-k>em.lt-m{padding:0}
+.jr{margin-bottom:var(--space-1)}
+.modes,.sopts{gap:var(--space-1)}
+.sopts{margin-bottom:var(--space-3)}
+
+/* Utama */
+.fl{margin:var(--space-2) 0;gap:var(--space-1)}.fl li{gap:var(--space-1);min-height:28px}
+.focus p{margin:var(--space-h) 0 0}.focus>p{margin-bottom:var(--space-2)}.focus .fc-t{margin-top:var(--space-2)}
+.focus .fc-g,.ingat,html:not(#s3) .mjv .ingat{margin:var(--space-1) 0;padding:var(--space-1) var(--space-2)}
+.stc{margin:var(--space-1) 0 0;padding:var(--space-2)}
+.stc-t{gap:var(--space-1)}.stc-s{margin:0 0 var(--space-1) 28px}.sd{gap:var(--space-h)}
+.wgs{gap:var(--space-1)}.wg{gap:var(--space-h);padding:var(--space-2)}.wg>i{margin-bottom:var(--space-h)}
+
+/* Jadual */
+html:not(#s3) .mjv .mjs{margin:0 0 var(--space-2)}
+html:not(#s3) .mjv .stj{gap:var(--space-1);padding:var(--space-2);margin:0 0 var(--space-2)}
+.mjv .stj-t{gap:var(--space-1)}.mjv .sj{gap:var(--space-h)}
+.mjv .chips{gap:var(--space-1);margin:0 0 var(--space-3)}
+.mjv .tjs,.mjv .tjs.sm{gap:var(--space-1)}.mjv .tjs+.tjs{margin-top:var(--space-1)}
+html:not(#s3) .mjv .tj{padding:var(--space-2)}
+.mjv .tj-h{margin-bottom:var(--space-h)}.mjv .tj-m{margin-top:0}.mjv .tj-n{margin-top:var(--space-1)}
+.mjv .tj-s{padding:var(--space-h) var(--space-1)}
+.mjv .tj-w{margin-top:var(--space-1);padding:var(--space-h) var(--space-1)}
+.mjv button.tj-w::after{inset:-11px -8px}
+html:not(#s3) .mjv .tj .gb{margin-top:var(--space-2)}
+html:not(#s3) .mjv .tj .gb-b,.gb-b{margin-top:var(--space-1)}
+.mjv .tj-a{gap:var(--space-1);margin-top:var(--space-2)}
+html:not(#s3) .mjv .tj-a .btn{min-height:var(--tap);margin:0;padding:0 var(--space-1)}
+.mjv .tj-ck{top:var(--space-2);right:var(--space-2)}
+html:not(#s3) .mjv .tjd{gap:var(--space-2);padding:var(--space-2)}
+html:not(#s3) .mjv .lt-d{margin-top:var(--space-1)}
+.mjv .tjd .tj-w{margin-top:var(--space-h);padding:var(--space-h) var(--space-1)}
+html:not(#s3) .mjv .tjd .btn.small{min-height:var(--tap);padding:0 var(--space-2);margin-block:-4px}
+html:not(#s3) .mjv .jk{gap:var(--space-2);padding:var(--space-2);margin-bottom:var(--space-1)}
+.mjv .jk0{gap:var(--space-1);margin:0;padding:var(--space-1) 0}
+.mjv .jmore{margin-top:var(--space-1);padding:0;min-height:var(--tap)}
+html:not(#s3) .mjv .jcal{padding:var(--space-1)}
+.mjv .jnav{margin:0}
+html:not(#s3) .mjv .jnav .iconbtn{width:var(--tap);height:var(--tap)}
+.mjv .jcal .wk-r{gap:0}
+html:not(#s3) .mjv .jcal .wk-d{padding:var(--space-1) 0;gap:var(--space-h)}
+.mjv .jcal .bl .kh{padding:var(--space-h) 0}
+html:not(#s3) .mjv .jcal .bl-d{min-height:var(--tap);padding:var(--space-h) 0;gap:0}
+.mjv .jleg{gap:var(--space-1) var(--space-2);margin:var(--space-1) 0 var(--space-3)}
+.mjv .jleg span,.mp-l span{gap:var(--space-h)}
+html:not(#s3) .mjv .jday{padding:var(--space-2)}
+.mjv .jday-h{margin:0}
+.mjv .jr2{gap:var(--space-1);padding:var(--space-1) 0}
+.mjv .jr2:last-child{padding-bottom:0}
+
+/* Peta */
+.mjv .ptk-s{margin:0 0 var(--space-1)}
+.pt,html:not(#s3) .mjv .pt.ptk{gap:var(--space-1);margin:0 0 var(--space-1)}
+html:not(#s3) .mjv .pt.ptk button{min-height:var(--tap)}
+.mjv .ptk-l{margin:0}
+.mjv .sect+.sub{margin-bottom:var(--space-1)}
+.mp{gap:var(--space-1);margin:0 0 var(--space-1)}
+.mp-l{gap:var(--space-1) var(--space-2);margin:0}
+.cp-p{gap:var(--space-1);padding:var(--space-h) var(--space-2) var(--space-1);margin:0 calc(-1*var(--space-2)) var(--space-h)}
+.cp-p button{min-width:var(--tap);min-height:var(--tap);padding:var(--space-h) var(--space-1)}
+.mp-l+.addq{margin-top:var(--space-3)}
+
+/* Rekod */
+.kon{margin:0}.kon h3{margin:0 0 var(--space-1)}
+.kon .two{gap:var(--space-1);margin-bottom:var(--space-2)}.kon .two div{padding:var(--space-2)}
+.kon .cal{gap:var(--space-h)}.kon p{margin:var(--space-1) 0 0}
+.mjv .rst{gap:var(--space-1)}html:not(#s3) .mjv .rst>div{padding:var(--space-2);gap:0}
+.mjv .rst-s{margin:var(--space-1) 0 var(--space-3)}
+.rk{margin-bottom:var(--space-1)}
+.rkm{margin:var(--space-1) 0}.rkn{margin:0 0 var(--space-1)}
+.rkj li{gap:var(--space-1);padding:var(--space-1) 0}.rkj li:last-child{padding-bottom:0}
+.rk .gb{margin-top:var(--space-1)}.mps{margin:var(--space-2) 0 0}.mpm{margin:var(--space-h) 0 0}
+.mjv .rkd .wk-h,.mjv .rkd .wk-h:first-child{margin:var(--space-2) var(--space-2) 0}
+.mjv .rkd .wk-h+.lg{padding-top:var(--space-1)}
+.kt{margin-bottom:var(--space-1)}
+.kg{gap:var(--space-1) var(--space-h);padding:var(--space-2) var(--space-1)}.kh{padding:0}
+.kg button{position:relative}.kg button::after{content:"";position:absolute;inset:-5px -2px}
+.kalS{margin:var(--space-1) 0 0}
+
+/* Tebuk */
+/* Tujuh mod mesti muat dengan butang Mula pada skrin pertama: kad padat 8 */
+.modes .mode{padding:var(--space-1);gap:var(--space-1)}.mode>div{flex:1}
+.top:has(>.link){margin-bottom:var(--space-1)}
+.stats{gap:var(--space-1);margin-top:var(--space-1)}
+.hday{padding:var(--space-2) var(--space-2) 0}.hday+.grow{padding-top:var(--space-1)}
+.bars{gap:var(--space-1)}
+.qhead{gap:var(--space-1)}
+.qcard{margin:var(--space-2) 0 var(--space-1)}
+.qcard.big{padding:var(--space-3) var(--space-2)}.qcard .lbl{margin-bottom:var(--space-1)}
+.extra{margin:var(--space-1) 0}
+.qtools,html:not(#s3) .qtools{gap:var(--space-1);margin:0 0 var(--space-1)}
+.hintbtn{gap:var(--space-1);padding:var(--space-1) var(--space-2)}.savebtn{margin-top:0}
+.verdict{gap:var(--space-2);padding:var(--space-2);margin:0 0 var(--space-2)}.verdict .mks{gap:var(--space-1)}
+.postip{margin:0 0 var(--space-2);padding:var(--space-2)}
+.side{margin-bottom:var(--space-2)}.book{margin:var(--space-2) 0 var(--space-1)}
+.sumcard{padding:var(--space-3) var(--space-2);margin:var(--space-1) 0 var(--space-2)}.sring-n{top:var(--space-3)}
+.tapwr,.rule{margin-inline:0}
+
+/* Catatan */
+.segrow{gap:var(--space-1);margin:0 0 var(--space-2)}
+.segrow .seg button{height:var(--tap)}.fbtn{width:56px;height:56px}
+.nrow .t>.kl,.note .kl{gap:var(--space-1);margin-top:var(--space-h)}.note .kl .kat{flex:none}.ub{margin-top:var(--space-1)}
+.nrow .ck{margin-right:-11px}
+.dhead{gap:var(--space-2);margin:0 0 var(--space-2)}
+.ncat,.edf,.arkf{margin:0 0 var(--space-2)}
+.meta+#pg,.ncat+#pg{margin-top:0}
+.jnav{gap:var(--space-1);margin:var(--space-1) 0 0}
+.ulrow{gap:var(--space-1);margin-top:var(--space-3)}.ulrow .boxes{gap:var(--space-1)}
+.ndfoot{margin-top:var(--space-2)}.sw2{gap:var(--space-1)}
+.edt{margin:0}.edbtn{gap:var(--space-1);margin-top:var(--space-2)}
+.ada-n{margin-top:var(--space-2)}.gbg{gap:var(--space-2);margin:0 0 var(--space-2)}
+.preview{margin-top:var(--space-2);padding:var(--space-1) var(--space-2)}
+
+/* Helaian bawah */
+.hl-in{padding:var(--space-2) var(--space-2) calc(env(safe-area-inset-bottom,0px) + var(--space-2))}
+.hl-t{gap:var(--space-1);margin-bottom:var(--space-1)}
+.hl-x{width:var(--tap);height:var(--tap);margin:-8px -14px -8px 0}
+.hl .sub{margin:0 0 var(--space-2)}.hl .row~.sub{margin-top:var(--space-1)}
+.nl-q{margin:var(--space-3) 0 var(--space-1)}.hl-t+.sj>.nl-q:first-child{margin-top:var(--space-2)}
+.seg,.hl .seg{margin:0 0 var(--space-2)}.segrow .seg{margin:0}
+.nl-b{gap:var(--space-1)}
+.pb-t{margin:var(--space-2) 0}.pb-t small{min-height:0}
+.pb{padding:0;margin:0 0 var(--space-3)}.pb-k{margin-top:var(--space-1)}.pb-b{gap:var(--space-h)}
+.jb{gap:var(--space-1);margin-top:var(--space-2)}
+.hl .bk-l{margin-top:var(--space-1)}
+.rd{padding-inline:var(--space-2);margin:0 0 var(--space-1)}.rd-p{left:var(--space-2);right:var(--space-2)}
+.rd-t{margin:0}
+.stp.kecil{gap:var(--space-2);margin:0 0 var(--space-1)}
+.tk-p,.tk-c{gap:var(--space-1);margin-inline:calc(-1*var(--space-2));padding-inline:var(--space-2)}
+.tk-p{margin-bottom:var(--space-2);padding-block:0}
+.tk-p button{width:var(--tap);height:var(--tap)}
+.tk-c button{min-height:var(--tap);padding:0 var(--space-2)}
+.tk-f{margin:var(--space-2) calc(-1*var(--space-2)) 0;padding:var(--space-2) var(--space-2) var(--space-1)}
+.tk-f label.f{margin:var(--space-1) 0}.tk-f textarea.nta{min-height:var(--tap);padding:var(--space-1) var(--space-2);margin:0 0 var(--space-1)}
+.tk-f p{margin:0 0 var(--space-1)}.tk-f .ada-n{padding:var(--space-1) var(--space-2)}
+.lt-p{gap:var(--space-1);margin:var(--space-1) 0 var(--space-3)}
+.lt-q{gap:var(--space-1);margin:0 0 var(--space-1)}
+.lt-a{padding:var(--space-2)}.lt-b,.lt-j{margin-top:var(--space-1)}.lt-b{gap:var(--space-h)}
+.lt-c{margin:var(--space-1) 0 0;padding-top:var(--space-1)}
+.lt-f{gap:var(--space-1);margin:0 calc(-1*var(--space-2));padding:var(--space-2) var(--space-2) calc(env(safe-area-inset-bottom,0px) + var(--space-1))}
+.lt-r{margin:0 0 var(--space-2)}.lt-h .lg{gap:var(--space-2)}
+
+/* ---------- 4. Ruang untuk ibu jari: 48 tinggi ---------- */
+html:not(#s3) .btn{margin-bottom:0}
+html:not(#s3) .btn.small,html:not(#s3) .btn.addn{min-height:var(--tap)}
+.btn+.btn{margin-top:var(--space-1)}
+:is(.row,.edbtn,.tj-a,.qtools,.jnav,.jb,.lt-f,.fc-act,.stp)>.btn+.btn{margin-top:0}
+html:not(#s3) .iconbtn{width:var(--tap);height:var(--tap);min-width:var(--tap);min-height:var(--tap)}
+.brand{min-height:var(--tap)}
+html:not(#s3) :is(.back,.link,.hintbtn,.sw2,.ndfoot .del,.datab summary){min-height:var(--tap)}
+html:not(#s3) .ulrow .box{height:var(--tap)}
+.ck{width:var(--tap);height:var(--tap)}
+.seg button{height:var(--tap)}
+html:not(#s3) .mjv .mjs button,html:not(#s3) .mjv .chips button{min-height:var(--tap);height:var(--tap)}
+.mjv .jh .link{padding:0;margin:-12px 0}
+/* Pautan dalam tajuk bahagian: kawasan tekan 48 tanpa menolak tajuk */
+html:not(#s3) .sect .link{min-height:var(--tap);margin-block:-16px;padding-block:0}

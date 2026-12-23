@@ -280,4 +280,4 @@ html[data-mode=light] .wd i.ada{box-shadow:0 0 8px rgba(117,251,132,.9)}
 .ada-n{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--soft)}
 .ada-n b,.ada-n span,.ada-n small{display:block}.ada-n span{font-size:16px;white-space:pre-line;overflow-wrap:anywhere}.ada-n small{margin-top:4px;font-size:13px;color:var(--muted)}
 .tk-f .ada-n{margin:0;padding:8px 12px}
-.gb{display:flex;align-items:center;gap:12px;margin:0 0 8px}.gb>div{flex:1;min-width:0}.gb .btn{flex:none;width:auto}
+.gbg{display:flex;align-items:center;gap:12px;margin:0 0 8px}.gbg>div{flex:1;min-width:0}.gbg .btn{flex:none;width:auto}

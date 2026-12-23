@@ -417,6 +417,27 @@ test('skrin app', { skip: !chromium && 'Playwright tiada' }, async t => {
     await c.close();
   });
 
+  await t.test('Jarak: kandungan bermula pada tepi 16, butang utama sekurang-kurangnya 48, bar kemajuan selebar kad', async () => {
+    const mj = { v: 3, sedia: true, plan: null, gilir: [3, 1], ul: { d: hari(), juz: 3, dari: 1, ke: 20, baca: 8 }, tunggak: [], akhir: {}, log: [], lk: [] };
+    const { c, p, ralat } = await buka('light', { 'itqan.mj': mj });
+    const semak = async nama => {
+      const r = await p.evaluate(() => {
+        const L = [...(document.querySelector('.mjv') || document.querySelector('#view')).children].filter(e => e.offsetHeight && !e.matches('.cp-p'));
+        return { kiri: L.filter(e => Math.abs(e.getBoundingClientRect().left - 16) > .5).map(e => e.className),
+          rendah: [...document.querySelectorAll('.btn,.iconbtn,.seg button,.chips button,.link')].filter(e => e.offsetHeight && e.getBoundingClientRect().height < 47.5).map(e => e.className) };
+      });
+      A.deepEqual(r, { kiri: [], rendah: [] }, nama);
+    };
+    await semak('Utama');
+    await tab(p, 'murajaah'); await semak('Jadual');
+    const [k, b] = await p.evaluate(() => ['.tj', '.tj .gb-b'].map(q => document.querySelector(q).getBoundingClientRect().width));
+    A.ok(b > k - 40, `bar ${b} dalam kad ${k}`);
+    for (const s of ['Peta juzuk', 'Rekod']) { await p.locator('.mjs button', { hasText: s }).click(); await p.waitForTimeout(200); await semak(s); }
+    await tab(p, 'uji'); await semak('Tebuk'); await tab(p, 'library'); await semak('Catatan');
+    A.deepEqual(ralat, []);
+    await c.close();
+  });
+
   await t.test('Fon mushaf kekal bila versi app naik', async () => {
     const c = await b.newContext(), p = await c.newPage();
     await p.goto(URL0 + 'manifest.webmanifest');

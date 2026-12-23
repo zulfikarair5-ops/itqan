@@ -9,6 +9,7 @@ App murajaah peribadi, disalin daripada [Shafawi](https://github.com/zulfikarair
 | `jadual.js` | Logik jadual sahaja, tiada skrin |
 | `murajaah.js` | Tab Murajaah, kad "Hari ini", teks BM dan EN |
 | `tema.css` | Palet hijau Shafawi, rata dengan sedikit unsur kaca; gaya skrin murajaah |
+| `ruang.css` | Jarak seragam: skala 8/16/24, tepi 16, butang 48; dimuat paling akhir |
 | `ujian/jadual.test.js` | Ujian logik jadual |
 
 `app.js` menyambung ciri ini di satu tempat (`window.Murajaah`), selain kad Utama, sandaran dan kunci storan. Untuk menyalin pembaikan daripada Shafawi, ubah `app.js` dan `styles.css` dan kekalkan bahagian tersebut.

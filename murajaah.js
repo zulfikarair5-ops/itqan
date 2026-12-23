@@ -130,7 +130,7 @@ const palangHTML=(dari,ke)=>`<div class="pb" role="slider" tabindex="0" aria-lab
 function hBaca(x,v0){
   const j=x.juz;let v=x.dari-1;
   const d=helai(`${t(x.k==='baru'?'mjBaru':x.k==='baki'?'mjBakiT':x.k==='khas'?'mjKhasL':'mjUl')} · ${t('juzN',j)}`,`<p class="pb-t" aria-live="polite"><b></b><small></small></p>${palangHTML(x.dari,x.ke)}
-    <button class="btn" id="hl-ok" disabled>${t('mjSimpan')}</button><button class="btn ghost" id="hl-tk" style="margin-top:10px">${t('mjTk')}</button><div id="hl-n"></div>`);
+    <button class="btn" id="hl-ok" disabled>${t('mjSimpan')}</button><button class="btn ghost" id="hl-tk" style="margin-top:var(--space-1)">${t('mjTk')}</button><div id="hl-n"></div>`);
   const g=i=>d.querySelector('#'+i);
   palang(d,j,x.dari,x.ke,y=>{v=y;const ada=v>=x.dari;g('hl-ok').disabled=!ada;
     d.querySelector('.pb-t b').textContent=ada?t('ms',x.dari,v):t('ms',x.dari,x.ke);
@@ -218,7 +218,7 @@ function hHari(dt){
   const d=helai(`${tkPenuh(dt)} · ${t('juzN',p.juz)}`,'<div id="hh"></div>');
   const lukis=()=>{b=Math.max(a,b);d.querySelector('#hh').innerHTML=`<div class="row"><div><label class="f" for="ha">${t('mjDari')}</label><select id="ha">${pilihan(1,n,a)}</select></div><div><label class="f" for="hb">${t('mjKe')}</label><select id="hb">${pilihan(a,n,b)}</select></div></div>
     <p class="sub stp-s">${mush(p.juz,a,b)} · ${esc(surah(p.juz,a,b))}</p><button class="btn" id="hl-ok">${t('mjSimpanH')}</button>
-    <button class="btn ghost" id="h0" style="margin-top:10px">${t('mjTiadaHari')}</button>${u?`<button class="link" id="hx" style="margin-top:12px">${t('mjIkutAsal')}</button>`:''}`;
+    <button class="btn ghost" id="h0" style="margin-top:var(--space-1)">${t('mjTiadaHari')}</button>${u?`<button class="link" id="hx" style="margin-top:var(--space-2)">${t('mjIkutAsal')}</button>`:''}`;
     const g=i=>d.querySelector('#'+i);g('ha').onchange=e=>{a=+e.target.value;lukis()};g('hb').onchange=e=>{b=+e.target.value;lukis()};
     g('hl-ok').onclick=()=>{J.ubahHari(s,dt,[a,b]);lepas(t('mjHariOK'))};g('h0').onclick=()=>{J.ubahHari(s,dt,[0,0]);lepas(t('mjHariOK'))};g('hx')&&(g('hx').onclick=()=>{J.ubahHari(s,dt,null);lepas(t('mjHariOK'))})};
   lukis()}
@@ -314,7 +314,7 @@ function hKhas(id){
     d.querySelector('#kb').innerHTML=`<label class="f" for="kj">${t('juz')}</label><select id="kj">${pilihan(1,30,j)}</select>
     <div class="row"><div><label class="f" for="ka">${t('mjDari')}</label><select id="ka">${pilihan(1,n,a)}</select></div><div><label class="f" for="kk">${t('mjKe')}</label><select id="kk">${pilihan(a,n,b)}</select></div></div>
     <p class="sub stp-s">${t('mjBilMs',b-a+1)} · ${mush(j,a,b)} · ${esc(surah(j,a,b))}</p><button class="btn" id="hl-ok">${t('mjKhasSimpan')}</button>
-    ${e?`<button class="link del" id="kx" style="margin-top:12px">${t(yakin?'mjKhasBuangY':'mjKhasBuang')}</button>`:''}`;
+    ${e?`<button class="link del" id="kx" style="margin-top:var(--space-2)">${t(yakin?'mjKhasBuangY':'mjKhasBuang')}</button>`:''}`;
     const g=i=>d.querySelector('#'+i);
     g('kj').onchange=x=>{j=+x.target.value;a=1;b=nMs(j);lukis();g('kj').focus()};
     g('ka').onchange=x=>{a=+x.target.value;lukis();g('ka').focus()};g('kk').onchange=x=>{b=+x.target.value;lukis();g('kk').focus()};
@@ -407,7 +407,7 @@ const ILK='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="c
 const IKAL='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>';
 // Butiran tugas (selesai atau ayat lemah): julat, surah, ayat lemah, dan batal jika ia rekod terakhir hari ini.
 function hButir(x){const h=hi(),e=s.log[s.log.length-1],bt=x.siap&&e&&e.d===h&&e.lama&&e.juz===x.j;
-  const d=helai(`${x.tag} · ${t('juzN',x.j)}`,`<p class="sub">${t('ms',x.ra[0],x.ra[1])} · ${esc(x.sub)}</p>${notaHTML(lemah(x.j,x.ra[0],x.ra[1]))||`<p class="kos">${t('mjTiadaSalah')}</p>`}${bt?`<button class="btn ghost" id="hb" style="margin-top:14px">${t('mjBatalR')}</button>`:''}`);
+  const d=helai(`${x.tag} · ${t('juzN',x.j)}`,`<p class="sub">${t('ms',x.ra[0],x.ra[1])} · ${esc(x.sub)}</p>${notaHTML(lemah(x.j,x.ra[0],x.ra[1]))||`<p class="kos">${t('mjTiadaSalah')}</p>`}${bt?`<button class="btn ghost" id="hb" style="margin-top:var(--space-2)">${t('mjBatalR')}</button>`:''}`);
   ikatNota(d,()=>hButir(x));const b=d.querySelector('#hb');b&&(b.onclick=()=>{J.batal(s);simpan();tutup();toast(t('mjBatalT'));c.render(true)})}
 const logTxt=l=>{const k=l.rc?'mjKhasL':{baru:'mjBaru',dapat:'mjBd',ulang:'mjUl',bebas:'mjBebas'}[l.jenis];
   return `<div class="lg"><span><b>${t('juzN',l.juz)} · ${t('ms',l.dari,l.ke)}</b><small>${t(k)} · ${esc(surah(l.juz,l.dari,Math.min(l.ke,nMs(l.juz))))}</small></span>`};
@@ -454,7 +454,7 @@ function kadPenuh(ks,naik){
   const i=TL.S.findIndex(y=>y.k===x.k&&y.kk===x.kk&&y.j===x.j),nanti=[V.querySelector('.jk.ok'),i>=0&&V.querySelector(`[data-sd="${i}"]`),V.querySelector('[data-mj=latih]')].filter(Boolean);
   nanti.forEach(e=>{e.style.display='none'});
   let hujung='0px';
-  if(L){L.insertBefore(k,L.children[ks.i]||null);hujung='-12px'}else{k.style.marginBottom='12px';const e=sm||V.querySelector('.jv .addq');e.parentNode.insertBefore(k,e)}
+  if(L){L.insertBefore(k,L.children[ks.i]||null);hujung='-8px'}else{k.style.marginBottom='8px';const e=sm||V.querySelector('.jv .addq');e.parentNode.insertBefore(k,e)}
   // Biar kad dan api streak kelihatan serentak jika muat; jika tidak, utamakan kad.
   const bawah=k.getBoundingClientRect().bottom+scrollY;if(bawah<innerHeight-90)scrollTo({top:0,behavior:'smooth'});else k.scrollIntoView({block:'center',behavior:'smooth'});
   const pada=(ms,f)=>setTimeout(()=>k.isConnected&&f(),ms);
@@ -560,7 +560,7 @@ function hCerah(j,p){
   const L=lemah(j,p,p);
   const d=helai(`${t('juzN',j)} · ${t('ms',p,p)}`,`<p class="sub">${mush(j,p,p)} · ${esc(surah(j,p,p))} · ${t('mjSalahN',L.length)}</p>
     ${L.length?`<div class="group">${L.map(n=>`<button class="dn" data-nota="${esc(n.id)}"><span><b>${esc(c.sName(n.surah))} : ${n.ayah} · ${esc(c.katName(n.kategori))}${c.kaliHTML(n)}</b>${awalAyat(n)}<small class="dn-s" dir="auto">${esc(n.perkataan||'')}</small></span><em class="chev" aria-hidden="true">›</em></button>`).join('')}</div>`:`<p class="kos">${t('mjTiadaSalah')}</p>`}
-    <button class="btn ghost" id="hl-tk" style="margin-top:14px">${t('mjTk')}</button>`);
+    <button class="btn ghost" id="hl-tk" style="margin-top:var(--space-2)">${t('mjTk')}</button>`);
   ikatNota(d,()=>hCerah(j,p));
   // Peta di belakang dilukis semula supaya titiknya ikut catatan baru.
   d.querySelector('#hl-tk').onclick=()=>hTanda(j,p,p,()=>{c.render(true);hCerah(j,p)})}
@@ -616,7 +616,7 @@ function vSedia(){
   <p class="fine" role="status">${t('mjKira',nd)}</p>
   <div class="panel"><label class="f" for="sj">${t('mjSedang')}</label><select id="sj"><option value="0">${t('mjTiada')}</option>${Array.from({length:30},(_,i)=>i+1).filter(j=>!st.x[j]).map(j=>`<option value="${j}"${st.j===j?' selected':''}>${t('juzN',j)}</option>`).join('')}</select>
   ${st.j?susunHTML():''}</div>
-  <button class="btn" id="smula" style="margin-top:16px"${nd||st.j?'':' disabled'}>${t('mjMula')}</button>`;
+  <button class="btn" id="smula" style="margin-top:var(--space-2)"${nd||st.j?'':' disabled'}>${t('mjMula')}</button>`;
   const lagi=(sel)=>{const y=scrollY;vSedia();scrollTo(0,y);const e=V.querySelector(sel);e&&e.focus({preventScroll:true})};
   V.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const j=b.dataset.s;st.x[j]=st.x[j]?0:1;lagi(`[data-s="${j}"]`)});
   V.querySelector('#sj').onchange=e=>{st.j=+e.target.value;lagi('#sj')};
