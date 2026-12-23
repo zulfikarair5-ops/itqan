@@ -263,6 +263,7 @@ html[data-mode=light] .wd i.ada{box-shadow:0 0 8px rgba(117,251,132,.9)}
 
 /* Tanda kesalahan selepas murajaah */
 .tk-p{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -18px 12px;padding:2px 18px}.tk-p::-webkit-scrollbar{display:none}
+.tk-p[hidden]{display:none}
 .tk-p button{flex:none;position:relative;width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--surf);color:var(--ink);font:inherit;font-weight:650;cursor:pointer}
 .tk-p button[aria-pressed=true]{background:var(--isi);color:var(--pada);border-color:transparent}
 .tk-p .ada i{position:absolute;top:5px;right:5px;width:7px;height:7px;border-radius:50%;background:var(--bad)}

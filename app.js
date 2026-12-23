@@ -729,9 +729,7 @@ const MJ=window.Murajaah({ayText,semuaNota:()=>notes,
  // L = [{gi,kat,kata}]: simpan beberapa kesalahan sekali gus; ayat yang sudah bercatatan hanya bertambah kiraannya.
  tandaNota:L=>{L.forEach(({gi,kat,kata})=>catat(gi,kat,kata));save()},
  adaNota,kaliN,kaliHTML,grow,
- V,R,TX,TABOF,IC,t,go,toast,esc,store,ub,pageOf,juzOf,gIdx,sName,katName,live,bindOpen,render,eksport:()=>exportNotes(),Q:()=>Q,bukaNota:(id,b)=>{openNote=id;editing=false;ndView=0;dari=b||null;go('notad')},
-  // Borang catatan baharu bermula pada ayat pertama muka surat p.
-  tambahNota:(p,b)=>{const gi=ub(Q.as,Q.ps[p-1])-1,su=ub(FA,gi);form.surah=su;form.ayah=gi-FA[su-1]+1;form.kata='';dari=b||null;go('nota')}});
+ V,R,TX,TABOF,IC,t,go,toast,esc,store,ub,pageOf,juzOf,gIdx,sName,katName,live,bindOpen,render,eksport:()=>exportNotes(),Q:()=>Q,bukaNota:(id,b)=>{openNote=id;editing=false;ndView=0;dari=b||null;go('notad')}});
 applyLang();
 document.getElementById('brand').onclick=()=>go('home');
 addEventListener('hashchange',render);

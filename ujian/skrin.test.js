@@ -510,18 +510,25 @@ test('skrin app', { skip: !chromium && 'Playwright tiada' }, async t => {
     A.equal(await p.locator('dialog .dn', { hasText: 'Imran : 112' }).count(), 1);
     A.match(await p.locator('dialog .dn', { hasText: 'Imran : 112' }).innerText(), /2 kali salah/);
     await gambar('2-peta');
-    // Borang Tambah catatan: ayat pertama muka surat, kemudian pilih 112.
-    await p.click('#hl-c'); await p.waitForSelector('#nf'); await p.selectOption('#fa', '112');
+    // Peta juzuk: butang yang sama, terus pada muka surat itu; peta di belakang ikut dikemas kini.
+    await p.click('#hl-tk'); await p.locator('.tk-m span[data-g]').first().waitFor();
+    A.match(await p.locator('dialog h2').innerText(), /Tambah Catatan · Juzuk 4 · ms 3/); A.equal(await p.locator('.tk-p').isVisible(), false);
+    await tk(110); await p.waitForTimeout(300); await gambar('7-peta-tambah'); await p.click('#tk-ok'); await p.waitForTimeout(300);
+    A.match(await p.locator('#hl-tk').innerText(), /1 ayat disimpan/); await gambar('8-peta-siap');
+    A.equal(await p.locator('dialog .dn', { hasText: 'Imran : 110' }).count(), 1); A.equal(await p.locator('[data-cp="3"] .cp-t i').count(), 4);
+    await p.locator('dialog .hl-x').click();
+    // Borang catatan dalam tab Catatan: ayat yang sudah bercatatan.
+    await tab(p, 'library'); await p.click('[data-go=nota]'); await p.waitForSelector('#nf'); await p.selectOption('#fs', '3'); await p.selectOption('#fa', '112');
     A.match(await p.locator('#f-ada').innerText(), /sudah ada catatan[\s\S]*3 kali salah/); A.equal(await p.locator('#fk').count(), 0);
     await p.waitForTimeout(300); await p.locator('#f-ada').scrollIntoViewIfNeeded(); await gambar('3-borang');
     await p.fill('#fw', 'tambahan'); await p.click('#nf [type=submit]'); await p.waitForTimeout(400);
-    n = await semua(); A.equal(n.length, 6); A.equal(cari('asal').kali, 3); A.equal(cari('asal').perkataan, 'الذلة أين ما\ntambahan');
-    await p.locator('dialog .dn', { hasText: 'Imran : 112' }).click(); await p.waitForTimeout(400);
+    n = await semua(); A.equal(n.length, 7); A.equal(cari('asal').kali, 3); A.equal(cari('asal').perkataan, 'الذلة أين ما\ntambahan');
+    await p.locator('[data-open="asal"]').click(); await p.waitForTimeout(400);
     A.match(await p.locator('.dhead').innerText(), /3 kali salah[\s\S]*salah lagi/); await gambar('4-catatan');
     // Gabung catatan berganda lama: teks kekal, kiraan dicampur, yang lain ke Arkib.
     await tab(p, 'library'); await p.locator('[data-open="kosong"]').click(); await p.waitForTimeout(400); await gambar('6-gabung');
     await p.click('#nd-gb'); n = await semua();
-    A.equal(n.length, 6); A.equal(cari('kosong').arkib, true); A.ok(!cari('teks').arkib); A.equal(cari('teks').kali, 3); A.equal(cari('teks').perkataan, 'teks saya');
+    A.equal(n.length, 7); A.equal(cari('kosong').arkib, true); A.ok(!cari('teks').arkib); A.equal(cari('teks').kali, 3); A.equal(cari('teks').perkataan, 'teks saya');
     A.equal(await p.locator('#nd-gb').count(), 0); A.match(await p.locator('.ncat').innerText(), /teks saya/);
     // Sandaran membawa kiraan bersama.
     await tab(p, 'library'); await gambar('5-senarai');
