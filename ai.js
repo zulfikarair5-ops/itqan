@@ -1,12 +1,9 @@
-// Penyusun jadual AI: hantar permintaan pengguna terus dari telefon ke Claude API, dan pulangkan cadangan jadual (JSON).
+// Penyusun jadual AI: sediakan teks permintaan untuk ditampal dalam app Claude, dan baca semula jawapannya (JSON).
+// Tiada permintaan rangkaian dari app ini: pengguna sendiri yang menyalin dan menampal, guna akaun Claude mereka.
 // Tiada DOM di sini, supaya boleh diuji dengan node. Cadangan ditapis oleh Jadual.semakAI dan hanya dipasang selepas pengguna setuju.
-// Yang dihantar: permintaan pengguna, status juzuk, jadual hafalan dan BILANGAN catatan setiap juzuk. Teks catatan tidak dihantar.
-// fetch digunakan terus (bukan SDK) kerana app ini fail statik tanpa langkah binaan.
+// Yang masuk dalam teks: permintaan pengguna, status juzuk, jadual hafalan dan BILANGAN catatan setiap juzuk. Isi catatan tidak dimasukkan.
 (function(root){
 const J=typeof module!=='undefined'&&module.exports?require('./jadual.js'):root.Jadual;
-const URL_API='https://api.anthropic.com/v1/messages',MODEL='claude-opus-5-6';
-const kunciSah=k=>/^sk-ant-[\w-]{20,300}$/.test(k);
-
 const obj=p=>({type:'object',properties:p,required:Object.keys(p),additionalProperties:false}),int={type:'integer'},tarikh={type:'string',format:'date'};
 const SKEMA=obj({
   jawapan:{type:'string'},
@@ -50,41 +47,33 @@ function konteks(s,hi,nMs,salah){
     hafalan_sekarang:p?{juz:p.juz,muka_surat_dihafal:p.ms,hari:Array.from({length:28},(_,i)=>J.tambah(hi,i)).map(d=>[d,J.hafal(s,d)]).filter(([,h])=>h&&h.ke).map(([d,h])=>({tarikh:d,dari:h.dari,ke:h.ke}))}:null,
     ulangan_tambahan:(s.rc||[]).filter(lepas).map(e=>({tarikh:e.d,juz:e.juz,dari:e.dari,ke:e.ke})),
     tebuk:(s.tb||[]).filter(e=>lepas(e)&&!e.siap).map(e=>({tarikh:e.d,juz:e.juz,bil:e.bil}))})}
-// sembang = [{minta, jawab}]: pusingan terdahulu, jawab = JSON cadangan AI. Setiap permintaan berdiri sendiri.
-function badan(minta,kon,sembang=[]){
+// Teks penuh untuk ditampal. sembang = [{minta, jawab}]: pusingan terdahulu, supaya teks ini cukup walaupun ditampal dalam perbualan baru.
+function salinan(minta,kon,sembang=[]){
   const lalu=sembang.length?`<earlier_turns>\n${sembang.map(x=>JSON.stringify({user:x.minta,your_proposal:x.jawab})).join('\n')}\n</earlier_turns>\nThe user is now changing or answering your last proposal. Return the complete new schedule, not only the changes.\n\n`:'';
-  return {model:MODEL,max_tokens:32000,stream:true,fallbacks:'default',system:ARAHAN,
-    output_config:{effort:'medium',format:{type:'json_schema',schema:SKEMA}},
-    messages:[{role:'user',content:`<context>\n${kon}\n</context>\n\n${lalu}<request>\n${minta}\n</request>`}]}}
+  return `${ARAHAN}
 
-const ralat=kod=>Object.assign(new Error(kod),{kod});
-const kodRalat=(st,e={})=>st===401?'kunci':st===402||/credit balance/i.test(e.message||'')?'kredit':st===403?'izin':st===429?'had':st>=500||e.type==='overloaded_error'||e.type==='api_error'?'sibuk':'lain';
-// Baca aliran SSE hingga tamat. Pulangkan {teks (blok teks terakhir), henti}.
-async function baca(res){
-  const r=res.body.getReader(),dc=new TextDecoder();let sisa='',teks='',henti=null,tamat=false;
-  for(;;){const {done,value}=await r.read();sisa+=done?dc.decode():dc.decode(value,{stream:true});
-    const B=sisa.split(/\r?\n\r?\n/);sisa=done?'':B.pop();
-    for(const b of B){const d=b.split(/\r?\n/).filter(l=>l.startsWith('data:')).map(l=>l.slice(5)).join('\n');if(!d.trim())continue;const e=JSON.parse(d);
-      if(e.type==='error')throw ralat(kodRalat(0,e.error));
-      if(e.type==='content_block_start'&&e.content_block.type==='text')teks=e.content_block.text||'';
-      else if(e.type==='content_block_delta'&&e.delta.type==='text_delta')teks+=e.delta.text;
-      else if(e.type==='message_delta'&&e.delta.stop_reason)henti=e.delta.stop_reason;
-      else if(e.type==='message_stop')tamat=true}
-    if(done)break}
-  if(!tamat)throw ralat('rangkaian');
-  return {teks,henti}}
-// Pulangkan objek cadangan, atau lempar ralat dengan .kod: kunci, kredit, izin, had, sibuk, rangkaian, tolak, rosak, lain, batal.
-async function minta({kunci,badan,signal,ambil=root.fetch}){
-  let res;
-  try{res=await ambil.call(root,URL_API,{method:'POST',signal,credentials:'omit',referrerPolicy:'no-referrer',headers:{'content-type':'application/json','x-api-key':kunci,'anthropic-version':'2026-10-21',
-    'anthropic-beta':'server-side-fallback-2026-07-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify(badan)})}
-  catch(e){throw ralat(e&&e.name==='AbortError'?'batal':'rangkaian')}
-  if(!res.ok){let e={};try{e=(await res.json()).error||{}}catch(_){}throw ralat(kodRalat(res.status,e))}
-  let x;try{x=await baca(res)}catch(e){throw e.kod?e:ralat(e&&e.name==='AbortError'?'batal':'rangkaian')}
-  if(x.henti==='refusal')throw ralat('tolak');
-  if(x.henti!=='end_turn')throw ralat('rosak');
-  try{const o=JSON.parse(x.teks);if(!o||typeof o.jawapan!=='string')throw 0;return o}catch(_){throw ralat('rosak')}}
+Reply format
+- Reply with one JSON code block that matches this JSON schema, and nothing before or after it. The user copies your whole reply back into the app, so do not create a file or an artifact.
+${JSON.stringify(SKEMA)}
 
-const A={kunciSah,konteks,badan,minta,SKEMA,MODEL,URL_API};
+<context>
+${kon}
+</context>
+
+${lalu}<request>
+${minta}
+</request>`}
+// Cari objek jadual dalam teks yang ditampal, walaupun ada ayat lain atau pagar kod di sekelilingnya. null = tiada.
+function urai(teks){
+  teks=String(teks||'').slice(0,200000);
+  for(let i=teks.indexOf('{'),cuba=0;i>=0&&cuba<50;i=teks.indexOf('{',i+1),cuba++){
+    let aras=0,dlm=false;
+    for(let k=i;k<teks.length;k++){const h=teks[k];
+      if(dlm){if(h==='\\')k++;else if(h==='"')dlm=false;continue}
+      if(h==='"')dlm=true;else if(h==='{')aras++;else if(h==='}'&&!--aras){try{const o=JSON.parse(teks.slice(i,k+1));if(sah(o))return o}catch(_){}break}}}
+  return null}
+const sah=o=>!!o&&typeof o==='object'&&typeof o.jawapan==='string'&&('hafalan' in o||'ulangan' in o||'tebuk' in o);
+
+const A={konteks,salinan,urai,sah,SKEMA};
 if(typeof module!=='undefined'&&module.exports)module.exports=A;else root.RancangAI=A;
 })(typeof globalThis!=='undefined'?globalThis:this);

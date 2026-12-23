@@ -36,12 +36,12 @@ ms:{stkN:n=>`${n} hari berturut-turut`,stkPanjang:n=>`Rekod terpanjang ${n} hari
  bkT:'Baki bertimbun',bkS:(n,j)=>`${n} ms daripada ${j} juzuk`,bkAct:'Susun semula',bkAT:n=>`Baki diagih ${n} ms sehari`,bkAS:(n,d)=>`${n} ms lagi, habis ${d}`,bkH:'Susun semula baki',bkSub:'Agihkan baki sedikit demi sedikit. Juzuk harian tetap keluar seperti biasa.',bkQ:'Baki sehari',bkHari:n=>`${n} hari`,
  bkMula:x=>`Hari ini: ${x}. Baki baru juga masuk agihan ini.`,bkOK:n=>`Baki diagih ${n} ms sehari`,bkSimpan:'Agihkan baki',bkHenti:'Keluarkan semua baki sekali gus',bkHentiOK:'Agihan dihentikan',bkGugur:'Gugurkan semua baki',bkGugurY:n=>`Tekan lagi untuk gugurkan ${n} ms`,bkGugurS:'Juzuk yang digugurkan keluar semula bila tiba gilirannya.',bkGugurOK:'Baki digugurkan',
  tbT:'Tebuk',tbN:n=>`${n} soalan`,tbSub:'Daripada catatan ayat salah',tbTiada:'Belum ada catatan ayat salah',tbMula:'Mula',tbH:'Hari tebuk',tbBuang:'Padam hari tebuk ini',tbBuangS:j=>`Padam semua tebuk Juzuk ${j}`,tbBuangOK:'Hari tebuk dipadam',
- aiT:'Susun dengan AI',aiS:'Beritahu sasaran, semak dahulu',aiQ:'Apa sasaran anda?',aiCth:'Contoh: Nak hafal juzuk 20 dalam seminggu. Sabtu dan Ahad ulang muka surat yang dah hafal. Setiap tiga hari ada tebuk ayat salah.',aiHantar:'Minta cadangan',aiTunggu:'AI sedang menyusun jadual…',aiTungguS:'Biasanya kurang seminit. Jangan tutup app.',aiHenti:'Berhenti',
- aiCad:'Cadangan jadual',aiBelum:'Belum disimpan. Semak dahulu.',aiSetuju:'Setuju dan pasang',aiUbah:'Ubah atau jawab',aiUbahP:'Contoh: mula hari Isnin, kurangkan muka surat hari Jumaat',aiUbahB:'Minta cadangan baru',aiSemula:'Mula semula',aiOK:'Jadual dipasang',aiH:'Hafal',aiHS:'Ulang',aiR:'Ulangan',aiSudah:(j,n)=>`Juzuk ${j} ms 1–${n} ditanda sudah dihafal.`,
+ aiT:'Susun dengan AI',aiS:'Beritahu sasaran, semak dahulu',aiQ:'Apa sasaran anda?',aiCth:'Contoh: Nak hafal juzuk 20 dalam seminggu. Sabtu dan Ahad ulang muka surat yang dah hafal. Setiap tiga hari ada tebuk ayat salah.',aiHantar:'Salin permintaan',
+ aiCad:'Cadangan jadual',aiBelum:'Belum disimpan. Semak dahulu.',aiSetuju:'Setuju dan pasang',aiUbah:'Ubah atau jawab',aiUbahP:'Contoh: mula hari Isnin, kurangkan muka surat hari Jumaat',aiUbahB:'Salin permintaan baru',aiSemula:'Mula semula',aiOK:'Jadual dipasang',aiH:'Hafal',aiHS:'Ulang',aiR:'Ulangan',aiSudah:(j,n)=>`Juzuk ${j} ms 1–${n} ditanda sudah dihafal.`,
  aiAm:{tinggal:(n,j)=>`${n} muka surat Juzuk ${j} belum masuk jadual ini.`,ganti:(j,n)=>`Ini menggantikan hafalan Juzuk ${j}.${n?` Kemajuan ${n} muka surat akan hilang.`:''}`,tukar:j=>`Jadual hafalan Juzuk ${j} sekarang akan diganti. Muka surat yang sudah direkod kekal.`,cerah:j=>`Juzuk ${j} sudah cerah. Ia akan jadi juzuk malap semula.`,buang:n=>`${n} baris daripada AI tidak sah dan dibuang.`},
- aiKT:'Sambung ke AI',aiKS:'Tampal kunci API daripada Claude Console. Setiap permintaan dicaj pada akaun anda, jadi tetapkan had belanja di sana.',aiKL:'Kunci API',aiKB:'Simpan kunci',aiKP:'Kunci disimpan dalam telefon ini sahaja, dan tidak masuk fail sandaran.',aiKX:'Itu bukan kunci API Claude. Ia bermula dengan sk-ant-',aiKU:'Buang kunci API',aiKUY:'Tekan lagi untuk buang kunci',aiKUOK:'Kunci dibuang',
- aiPriv:'Dihantar kepada Claude: permintaan ini, status juzuk, jadual dan bilangan catatan. Isi catatan tidak dihantar.',
- aiE:{kunci:'Kunci API tidak diterima. Semak atau tukar kunci.',kredit:'Kredit Claude Console sudah habis. Tambah kredit, kemudian cuba lagi.',izin:'Kunci API ini tiada kebenaran untuk model yang digunakan.',had:'Had penggunaan dicapai. Cuba lagi sebentar nanti.',sibuk:'AI sedang sibuk. Cuba lagi sebentar nanti.',rangkaian:'Sambungan terputus. Semak internet dan cuba lagi.',tolak:'AI tidak dapat menjawab permintaan ini. Cuba tulis dengan cara lain.',rosak:'Jawapan AI tidak lengkap. Cuba lagi.',lain:'AI tidak dapat menjawab sekarang. Cuba lagi.'},
+ aiPriv:'Teks yang disalin mengandungi permintaan ini, status juzuk, jadual dan bilangan catatan. Isi catatan tidak disertakan.',
+ aiL1:'Tampal dalam Claude',aiL1S:'Permintaan sudah disalin. Buka Claude, tampal dan hantar.',aiL1G:'Tekan "Salin semula", kemudian tampal dalam Claude.',aiBuka:'Buka Claude',aiSalin:'Salin semula',aiSalinOK:'Permintaan disalin',aiSalinG:'Tidak dapat menyalin. Cuba lagi.',
+ aiL2:'Tampal jawapan Claude di sini',aiL2S:'Salin seluruh jawapan Claude, kemudian kembali ke Itqan.',aiL2P:'Tampal di sini',aiSemak:'Semak jawapan',aiTukar:'Tukar permintaan',aiRosak:'Jadual tidak dijumpai dalam teks ini. Salin seluruh jawapan Claude dan tampal semula.',
  ltT:'Latih ayat lemah',ltS:n=>`${n} ayat daripada bacaan hari ini`,ltLagi:(d,n)=>`${d} sudah dilatih · ${n} lagi`,ltMula:'Mula',ltSiap:(a,n)=>`${a} daripada ${n} ayat dapat`,ltN:(i,n)=>`Ayat ${i} daripada ${n}`,
  ltQ:'Sambung selepas ayat ini',ltQ1:'Baca ayat pertama surah ini',ltB:'Baca dari ingatan dahulu',ltB2:'Tekan untuk semak',ltDapat:'Dapat',ltBelum:'Belum',ltCt:'Catatan anda',ltUl:n=>`${n}/5 ulangan`,ltArk:'5/5 ulangan, dipindah ke Arkib',ltEsok:'Akan ditanya lagi',ltNota:'"Dapat" menanda satu ulangan pada catatan ayat itu.',ltTamat:'Selesai'},
 en:{tabMj:'Revision',mjHari:'Schedule',mjPeta:'Juz map',mjKal:'Records',mjJHT:'Today',mjJMT:'This week',mjJDT:'Next week',mjHafalL:'Memorise',mjUlangL:'Revise',mjTiadaJ:'Nothing scheduled',mjRkUl:'Clear juz revised',mjRkMg:'Week',mjRkBl:'Month',mjRkMgL:'Past week',mjRkBlL:'Past month',mjRkJum:n=>`${n} in total`,mjRkTiadaM:'No juz in progress',mjRkSas:(p,n)=>`Today's target ${p}% (${n} pp.)`,mjRkLewat:n=>`${n} pp. behind`,mjRkAwal:n=>`${n} pp. ahead`,mjRkIkut:'On track',mjRkPerlu:'Plan not set yet',mjRkUlS:'Clear juz revised to the end',mjRkBaru:'Faint juz memorised',mjRkBaruS:'New pages memorised',mjKali:n=>`${n} time${n===1?'':'s'}`,mjMsN:n=>`${n} pp.`,mjHarianT:'Daily records',mjRekodJ:'Record',mjUbahL:'Edit',mjPapar:'Revision views',
@@ -536,39 +536,37 @@ function hLatih(L0,tajuk,siap){
   soal()}
 
 /* ---- susun jadual dengan AI ----
-   Pengguna menulis sasaran, AI (ai.js) memulangkan cadangan, J.semakAI menapisnya, dan J.gunaAI memasangnya hanya bila "Setuju dan pasang" ditekan.
-   Kunci API disimpan dalam telefon (itqan.aik) dan tidak dieksport. Draf kekal bila helaian ditutup, hingga dipasang atau app dibuka semula. */
+   Pengguna menulis sasaran, menampal teks yang disediakan (ai.js) dalam app Claude, dan menampal jawapannya di sini.
+   J.semakAI menapis cadangan itu, dan J.gunaAI memasangnya hanya bila "Setuju dan pasang" ditekan.
+   Draf disimpan (itqan.ai) kerana telefon boleh menutup app ini semasa pengguna berada dalam Claude. Ia tidak dieksport. */
 const IAI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4l1.8 5.2L18 11l-5.2 1.8L11 18l-1.8-5.2L4 11l5.2-1.8zM18.5 16v4M16.5 18h4"/></svg>';
 const aiKad=()=>`<button class="addq ak" data-mj="ai"><i aria-hidden="true">${IAI}</i><span><b>${t('aiT')}</b><small>${t('aiS')}</small></span><em class="chev" aria-hidden="true">›</em></button>`;
-let AI={sembang:[],hasil:null,teks:''};
-const aiKunci=()=>{const k=store.get('aik','');return typeof k==='string'?k:''};
+// tunggu = permintaan yang sudah disalin dan menanti jawapan; o = cadangan terakhir; sembang = pusingan terdahulu.
+const AI0=()=>({sembang:[],o:null,teks:'',tunggu:''});
+let AI=(()=>{const x=store.get('ai',null)||{},k=AI0(),sah=window.RancangAI.sah,w=v=>typeof v==='string'?v:'';
+  if(Array.isArray(x.sembang))k.sembang=x.sembang.filter(e=>e&&typeof e.minta==='string'&&sah(e.jawab)).slice(-6);if(sah(x.o))k.o=x.o;k.teks=w(x.teks);k.tunggu=w(x.tunggu);return k})();
+const simpanAI=()=>store.set('ai',AI);
 function hAI(){
-  const d=helai(t('aiT'),'<div id="ai"></div>'),el=d.querySelector('#ai');let henti=null;d.classList.add('ai-h');
-  const g=i=>el.querySelector('#'+i),tamat=()=>{henti&&henti.abort();tutup()};
-  d.querySelector('.hl-x').onclick=tamat;d.onclick=e=>{if(e.target===d)tamat()};d.oncancel=e=>{e.preventDefault();tamat()};
-  const ruang=(ph,v)=>`<textarea id="ai-t" class="nta" dir="auto" rows="4" maxlength="1500" placeholder="${ph}">${esc(v||'')}</textarea>`;
-  const buangK=()=>{let yakin=false;const b=g('ai-ku');b&&(b.onclick=()=>{if(!yakin){yakin=true;b.textContent=t('aiKUY');return}store.set('aik','');toast(t('aiKUOK'));kunci()})};
-  function kunci(ralat){
-    el.innerHTML=`<p class="nl-q">${t('aiKT')}</p><p class="sub">${t('aiKS')} <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener noreferrer">Claude Console</a></p>
-      <label class="f" for="ai-k">${t('aiKL')}</label><input id="ai-k" class="ai-k" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="sk-ant-…"><p class="ai-e" role="alert">${ralat||''}</p>
-      <button class="btn" id="hl-ok">${t('aiKB')}</button><p class="fine">${t('aiKP')}</p>`;
-    g('hl-ok').onclick=()=>{const k=g('ai-k').value.trim();if(!window.RancangAI.kunciSah(k)){el.querySelector('.ai-e').textContent=t('aiKX');return}store.set('aik',k);tulis()}}
-  function tulis(ralat){
-    el.innerHTML=`<label class="nl-q" for="ai-t">${t('aiQ')}</label>${ruang(t('aiCth'),AI.teks)}<p class="ai-e" role="alert">${ralat||''}</p>
-      <button class="btn" id="hl-ok">${t('aiHantar')}</button><p class="fine">${t('aiPriv')}</p><button class="link" id="ai-ku">${t('aiKU')}</button>`;
-    buangK();ikat()}
-  // Butang hantar hanya hidup bila ada teks.
-  function ikat(){const w=g('ai-t'),b=g(AI.hasil?'ai-lagi':'hl-ok'),f=()=>{AI.teks=w.value;b.disabled=!w.value.trim()};w.oninput=f;f();b.onclick=()=>hantar(w.value.trim())}
-  async function hantar(minta){
-    const A=window.RancangAI,h=hi();henti=new AbortController();const isyarat=henti.signal,masa=setTimeout(()=>henti&&henti.abort('masa'),180000);
-    el.innerHTML=`<div class="ai-w" role="status"><i aria-hidden="true">${IAI}</i><b>${t('aiTunggu')}</b><small>${t('aiTungguS')}</small></div><button class="btn ghost" id="ai-x">${t('aiHenti')}</button>`;
-    g('ai-x').onclick=()=>henti&&henti.abort();const balik=m=>AI.hasil?papar(m):tulis(m);
-    try{const o=await A.minta({kunci:aiKunci(),badan:A.badan(minta,A.konteks(s,h,nMs,j=>nAyat(lemah(j,1,nMs(j)))),AI.sembang),signal:isyarat});
-      AI={sembang:AI.sembang.concat({minta,jawab:o}).slice(-6),hasil:{o,r:J.semakAI(s,o,h),d:h},teks:''};if(d.isConnected)papar()}
-    catch(e){if(!d.isConnected)return;const k=e.kod;k==='kunci'?kunci(t('aiE').kunci):balik(k==='batal'&&isyarat.reason!=='masa'?'':t('aiE')[k==='batal'?'rangkaian':k]||t('aiE').lain)}
-    finally{clearTimeout(masa);henti=null}}
-  function papar(ralat){
-    const {o,r}=AI.hasil,H=new Map(),tambah=(e,h)=>H.set(e.d,(H.get(e.d)||'')+h),baris=(k,l,x)=>`<p><i class="${k}" aria-hidden="true"></i><small>${l}</small><b>${x}</b></p>`;let mx=0;
+  const A=window.RancangAI,d=helai(t('aiT'),'<div id="ai"></div>'),el=d.querySelector('#ai');d.classList.add('ai-h');
+  const g=i=>el.querySelector('#'+i),ruang=(ph,v)=>`<textarea id="ai-t" class="nta" dir="auto" rows="4" maxlength="1500" placeholder="${ph}">${esc(v||'')}</textarea>`;
+  function tulis(){
+    el.innerHTML=`<label class="nl-q" for="ai-t">${t('aiQ')}</label>${ruang(t('aiCth'),AI.teks)}<button class="btn" id="hl-ok">${t('aiHantar')}</button><p class="fine">${t('aiPriv')}</p>`;ikat()}
+  // Butang salin hanya hidup bila ada teks.
+  function ikat(){const w=g('ai-t'),b=g(AI.o?'ai-lagi':'hl-ok'),f=()=>{AI.teks=w.value;b.disabled=!w.value.trim();simpanAI()};w.oninput=f;f();b.onclick=()=>{AI.tunggu=w.value.trim();simpanAI();salin()}}
+  // Salin mesti berlaku terus dalam tekanan butang (syarat iOS).
+  async function salin(){let ok=true;try{await navigator.clipboard.writeText(A.salinan(AI.tunggu,A.konteks(s,hi(),nMs,j=>nAyat(lemah(j,1,nMs(j)))),AI.sembang))}catch(e){ok=false}
+    if(!d.isConnected)return;toast(t(ok?'aiSalinOK':'aiSalinG'));menunggu(ok)}
+  function menunggu(ok){
+    el.innerHTML=`<ol class="ai-l"><li><b>${t('aiL1')}</b><small>${t(ok?'aiL1S':'aiL1G')}</small><div class="row"><button class="btn ghost" id="ai-s">${t('aiSalin')}</button><a class="btn" id="ai-b" href="https://claude.ai/new" target="_blank" rel="noopener noreferrer">${t('aiBuka')}</a></div></li>
+      <li><b>${t('aiL2')}</b><small>${t('aiL2S')}</small><textarea id="ai-p" class="nta" rows="3" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="${t('aiL2')}" placeholder="${t('aiL2P')}"></textarea><p class="ai-e" role="alert"></p><button class="btn" id="hl-ok" disabled>${t('aiSemak')}</button></li></ol>
+      <button class="link" id="ai-0">${t('aiTukar')}</button>`;
+    d.scrollTop=0;const w=g('ai-p'),semak=()=>{if(!w.isConnected)return true;const o=A.urai(w.value);if(!o)return false;AI={sembang:AI.sembang.concat({minta:AI.tunggu,jawab:o}).slice(-6),o,teks:'',tunggu:''};simpanAI();papar();return true};
+    g('ai-s').onclick=salin;g('ai-0').onclick=()=>{AI.teks=AI.tunggu;AI.tunggu='';simpanAI();AI.o?papar():tulis()};
+    // Jawapan yang lengkap terus disemak sebaik ditampal.
+    w.oninput=()=>{if(!w.isConnected)return;el.querySelector('.ai-e').textContent='';g('hl-ok').disabled=!w.value.trim();semak()};
+    g('hl-ok').onclick=()=>{if(!semak())el.querySelector('.ai-e').textContent=t('aiRosak')}}
+  function papar(){
+    const o=AI.o,r=J.semakAI(s,o,hi()),H=new Map(),tambah=(e,h)=>H.set(e.d,(H.get(e.d)||'')+h),baris=(k,l,x)=>`<p><i class="${k}" aria-hidden="true"></i><small>${l}</small><b>${x}</b></p>`;let mx=0;
     if(r.hafalan)r.hafalan.hari.forEach(e=>{tambah(e,baris('t-h',t(e.ke>mx?'aiH':'aiHS'),`${t('juzN',r.hafalan.juz)} · ${t('ms',e.dari,e.ke)}`));mx=Math.max(mx,e.ke)});
     r.ulangan.forEach(e=>tambah(e,baris('t-k',t('aiR'),`${t('juzN',e.juz)} · ${t('ms',e.dari,e.ke)}`)));
     r.tebuk.forEach(e=>tambah(e,baris('t-b',t('tbT'),`${t('juzN',e.juz)} · ${t('tbN',e.bil)}`)));
@@ -576,14 +574,14 @@ function hAI(){
     // Teks AI dianggap teks biasa: sentiasa melalui esc().
     el.innerHTML=`<p class="ai-j" dir="auto">${esc(o.jawapan)}</p>${r.kosong?'':`<p class="sect">${t('aiCad')}</p><div class="group ai-c">${[...H].sort((a,b)=>a[0]<b[0]?-1:1).map(([x,y])=>`<div class="lg"><b>${tkPenuh(x)}</b><div>${y}</div></div>`).join('')}</div>
       ${am.length?`<ul class="ai-a">${am.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}<p class="fine">${t('aiBelum')}</p><button class="btn" id="hl-ok">${t('aiSetuju')}</button>`}
-      <label class="nl-q" for="ai-t">${t('aiUbah')}</label>${ruang(r.kosong?'':t('aiUbahP'),AI.teks)}<p class="ai-e" role="alert">${ralat||''}</p>
+      <label class="nl-q" for="ai-t">${t('aiUbah')}</label>${ruang(r.kosong?'':t('aiUbahP'),AI.teks)}
       <button class="btn ghost" id="ai-lagi">${t('aiUbahB')}</button><button class="link" id="ai-0">${t('aiSemula')}</button>`;
-    d.scrollTop=0;ikat();if(ralat)g('ai-t').scrollIntoView({block:'center'});
-    g('ai-0').onclick=()=>{AI={sembang:[],hasil:null,teks:''};tulis()};
+    d.scrollTop=0;ikat();
+    g('ai-0').onclick=()=>{AI=AI0();simpanAI();tulis()};
     // Semak semula ketika dipasang: jadual atau tarikh mungkin sudah berubah sejak cadangan dibuat.
-    const ok=g('hl-ok');ok&&(ok.onclick=()=>{const kini=J.semakAI(s,o,hi());if(kini.kosong||JSON.stringify(kini)!==JSON.stringify(r)){AI.hasil.r=kini;papar();toast(t('aiBelum'));return}
-      J.gunaAI(s,kini,hi());AI={sembang:[],hasil:null,teks:''};pap='hari';jp='mg';mgO=0;pilihM=null;lepas(t('aiOK'))})}
-  !aiKunci()?kunci():AI.hasil?papar():tulis()}
+    const ok=g('hl-ok');ok&&(ok.onclick=()=>{const kini=J.semakAI(s,o,hi());if(kini.kosong||JSON.stringify(kini)!==JSON.stringify(r)){papar();toast(t('aiBelum'));return}
+      J.gunaAI(s,kini,hi());AI=AI0();simpanAI();pap='hari';jp='mg';mgO=0;pilihM=null;lepas(t('aiOK'))})}
+  AI.tunggu?menunggu(false):AI.o?papar():tulis()}
 
 function hariHTML(h,H,L){
   const g=lamaTak(),B=L.filter(x=>!x.siap&&!x.rehat),Lk=L.filter(x=>x.rehat),S=L.filter(x=>x.siap);TL={B,S};

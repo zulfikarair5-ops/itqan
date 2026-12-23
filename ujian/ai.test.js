@@ -1,4 +1,4 @@
-// Penyusun jadual AI: tapisan cadangan, pemasangan, dan permintaan ke Claude API (fetch palsu, tiada rangkaian).
+// Penyusun jadual AI: tapisan cadangan, pemasangan, teks untuk Claude dan bacaan jawapannya.
 const test=require('node:test'),A=require('node:assert/strict'),J=require('../jadual.js'),AI=require('../ai.js');
 const H='2026-12-23',D=n=>J.tambah(H,n); // Rabu
 J.setN(()=>20);
@@ -38,22 +38,11 @@ test('hari tebuk: terlepas dibawa sekali sahaja, siap menutup semuanya, tiada ca
   // Pasang semula: hari tebuk akan datang bagi juzuk sama diganti, yang siap kekal.
   J.gunaAI(s,J.semakAI(s,{tebuk:[{tarikh:D(8),juz:20,bil:4}]},D(5)),D(5));A.equal(s.tb.filter(e=>!e.siap).length,1);A.equal(s.tb.length,3)});
 
-const sse=(...E)=>E.map(e=>`event: ${e.type}\ndata: ${JSON.stringify(e)}\n\n`).join('');
-const jawab=(teks,henti='end_turn')=>sse({type:'message_start',message:{}},{type:'content_block_start',index:0,content_block:{type:'thinking',thinking:''}},{type:'content_block_start',index:1,content_block:{type:'text',text:''}},
-  ...teks.match(/[\s\S]{1,7}/g).map(x=>({type:'content_block_delta',index:1,delta:{type:'text_delta',text:x}})),{type:'message_delta',delta:{stop_reason:henti}},{type:'message_stop'});
-// Hantar badan dalam cebisan 5 bait supaya aksara berbilang bait dan acara terbelah turut diuji.
-const palsu=(isi,status=200)=>async()=>new Response(new ReadableStream({start(c){const b=new TextEncoder().encode(isi);for(let i=0;i<b.length;i+=5)c.enqueue(b.slice(i,i+5));c.close()}}),{status});
-const minta=(isi,st)=>AI.minta({kunci:'k',badan:{},ambil:palsu(isi,st)});
-test('aliran jawapan dibaca walaupun terbelah',async()=>A.deepEqual(await minta(jawab(JSON.stringify({...CTH,jawapan:'Boleh – إن شاء الله'}))),{...CTH,jawapan:'Boleh – إن شاء الله'}));
-test('ralat dikenal pasti, jawapan tidak lengkap tidak digunakan',async()=>{
-  const e=(type,message='')=>JSON.stringify({type:'error',error:{type,message}}),k=(p,kod)=>A.rejects(p,x=>x.kod===kod);
-  await k(minta(e('authentication_error'),401),'kunci');await k(minta(e('billing_error'),402),'kredit');await k(minta(e('rate_limit_error'),429),'had');await k(minta(e('overloaded_error'),529),'sibuk');await k(minta('<html>',502),'sibuk');
-  await k(minta(jawab('{"jawapan":"x"}','max_tokens')),'rosak');await k(minta(jawab('{"jawapan":"x"}','refusal')),'tolak');await k(minta(jawab('{"jawapan":"x"}','schema_enforcement_failed')),'rosak');
-  await k(minta(jawab('{"jawapan":"x"}').replace(/event: message_stop[\s\S]*/,'')),'rangkaian');await k(minta(sse({type:'error',error:{type:'overloaded_error'}})),'sibuk');
-  await k(AI.minta({kunci:'k',badan:{},ambil:async()=>{throw new TypeError('x')}}),'rangkaian')});
-test('permintaan: kunci hanya dalam header, konteks tiada teks catatan, skema ketat',()=>{
-  const s=S();J.rancang(s,20,20,'2026-12-21',1,10);const k=JSON.parse(AI.konteks(s,H,()=>20,j=>j===20?3:0));
+test('jawapan Claude dijumpai dalam teks yang ditampal',()=>{
+  const j=JSON.stringify({...CTH,jawapan:'Boleh { "ya" } – إن شاء الله'},null,2),o=JSON.parse(j);
+  for(const x of [j,'```json\n'+j+'\n```','Ini jadual {anda}:\n\n'+j+'\n\nSemoga membantu!'])A.deepEqual(AI.urai(x),o);
+  for(const x of ['','Maaf, tak boleh.',j.slice(0,-5),'{"a":1}','{'.repeat(5000)])A.equal(AI.urai(x),null)});
+test('teks permintaan: ada kalendar, status juzuk dan pusingan lepas; tiada isi catatan',()=>{
+  const s=S();J.rancang(s,20,20,'2026-12-21',1,10);const kon=AI.konteks(s,H,()=>20,j=>j===20?3:0),k=JSON.parse(kon);
   A.equal(k.kalendar[0],'2026-12-23 Rabu');A.equal(k.juzuk[19].status,'malap');A.equal(k.juzuk[19].ayat_salah,3);A.equal(k.juzuk[0].status,'cerah');
-  const b=AI.badan('minta','{}',[{minta:'a',jawab:CTH}]);A.equal(b.messages.length,1);A.match(b.messages[0].content,/earlier_turns/);
-  (function semak(x){if(x&&x.type==='object'){A.equal(x.additionalProperties,false);A.deepEqual(x.required,Object.keys(x.properties))}if(x&&typeof x==='object')Object.values(x).forEach(semak)})(AI.SKEMA);
-  A.ok(AI.kunciSah('sk-ant-api03-'+'a'.repeat(40)));A.ok(!AI.kunciSah('sk-ant-<b>'+'a'.repeat(40)))});
+  const x=AI.salinan('mula Isnin',kon);A.ok(x.includes(kon)&&x.includes('mula Isnin'));A.doesNotMatch(x,/<earlier_turns>/);A.match(AI.salinan('x',kon,[{minta:'a',jawab:CTH}]),/<earlier_turns>/)});
