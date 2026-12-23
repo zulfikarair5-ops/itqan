@@ -286,3 +286,25 @@ html:not(#s3) .mjv .addq.ak.bk.atas{margin:0 0 12px}
 html:not(#s3) .mjv .addq.ak.bk>i{background:var(--j-amb-bg);color:var(--j-amb)}
 .hl .bk-l{display:flex;flex-direction:column;align-items:center;margin-top:8px;text-align:center}
 .hl .bk-l small{font-size:12.5px;line-height:1.4;color:var(--muted)}
+
+/* ---- hari tebuk & susun dengan AI ---- */
+.mjv :is(.wk-t,.jleg,.jr2) .t-b,.ai-c .t-b{background:#A06BE0}
+.ai-c .t-h{background:#E3A93F}.ai-c .t-k{background:#4B8DEB}
+html:not(#s3) .mjv .addq.ak>em.chev{border:0;background:none;color:var(--muted)}
+.ai-h .nl-q{display:block}
+.ai-h .fine{margin:8px 0 16px;padding:0;font-size:13px}
+.ai-h .btn+.fine{margin-top:16px}
+.ai-h .link{display:block;margin:8px auto 0;min-height:44px}
+.ai-h .sub a{color:var(--acc);font-weight:600}
+.ai-h textarea.nta{margin:0 0 8px}
+.ai-h .ai-k{display:block;width:100%;min-height:48px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:var(--surf2);color:var(--ink);font:inherit;font-size:16px}
+.ai-e{margin:0 0 8px;font-size:14px;line-height:1.4;color:var(--bad)}.ai-e:empty{display:none}.ai-k+.ai-e{margin-top:8px}.ai-k+.ai-e:empty+.btn{margin-top:16px}
+.ai-j{margin:8px 0 16px;font-size:16px;line-height:1.5;white-space:pre-line}
+.hl .ai-c .lg{display:block;padding:12px 16px}.ai-c .lg>b{font-size:14px;margin-bottom:4px}
+.ai-c p{display:flex;align-items:center;gap:8px;margin:4px 0 0}.ai-c p i{flex:none;width:8px;height:8px;border-radius:50%}
+.hl .ai-c p small{display:inline;flex:none;width:58px;font-size:13px}.hl .ai-c p b{font-size:15px}
+.ai-a{margin:16px 0 0;padding:12px 16px 12px 32px;border-radius:14px;background:color-mix(in srgb,#E3A93F 16%,transparent);font-size:14px;line-height:1.45}.ai-a li+li{margin-top:4px}
+.ai-w{display:flex;flex-direction:column;align-items:center;gap:4px;padding:40px 0 32px;text-align:center}.ai-w small{color:var(--muted);font-size:14px}
+.ai-w i{width:44px;height:44px;margin-bottom:8px;color:var(--acc);animation:aiw 1.6s ease-in-out infinite}
+@keyframes aiw{50%{transform:scale(.82);opacity:.55}}
+@media(prefers-reduced-motion:reduce){.ai-w i{animation:none}}
