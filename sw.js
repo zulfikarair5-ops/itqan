@@ -1,5 +1,5 @@
 // Itqan service worker: keeps the app and the mushaf data available offline.
-const VERSION = 'itqan-v40';
+const VERSION = 'itqan-v41';
 // Fon mushaf (setiap muka surat dan bingkai surah) disimpan berasingan supaya tidak terpadam bila VERSION naik.
 const FON = 'itqan-mushaf';
 const fonMushaf = url => url.host === 'cdn.jsdelivr.net' || url.pathname.includes('/data/qcf1/');
