@@ -247,7 +247,7 @@ test('skrin app', { skip: !chromium && 'Playwright tiada' }, async t => {
     const semula = async () => { await p.reload(); await p.waitForSelector('#view .loading', { state: 'detached' }); await tab(p, 'murajaah'); };
     await semula();
     await p.locator('.tj [data-lk]').click(); await p.waitForTimeout(300);
-    A.match(await p.locator('.tjd.lk').innerText(), /Esok jadi baki, bersama juzuk seterusnya/);
+    A.match(await p.locator('.tjd.lk').innerText(), /Dilangkau\s+Batal langkau/);
     await semula();
     A.equal(await p.locator('.tjd.lk').count(), 1, 'langkau hilang selepas dibuka semula');
     await p.locator('.mjs button', { hasText: 'Peta juzuk' }).click(); await p.waitForTimeout(300);
