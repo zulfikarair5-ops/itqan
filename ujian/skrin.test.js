@@ -541,7 +541,6 @@ test('skrin app', { skip: !chromium && 'Playwright tiada' }, async t => {
   });
 
   const simpanGambar = async (p, n) => { if (process.env.GAMBAR_DIR) { await p.waitForTimeout(400); await p.screenshot({ path: `${process.env.GAMBAR_DIR}/${n}.png` }); } };
-  const isninIni = () => hari(-((new Date().getDay() + 6) % 7));
   for (const mod of ['light', 'dark']) await t.test(`Susun semula baki (${mod}): agih, rekod bahagian hari ini, henti, gugurkan`, async () => {
     const mj = { v: 3, sedia: true, plan: null, gilir: [5, 6, 1, 2, 3, 4], ul: { d: hari(), juz: 4, dari: 1, ke: 20, baca: 0 }, tunggak: [1, 2, 3].map(juz => ({ juz, dari: 1, ke: 20 })), akhir: {}, log: [], lk: [] };
     const { c, p, ralat } = await buka(mod, { 'itqan.mj': mj });
@@ -574,53 +573,6 @@ test('skrin app', { skip: !chromium && 'Playwright tiada' }, async t => {
     A.match(await p.locator('#bk-x').innerText(), /Tekan lagi untuk gugurkan 50 ms/);
     await p.click('#bk-x'); await p.waitForTimeout(300);
     A.equal((await data()).tunggak.length, 0); A.equal(await p.locator('.tj').count(), 1); A.equal(await p.locator('.bk').count(), 0);
-    A.deepEqual(ralat, []);
-    await c.close();
-  });
-
-  for (const mod of ['light', 'dark']) await t.test(`Mod cuti (${mod}): tetapkan, kad cuti, kalendar, Utama, tamat awal, cuti akan datang`, async () => {
-    const log = [-2, -1].map((n, i) => ({ id: 'x' + i, jenis: 'bebas', juz: 1, dari: 1, ke: 2, d: hari(n), t: hari(n) + 'T12:00:00.000Z' }));
-    const mj = { v: 3, sedia: true, plan: { juz: 5, n: 20, siap: 0, ms: [], minggu: [{ m: isninIni(), a: 1, p: 10 }], ubah: {} }, gilir: [2, 3, 1], ul: { d: hari(), juz: 1, dari: 1, ke: 21, baca: 0 }, tunggak: [{ juz: 3, dari: 11, ke: 20 }], akhir: {}, log, lk: [] };
-    const { c, p, ralat } = await buka(mod, { 'itqan.mj': mj });
-    const data = () => p.evaluate(() => JSON.parse(localStorage.getItem('itqan.mj')));
-    const roda = async n => { // pusing roda ke tarikh hari(n)
-      const [y, m, d] = hari(n).split('-').map(Number);
-      for (const [k, v] of [['y', y], ['m', m - 1], ['d', d]]) {
-        await p.locator(`.rd-w[data-k=${k}]`).evaluate((w, [k, v]) => { const B = [...w.querySelectorAll('button')], N = ['JAN', 'FEB', 'MAC', 'APR', 'MEI', 'JUN', 'JUL', 'OGO', 'SEP', 'OKT', 'NOV', 'DIS'];
-          const i = B.findIndex(b => k === 'm' ? N.indexOf(b.textContent.trim().toUpperCase()) === v : +b.textContent === v); w.scrollTop = i * 40; }, [k, v]);
-        await p.waitForTimeout(500);
-      }
-    };
-    await tab(p, 'murajaah');
-    await p.locator('[data-mj=cuti]').click(); await p.waitForTimeout(300);
-    await p.click('[data-ct=b]'); await p.waitForTimeout(300); await roda(9);
-    A.match(await p.locator('#ct-n').innerText(), /^10 hari cuti\. Jadual bersambung/);
-    A.match(await p.locator('#ct-n').innerText(), /Anggaran siap jadi/);
-    await simpanGambar(p, `cuti-1-${mod}`);
-    A.ok(await p.evaluate(() => { const d = document.querySelector('dialog.hl'); return d.scrollWidth <= d.clientWidth; }), 'helaian melimpah');
-    await p.click('#hl-ok'); await p.waitForTimeout(300);
-    let s = await data();
-    A.deepEqual(s.cuti, [{ dari: hari(), ke: hari(9) }]); A.equal(s.ul, null); A.deepEqual(s.gilir, [1, 2, 3]);
-    A.equal(await p.locator('.tj').count(), 1);
-    A.match(await p.locator('.tj.ct').innerText(), /Cuti hingga [^]*bersambung [^]* dengan Juzuk\s1\. Streak tidak putus/);
-    A.match(await p.locator('.stj-t').innerText(), /^2 hari/);
-    A.equal(await p.locator('[data-tab-go=murajaah].ada').count(), 0, 'tiada lencana semasa cuti');
-    await p.evaluate(() => scrollTo(0, 0)); await simpanGambar(p, `cuti-2-${mod}`);
-    await p.click('[data-jp=bl]'); await p.waitForTimeout(300);
-    A.ok(await p.locator('.wk-t .t-c').count() >= 1); A.match(await p.locator('.jday').innerText(), /Mod cuti/);
-    A.equal(await p.locator('.jday [data-hd]').count(), 0);
-    await simpanGambar(p, `cuti-3-${mod}`);
-    await tab(p, 'home'); A.match(await p.locator('.focus').innerText(), /Cuti hingga/); await simpanGambar(p, `cuti-4-${mod}`);
-    await tab(p, 'murajaah'); await p.click('[data-jp=hari]'); await p.click('[data-mj=tamatCuti]'); await p.waitForTimeout(300);
-    s = await data(); A.deepEqual(s.cuti, []); A.equal(s.ul.juz, 1);
-    A.equal(await p.locator('.tj [data-kk=baki]').count(), 1);
-    // Cuti akan datang: jadual hari ini kekal; boleh dibatalkan.
-    await p.locator('[data-mj=cuti]').click(); await p.waitForTimeout(300); await roda(3);
-    await p.click('#hl-ok'); await p.waitForTimeout(300);
-    s = await data(); A.deepEqual(s.cuti, [{ dari: hari(3), ke: hari(3) }]); A.equal(s.ul.juz, 1);
-    A.equal(await p.locator('.tj.ct').count(), 0);
-    await p.locator('[data-mj=cuti]').click(); await p.click('#ct-x'); await p.waitForTimeout(300);
-    A.deepEqual((await data()).cuti, []);
     A.deepEqual(ralat, []);
     await c.close();
   });

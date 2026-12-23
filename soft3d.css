@@ -150,7 +150,7 @@ header{padding-bottom:8px}
 .sd i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--s3-well);box-shadow:var(--s3-well-sh);color:var(--onbtn)}
 .sd i svg{width:11px;height:11px}
 .sd i.ada{background:var(--s3-btn);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 2px 5px -2px rgba(0,0,0,.4)}
-.sd i:is(.lk,.ct){background:color-mix(in srgb,var(--isi) 32%,var(--s3-well));box-shadow:none}
+.sd i.lk{background:color-mix(in srgb,var(--isi) 32%,var(--s3-well));box-shadow:none}
 .sd i.kini{background:conic-gradient(var(--isi) var(--p,0%),var(--s3-well) 0);box-shadow:none;-webkit-mask:radial-gradient(circle,transparent 6.5px,#000 7px);mask:radial-gradient(circle,transparent 6.5px,#000 7px)}
 .sd:has(i.ada) small,.sd.kini small{color:var(--ink);font-weight:650}
 
