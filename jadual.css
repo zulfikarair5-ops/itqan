@@ -289,7 +289,7 @@ html:not(#s3) .mjv .addq.ak.bk>i{background:var(--j-amb-bg);color:var(--j-amb)}
 
 /* ---- hari tebuk & susun dengan AI ---- */
 .mjv :is(.wk-t,.jleg,.jr2) .t-b,.ai-c .t-b{background:#A06BE0}
-.ai-c .t-h{background:#E3A93F}.ai-c .t-k{background:#4B8DEB}
+.ai-c .t-h{background:#E3A93F}.ai-c .t-u{background:var(--acc)}.ai-c .t-k{background:#4B8DEB}
 html:not(#s3) .mjv .addq.ak>em.chev{border:0;background:none;color:var(--muted)}
 .ai-h .nl-q{display:block}
 .ai-h .fine{margin:8px 0 16px;padding:0;font-size:13px}
@@ -306,6 +306,8 @@ html:not(#s3) .mjv .addq.ak>em.chev{border:0;background:none;color:var(--muted)}
 .ai-l li::before{content:counter(l);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--accs);color:var(--acc);font-size:14px;font-weight:700}
 .ai-l b{display:block;font-size:16px;line-height:28px}.ai-l small{display:block;margin:0 0 12px;font-size:14px;line-height:1.4;color:var(--muted)}
 .ai-l .row{gap:8px}.ai-l .row .btn{flex:1;min-width:0;margin:0;text-decoration:none}.ai-l li:last-child{padding-bottom:0}
+.ai-c em{font-style:normal;font-weight:500;font-size:13px;color:var(--muted)}.ai-c s{color:var(--muted);font-weight:500}
+.hl .ai-c p small{width:68px}
 
 /* Tanya bacaan semalam (Utama dan Jadual) */
 html:not(#s3) .smq{margin:0 0 16px;padding:16px}
