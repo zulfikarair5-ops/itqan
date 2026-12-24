@@ -660,6 +660,29 @@ test('skrin app', { skip: !chromium && 'Playwright tiada' }, async t => {
     }
   });
 
+  await t.test('Susun dengan AI: anjak giliran hari ini, tukar rancangan dan buang hari tebuk', async () => {
+    const mj = { v: 3, sedia: true, plan: null, gilir: [2, 3, 4, 5, 1], ul: { d: hari(), juz: 1, dari: 1, ke: 21, baca: 0 }, tunggak: [{ juz: 4, dari: 6, ke: 20 }], akhir: {}, log: [], lk: [],
+      rc: [{ id: 'r1', d: hari(1), juz: 5, dari: 6, ke: 10 }], tb: [{ id: 't1', d: hari(2), juz: 4, bil: 5 }] };
+    const jawapan = { jawapan: 'Juzuk 1 dianjak dua hari. Hari ini tinggal baki juzuk 4 sahaja.', hafalan: null, giliran: [{ tarikh: hari(), juz: 0 }, { tarikh: hari(2), juz: 1 }],
+      ulangan: [{ tarikh: hari(3), juz: 5, dari: 6, ke: 10 }], tebuk: [], buang: [{ jenis: 'ulangan', id: 'r1' }, { jenis: 'tebuk', id: 't1' }] };
+    for (const mod of ['light', 'dark']) {
+      const { c, p, ralat } = await buka(mod, { 'itqan.mj': mj, 'itqan.ai': { sembang: [], o: null, teks: '', tunggu: 'anjakkan juzuk 1' } });
+      const gambar = async n => { if (process.env.GAMBAR_DIR) await p.screenshot({ path: `${process.env.GAMBAR_DIR}/${n}-${mod}.png` }); };
+      await tab(p, 'murajaah'); A.equal(await p.locator('.tj [data-tg=ulang]').count(), 2); await gambar('ubah-1-asal');
+      await p.click('[data-mj=ai]'); await p.fill('#ai-p', JSON.stringify(jawapan)); await p.waitForSelector('.ai-c'); await p.waitForTimeout(300); await gambar('ubah-2-cadangan');
+      const x = await p.locator('.ai-c').innerText();
+      A.match(x, /Tiada juzuk giliran\s+asal Juzuk 1/); A.match(x, /Juzuk 1\s+asal Juzuk 3/); A.match(x, /Buang\s+Juzuk 5 · ms 6–10/); A.match(x, /Buang\s+Tebuk Juzuk 4/);
+      await p.click('#hl-ok'); await p.waitForTimeout(400); await p.click('[data-jp=hari]'); await p.waitForTimeout(2200); await gambar('ubah-3-selepas');
+      A.equal(await p.locator('.tj [data-tg=ulang]').count(), 1); A.match(await p.locator('.tj').innerText(), /Juzuk 4 · ms 6–20/);
+      await p.click('[data-jp=bl]'); await p.waitForTimeout(300);
+      if (hari(2).slice(0, 7) !== hari().slice(0, 7)) await p.click('[data-bln="1"]');
+      await p.click(`[data-bd="${hari(2)}"]`); await p.waitForTimeout(200); A.match(await p.locator('.jday').innerText(), /Giliran ditetapkan\s+Juzuk 1/); await gambar('ubah-4-bulan');
+      await p.click('[data-gt]'); await p.click('#gt-x'); await p.waitForTimeout(300);
+      const s = await p.evaluate(() => JSON.parse(localStorage['itqan.mj'])); A.deepEqual(s.tt, {}); A.equal(s.tb.length, 0); A.deepEqual(s.rc.map(e => e.d), [hari(3)]);
+      A.deepEqual(ralat, []); await c.close();
+    }
+  });
+
   await t.test('Catatan: skrin dilukis', async () => {
     const { c, p, ralat } = await buka();
     await tab(p, 'library');
