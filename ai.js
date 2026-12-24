@@ -25,7 +25,7 @@ How the app works
 Your reply holds changes to the saved schedule in the context. Whatever you leave out stays as it is.
 
 What you can schedule or change
-- hafalan: the daily plan for the one juz being memorised. One entry per date with a page range in that juz. A range may repeat pages from earlier days, so days for revising the pages memorised so far in that juz are entries too. Dates without an entry are days without memorisation. "sudah" is the number of pages from page 1 that the user says they already know, or that the context lists as memorised; otherwise 0. This replaces the current memorisation plan. Use null when the request does not concern memorising a juz.
+- hafalan: the daily plan for the one juz being memorised. One entry per date with a page range in that juz. A range may repeat pages from earlier days, so days for revising the pages memorised so far in that juz are entries too. Dates without an entry are days without memorisation. "sudah" is the number of pages from page 1 that the user says they already know, or that the context lists as memorised; otherwise 0. This replaces the current memorisation plan from today on. To change only some days of the malap juz, such as its revision days, return every entry of "hafalan_sekarang", altered only where the user asked, because an entry you leave out is lost. Use null when the request does not concern memorising a juz.
 - giliran: moves juz in the daily rotation. It is the complete list of fixed dates: {"tarikh", "juz"} puts that cerah juz on that date, and the app fills every other date in the usual order. A juz fixed to a later date does not come out before it. "juz": 0 means no rotation juz on that date, and the rest of the rotation moves back a day; this works only on a date that has other revision (an ulangan entry, or baki for today). Include the entries of "giliran_tetap" you want to keep. Use null when the rotation does not change, and [] to clear all fixed dates.
 - To take today's juz off today: if today has other revision, use juz 0 for today, and also fix the juz to the date the user names, if any. If today has no other revision, fix the juz to its new date; the next juz in order then takes today, so tell the user. A juz the user already started today cannot move.
 - ulangan: extra revision of pages of any other juz on a date, on top of the daily rotation. Entries here are added to the saved ones.
@@ -53,7 +53,7 @@ function konteks(s,hi,nMs,salah){
     hari_ini:hi,
     kalendar:Array.from({length:J.HAD_AI+1},(_,i)=>{const d=J.tambah(hi,i);return d+' '+HARI[J.hk(d)]}),
     juzuk:Array.from({length:30},(_,i)=>i+1).map(j=>({juz:j,muka_surat:nMs(j),status:st(j),ayat_salah:salah(j)})),
-    hafalan_sekarang:p?{juz:p.juz,muka_surat_dihafal:p.ms,hari:Array.from({length:28},(_,i)=>J.tambah(hi,i)).map(d=>[d,J.hafal(s,d)]).filter(([,h])=>h&&h.ke).map(([d,h])=>({tarikh:d,dari:h.dari,ke:h.ke}))}:null,
+    hafalan_sekarang:p?{juz:p.juz,muka_surat_dihafal:p.ms,hari:Array.from({length:J.HAD_AI+1},(_,i)=>J.tambah(hi,i)).map(d=>[d,J.hafal(s,d)]).filter(([,h])=>h&&h.ke).map(([d,h])=>({tarikh:d,dari:h.dari,ke:h.ke}))}:null,
     giliran_hari_ini:u?{juz:u.juz,dari:u.dari,ke:u.ke,dibaca_hingga:u.baca,dilangkau:!!u.langkau}:null,
     baki:s.tunggak.map(e=>({juz:e.juz,dari:e.dari,ke:e.ke})),
     ramalan_giliran:ramalan,

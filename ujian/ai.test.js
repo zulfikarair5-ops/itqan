@@ -90,3 +90,11 @@ test('rawak: tiada juzuk hilang, setiap hari ada ulangan, ramalan sama dengan ha
 test('konteks: baki, giliran hari ini, ramalan, tetapan dan id untuk dibuang',()=>{
   const s=S5();s.tunggak=[{juz:4,dari:6,ke:20}];pakai(s,{giliran:[g(3,2)],ulangan:[{tarikh:D(1),juz:5,dari:6,ke:10}],tebuk:[{tarikh:D(1),juz:4,bil:5}]});const k=JSON.parse(AI.konteks(s,H,()=>20,()=>0));
   A.equal(k.giliran_hari_ini.juz,1);A.deepEqual(k.baki,[{juz:4,dari:6,ke:20}]);A.deepEqual(k.ramalan_giliran.slice(0,4).map(e=>e.juz),[1,3,4,2]);A.deepEqual(k.giliran_tetap,[{tarikh:D(3),juz:2}]);A.equal(k.ulangan_tambahan[0].id,s.rc[0].id);A.equal(k.tebuk[0].id,s.tb[0].id)});
+test('ubah sikit jadual juzuk malap: konteks membawa seluruh jadual, dan hanya hari yang diubah berbeza',()=>{
+  const s=S5(),L=Array.from({length:40},(_,i)=>({tarikh:D(i),dari:1+(i>>1),ke:1+(i>>1)}));pakai(s,{hafalan:{juz:20,sudah:0,hari:L}});
+  const k=JSON.parse(AI.konteks(s,H,()=>20,()=>0)).hafalan_sekarang;A.deepEqual(k.hari,L);
+  const baru=k.hari.map((e,i)=>i===5?{...e,dari:1,ke:3}:e),gilir=JSON.stringify([s.gilir,s.ul]);pakai(s,{hafalan:{juz:20,sudah:0,hari:baru}});
+  A.deepEqual(JSON.parse(AI.konteks(s,H,()=>20,()=>0)).hafalan_sekarang.hari,baru);A.equal(JSON.stringify([s.gilir,s.ul]),gilir)});
+test('konteks: jadual mingguan biasa juzuk malap turut membawa hari mengulang',()=>{
+  const s=S5();J.rancang(s,20,20,H,1,5);const k=JSON.parse(AI.konteks(s,H,()=>20,()=>0)).hafalan_sekarang;
+  A.ok(k.hari.length>5);k.hari.forEach(e=>{const h=J.hafal(s,e.tarikh);A.deepEqual([e.dari,e.ke],[h.dari,h.ke])});A.ok(k.hari.some((e,i)=>k.hari.slice(0,i).some(y=>y.ke>=e.ke)))});
