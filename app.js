@@ -337,6 +337,7 @@ R.home=()=>{
   // Akses pantas (21 Dis 2026, permintaan pengguna): Tebuk dan Catatan jadi dua butang gaya widget, sebelah-menyebelah.
   const wg=(go,ic,tt,sub)=>`<button class="wg" data-go="${go}"><i aria-hidden="true">${ic}</i><b>${tt}</b><small>${sub}</small></button>`;
   V.innerHTML=`<div class="hm-head"><p class="hm-day">${t('days')[td.getDay()]}, ${td.getDate()} ${t('mon')[td.getMonth()]}</p><h1 class="duo">${t('hm1')} <span>${t('hm2')}</span></h1></div>
+  ${MJ.semalamHTML()}
   <section class="hm-s"><h2 class="sect">${t('hmJ')}</h2>${MJ.kadUtama()}</section>
   ${MJ.stkUtama()}
   <section class="hm-s"><h2 class="sect">${t('hmA')}</h2><div class="wgs">

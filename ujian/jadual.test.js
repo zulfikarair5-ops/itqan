@@ -215,3 +215,61 @@ test('agih baki: batal rekod terakhir memulihkan baki dan agihan; simpanan kekal
   const k=J.bersih(JSON.parse(JSON.stringify(s)));A.deepEqual(k.agih,s.agih);A.equal(J.bersih({...s,agih:{n:'<b>',d:'x',L:3}}).agih,null)});
 test('gugurkan baki: baki kosong, giliran kekal',()=>{
   const s=timbun(),g=s.gilir.slice();A.ok(J.gugurBaki(s,D(3)));A.deepEqual(BK(s,D(3)),[]);A.deepEqual(s.gilir,g);A.equal(T(s,3).juz,4);A.equal(J.gugurBaki(s,D(3)),false)});
+
+// Tanya bacaan semalam. TS: soalan pada hari ke-i, [juz, dari, ke] atau null.
+const TS=(s,i)=>{const q=J.tanyaSemalam(s,D(i));return q&&[q.juz,q.dari,q.ke]},BR=(s,i)=>J.berturut(s,D(i)).kini;
+test('tanya semalam: dah habis menutup baki dan menyambung streak; batal memulihkan soalan',()=>{
+  const s=S();U(s,0);T(s,1);A.deepEqual(TS(s,2),[2,1,20]);A.equal(BR(s,2),0);
+  const e=J.jawabSemalam(s,20,D(2));A.deepEqual([e.d,e.jenis,e.habis],[D(1),'ulang',true]);
+  A.deepEqual(s.tunggak,[]);A.equal(T(s,2).juz,3);A.equal(BR(s,2),2);A.equal(TS(s,2),null);
+  J.batal(s);A.deepEqual(s.tunggak,[{juz:2,dari:1,ke:20}]);A.deepEqual(TS(s,2),[2,1,20])});
+test('tanya semalam: sebahagian memendekkan baki; tak baca mengekalkannya dan tidak ditanya lagi',()=>{
+  const s=S();T(s,0);A.ok(TS(s,1));J.jawabSemalam(s,8,D(1));A.deepEqual(s.tunggak,[{juz:1,dari:9,ke:20}]);A.equal(BR(s,1),1);A.equal(TS(s,1),null);
+  const k=S();T(k,0);TS(k,1);J.jawabSemalam(k,0,D(1));A.deepEqual(k.tunggak,[{juz:1,dari:1,ke:20}]);A.equal(k.log.length,0);
+  A.equal(TS(k,1),null);A.equal(TS(J.bersih(JSON.parse(JSON.stringify(k))),1),null);A.deepEqual(TS(k,2),[2,1,20])});
+test('tanya semalam: app tidak dibuka semalam, giliran maju hanya jika sudah dibaca',()=>{
+  const mk=()=>{const s=S();U(s,0);return s};
+  let s=mk();A.deepEqual(TS(s,2),[2,1,20]);J.jawabSemalam(s,20,D(2));A.equal(T(s,2).juz,3);A.deepEqual(s.tunggak,[]);A.equal(BR(s,2),2);A.equal(T(s,3).juz,4);
+  J.batal(s);
+  s=mk();TS(s,2);J.jawabSemalam(s,5,D(2));A.equal(T(s,2).juz,3);A.deepEqual(s.tunggak,[{juz:2,dari:6,ke:20}]);
+  J.batal(s);A.equal(T(s,2).juz,2);A.deepEqual(s.tunggak,[]);A.deepEqual(TS(s,2),[2,1,20]);
+  s=mk();TS(s,2);J.jawabSemalam(s,0,D(2));A.equal(T(s,2).juz,2);A.deepEqual(s.tunggak,[]);A.equal(BR(s,2),0);
+  // Tugas hari ini sudah mula direkod: juzuk itu bacaan hari ini, jadi tidak ditanya.
+  s=mk();U(s,2,5);A.equal(TS(s,2),null)});
+test('tanya semalam: tidak ditanya jika ada rekod, dilangkau, baru mula, atau baki digugurkan',()=>{
+  let s=S();A.equal(TS(s,0),null);U(s,0,3);A.equal(TS(s,1),null);
+  s=S();T(s,0);J.langkau(s,H,true);A.equal(TS(s,1),null);
+  s=S();T(s,0);T(s,1);J.rekodBebas(s,9,1,3,H,undefined,D(1));A.equal(TS(s,1),null);
+  s=S();T(s,0);T(s,1);J.gugurBaki(s,D(1));A.equal(TS(s,1),null)});
+test('tanya semalam: satu juzuk sahaja dalam giliran',()=>{
+  const s=S([5]);T(s,0);TS(s,1);J.jawabSemalam(s,20,D(1));A.deepEqual(s.tunggak,[]);A.deepEqual([T(s,1).juz,T(s,1).dari],[5,1])});
+test('tanya semalam: simpanan kekal, import rosak ditolak',()=>{
+  const s=S();T(s,0);TS(s,1);A.deepEqual(J.bersih(JSON.parse(JSON.stringify(s))).tanya,s.tanya);
+  A.equal(J.bersih({...s,tanya:{d:'x',juz:'<b>',dari:1,ke:3}}).tanya,null)});
+
+test('tanya semalam: juzuk semalam ikut tarikh yang ditetapkan (tt), app tidak dibuka semalam',()=>{
+  const mk=(tt,l)=>{const s=S(l);U(s,0);s.tt=tt;return s};   // giliran selepas hari 0: 2,3,4,1
+  // Semalam ditetapkan Juzuk 4: ditanya Juzuk 4; dibaca = hari ini kembali ke turutan.
+  let s=mk({[D(1)]:4});A.deepEqual(TS(s,2),[4,1,20]);A.equal(T(s,2).juz,4);J.jawabSemalam(s,20,D(2));A.equal(T(s,2).juz,2);A.deepEqual(s.gilir,[3,1,4,2]);A.equal(BR(s,2),2);
+  J.batal(s);A.equal(T(s,2).juz,4);A.deepEqual(TS(s,2),[4,1,20]);
+  // Hari ini ditetapkan Juzuk 4: ditanya Juzuk 2; tugas hari ini kekal, Juzuk 2 ke belakang, bakinya dibawa.
+  s=mk({[D(2)]:4});A.deepEqual(TS(s,2),[2,1,20]);J.jawabSemalam(s,5,D(2));A.equal(T(s,2).juz,4);A.deepEqual(s.gilir,[3,1,2,4]);A.deepEqual(s.tunggak,[{juz:2,dari:6,ke:20}]);
+  J.batal(s);A.deepEqual(s.gilir,[2,3,1,4]);
+  s=mk({[D(2)]:4});TS(s,2);J.jawabSemalam(s,0,D(2));A.equal(T(s,2).juz,4);A.equal(T(s,3).juz,2);
+  // Semalam dan hari ini ditetapkan berlainan; semalam dan hari ini juzuk yang sama.
+  s=mk({[D(1)]:3,[D(2)]:4});A.deepEqual(TS(s,2),[3,1,20]);J.jawabSemalam(s,20,D(2));A.equal(T(s,2).juz,4);A.equal(T(s,3).juz,2);
+  s=mk({[D(1)]:4,[D(2)]:4});A.ok(TS(s,2));J.jawabSemalam(s,20,D(2));A.equal(T(s,2).juz,4);A.equal(T(s,2).siap,false);
+  // Juzuk yang ditetapkan pada tarikh akan datang tidak ditanya sebagai juzuk semalam.
+  s=mk({[D(5)]:2});A.deepEqual(TS(s,2),[3,1,20])});
+test('tanya semalam: hari tanpa juzuk giliran tidak ditanya; hari selepasnya yang terlepas ditanya',()=>{
+  const k=d=>({d,juz:1,dari:1,ke:3});
+  let s=S();U(s,0);J.khasBaru(s,k(D(1)));s.tt={[D(1)]:0};A.equal(TS(s,2),null);          // tidak dibuka
+  s=S();U(s,0);J.khasBaru(s,k(D(1)));s.tt={[D(1)]:0};J.gulung(s,D(1));A.equal(s.tanpa,D(1));A.equal(TS(s,2),null);   // dibuka
+  s=S();U(s,0);J.khasBaru(s,k(D(1)));s.tt={[D(1)]:0};J.gulung(s,D(1));A.deepEqual(TS(s,3),[2,1,20]);
+  J.jawabSemalam(s,20,D(3));A.equal(T(s,3).juz,3);J.batal(s);A.deepEqual(TS(s,3),[2,1,20]);
+  // Hari ini tanpa juzuk giliran: kekal begitu selepas dijawab.
+  s=S();U(s,0);J.khasBaru(s,k(D(2)));s.tt={[D(2)]:0};A.deepEqual(TS(s,2),[2,1,20]);J.jawabSemalam(s,20,D(2));A.equal(T(s,2),undefined);A.equal(T(s,3).juz,3)});
+test('tanya semalam: jadual dianjak melalui gunaAI',()=>{
+  const s=S();U(s,0);const r=J.semakAI(s,{giliran:[{tarikh:D(1),juz:4}]},H);A.ok(!r.kosong);J.gunaAI(s,r,H);
+  A.deepEqual(TS(s,2),[4,1,20]);J.jawabSemalam(s,20,D(2));A.equal(T(s,2).juz,2);
+  const k=S();U(k,0);J.gunaAI(k,J.semakAI(k,{giliran:[{tarikh:D(1),juz:4}]},H),H);J.gulung(k,D(1));A.deepEqual(TS(k,2),[4,1,20]);J.jawabSemalam(k,20,D(2));A.deepEqual(k.tunggak,[])});

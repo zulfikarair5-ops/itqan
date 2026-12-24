@@ -683,6 +683,37 @@ test('skrin app', { skip: !chromium && 'Playwright tiada' }, async t => {
     }
   });
 
+  await t.test('Tanya bacaan semalam: Utama dan Jadual, tiga jawapan', async () => {
+    const rekod = n => ({ jenis: 'ulang', juz: 5 - n, dari: 1, ke: 20, habis: true, d: hari(-n), t: hari(-n) + 'T12:00:00' });
+    const mj = { v: 3, sedia: true, plan: null, gilir: [6, 7, 1, 2, 3, 4, 5], ul: { d: hari(-1), juz: 5, dari: 1, ke: 20, baca: 0 }, tunggak: [], akhir: {}, log: [4, 3, 2].map(rekod) };
+    const simpan = p => p.evaluate(() => JSON.parse(localStorage['itqan.mj']));
+    for (const mode of ['light', 'dark']) {
+      const gambar = async (p, n) => { if (process.env.GAMBAR_DIR) await p.screenshot({ path: `${process.env.GAMBAR_DIR}/semalam-${n}-${mode}.png` }); };
+      const { c, p, ralat } = await buka(mode, { 'itqan.mj': mj });
+      A.match(await teks(p), /Semalam dah baca Juzuk 5\?/); A.doesNotMatch(await teks(p), /Kali terakhir murajaah/);
+      A.ok(await p.evaluate(() => [...document.querySelectorAll('.smq .btn')].every(b => b.scrollWidth <= b.clientWidth && b.offsetHeight >= 44)), 'butang muat');
+      await tab(p, 'murajaah'); await gambar(p, '2-jadual');
+      await p.click('[data-sm=sep]'); A.ok(await p.locator('#hl-ok').isDisabled());
+      await p.focus('.pb'); for (let i = 0; i < 8; i++) await p.keyboard.press('ArrowRight');
+      await p.waitForTimeout(300); await gambar(p, '3-sebahagian');
+      await p.click('#hl-ok'); await p.waitForTimeout(1200); await gambar(p, '4-selepas');
+      const s = await simpan(p); A.deepEqual(s.tunggak, [{ juz: 5, dari: 9, ke: 20 }]); A.equal(s.log.at(-1).d, hari(-1));
+      A.match(await teks(p), /4 hari berturut-turut/); A.equal(await p.locator('.smq').count(), 0);
+      A.deepEqual(ralat, []); await c.close();
+    }
+    // Juzuk 2 dianjak ke semalam melalui jadual, dan app tidak dibuka semalam.
+    let x = await buka('light', { 'itqan.mj': { ...mj, ul: { d: hari(-2), juz: 5, dari: 1, ke: 20, baca: 20 }, tt: { [hari(-1)]: 2 } } });
+    A.match(await teks(x.p), /Semalam dah baca Juzuk 2\?/);
+    await x.p.click('[data-sm=habis]'); await x.p.waitForTimeout(300);
+    const y = await simpan(x.p); A.equal(y.ul.juz, 6); A.equal(y.log.at(-1).juz, 2); A.deepEqual(y.tunggak, []); A.deepEqual(x.ralat, []); await x.c.close();
+    x = await buka('light', { 'itqan.mj': mj });
+    await x.p.click('[data-sm=habis]'); await x.p.waitForTimeout(300);
+    A.deepEqual((await simpan(x.p)).tunggak, []); A.equal(await x.p.locator('.smq').count(), 0); A.deepEqual(x.ralat, []); await x.c.close();
+    x = await buka('light', { 'itqan.mj': mj });
+    await x.p.click('[data-sm=tak]'); await x.p.waitForTimeout(300);
+    const s = await simpan(x.p); A.equal(s.log.length, 3); A.equal(s.tanya, null); A.equal(await x.p.locator('.smq').count(), 0); await x.c.close();
+  });
+
   await t.test('Catatan: skrin dilukis', async () => {
     const { c, p, ralat } = await buka();
     await tab(p, 'library');
